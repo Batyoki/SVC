@@ -1,0 +1,22 @@
+# LEAP hand (right), Menagerie model, fixed base. 16 XC330 Dynamixels.
+name: leap_right
+mjcf: leap_hand/right_hand.xml
+root_body: palm
+joints: [if_mcp, if_rot, if_pip, if_dip,
+         mf_mcp, mf_rot, mf_pip, mf_dip,
+         rf_mcp, rf_rot, rf_pip, rf_dip,
+         th_cmc, th_axl, th_mcp, th_ipl]
+groups:
+  index: [if_bs, if_px, if_md, if_ds]
+  middle: [mf_bs, mf_px, mf_md, mf_ds]
+  ring: [rf_bs, rf_px, rf_md, rf_ds]
+  thumb: [th_mp, th_bs, th_px, th_ds]
+  palm: [palm]
+home: {}
+sample_ranges: {}
+current:
+  # XC330-M288: 0.93 N m stall at 1.8 A -> ~0.52 N m/A; current unit 1 mA.
+  kt: [0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52]
+  lsb: 1.0e-3
+  noise_std: 3.0e-3
+surface_points: 1200

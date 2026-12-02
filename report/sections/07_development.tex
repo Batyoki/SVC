@@ -1,0 +1,60 @@
+\section{Current development}
+\label{sec:dev}
+
+\subsection{Wave A: robustness and new contact situations (CPU)}
+\label{sec:dev:wavea}
+\status{Done; results in \S\ref{sec:wavea:res}} Wave~A (\code{slurm/wave_a.py}) re-runs the VX300s test split (episodes 100--159) under each
+real-servo effect separately and all together, and under new contact scenarios and embodiments. Every command is
+idempotent, so any number of 10-minute CPU jobs can work through it (\code{bash slurm/wave_a.sh};
+\code{python slurm/wave_a.py status}; report: \code{python analysis/wave_a_report.py}).
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+variant & effect & magnitude \\
+\midrule
+\code{vx_clean} & reference (matches the H1 test split) & -- \\
+\code{vx_lag} & first-order lag of the reported current & $\tau = 5$\,ms \\
+\code{vx_stale} & bus read returns the previous packet & 2\% \\
+\code{vx_bias} & Hall-sensor offset and random walk & 5\,mA, 1\,mA/$\sqrt{\text{s}}$ \\
+\code{vx_kt_drift} & $k_t$ falls as the winding heats & 20\%/min (stress) \\
+\code{vx_load_friction} & Coulomb friction grows with load & 10\% per N\,m \\
+\code{vx_zero_offset} & encoder zero offsets & 0.5$^\circ$ \\
+\code{vx_gripper_limit} & gripper effort limit (PWM mode) & 10\,N \\
+\code{vx_all} & all of the above & -- \\
+\code{vx_impact} & hit the obstacle at speed (0.2--0.3\,m/s) & -- \\
+\code{vx_push} & external ``hand'' pushes, including pulls (outside the cone) & 2--15\,N \\
+\code{arm_press}, \code{arm_push} & whole-arm contact groups (forearm, upper arm) & -- \\
+\code{wx250s} & new embodiment (WidowX 250s, own $\sigma$ calibration) & -- \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent Early single-episode hints from the smoke test: a push on the left jaw is also reported on the right
+jaw 46\% of the time (jaw symmetry --- the main motivation for \S\ref{sec:novelty}); forearm contacts reach F1 0.33
+with many false alarms; upper-arm contacts were not detected.
+
+\subsection{Infrastructure added}
+\begin{itemize}
+\item \code{svc/train.py eval_only=true [eval_epoch=E]}: evaluate saved weights without training (LIBERO loads them
+and runs zero epochs, then its normal final evaluation). \code{slurm/eval_pack.sbatch} runs four at a time on one GPU.
+\item \code{configs/sweep/libero_svc_more.yaml}: seeds 3--4; logs pool automatically with seeds 0--2.
+\item \code{analysis/report_tables.py}: every result table in this report, generated from logs.
+\item \code{analysis/active_probe_feasibility.py}, \code{analysis/vision_prior_feasibility.py}: \S\ref{sec:novelty}.
+\item Data management: finished data moved to the login node's NVMe, with a README and symlinks at the old
+paths; duplicated BERT caches hard-linked. Total freed: about 45\,GB of \code{/export}. Archive:\\
+\code{/mnt/nvme/kote/yash/BTP_archive}.
+\end{itemize}
+
+\subsection{Simulation roadmap}
+Summary of \code{docs/ROADMAP_SIM.md}.
+\begin{itemize}
+\item \textbf{Interbotix development}: ALOHA bimanual VX300s tasks with ACT~\citep{zhao2023aloha}; a single-arm
+contact-rich task suite of our own (insertion, wiping, pressing, placing on a table); WX250s/WXAI cross-embodiment;
+gripper intelligence from current alone (grasp detection, slip, payload weight); a safety reflex demo.
+\item \textbf{Estimator}: online $\mu$; a fast impact branch; adaptive $\sigma$; tool-surface particles for contacts
+through a held tool; symmetric jaw posterior; covariance calibration.
+\item \textbf{Policy}: the degraded-oracle curve (location noise 0--8\,cm, dropout 0--50\%) --- ``how good must the
+estimator be?''; few-demo regime; train-on-oracle/test-on-SVC; latency injection; overlay-style ablation; LIBERO-10;
+Diffusion Policy.
+\end{itemize}

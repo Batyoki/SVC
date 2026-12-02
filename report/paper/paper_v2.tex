@@ -1,0 +1,384 @@
+% paper_v2.tex: paper.tex with the results of 2026-11-14..16 and the audit corrections (report/review/audit_2026-11-16.md).
+% SVC paper (BTP final). Build: cd report/paper && tectonic paper.tex
+% Numbers in \input{../generated/*} tables are written by analysis/report_tables.py and analysis/rl_results.py.
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,multirow}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\graphicspath{{../figures/}}
+\newcommand{\svc}{\textsc{SVC}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\begin{document}
+
+\title{Sensorless Visible Contact: Contact and Force from Servo Current\\for Imitation and Reinforcement Learning}
+
+\author{\IEEEauthorblockN{B.Tech Project}
+\IEEEauthorblockA{Indian Institute of Technology Dharwad}}
+
+\maketitle
+
+\begin{abstract}
+Contact decides whether a manipulation succeeds, yet it is nearly invisible to cameras, and the sensors that
+measure it --- tactile skins and wrist force/torque (F/T) sensors --- are costly and missing on most low-cost arms.
+Every Dynamixel-class servo already reports its current, which is torque. We present \svc{} (Sensorless Visible
+Contact), which estimates contact from that signal alone: a momentum observer with online friction identification
+gives the external joint torque, a friction-cone likelihood and a particle filter over the robot surface give the
+probability, location, force and uncertainty of contact per finger or jaw, and a Cram\'er--Rao analysis says where
+contact is identifiable at all. We use the estimate in two ways. (i) For imitation learning, it is \emph{drawn into
+the camera image}, so an unmodified image policy can see contact: on LIBERO-Object a BC-Transformer rises from
+0.72 to 0.91 success over five seeds ($p=0.014$), with the lowest seed spread of all eight input conditions tested.
+(ii) For reinforcement learning, it becomes a software F/T and grip-force channel, compared against the true
+wrench and tactile forces (oracle), the raw motor currents, and no force (blind) on three embodiments (ViperX 300\,s
+gripper, UR5e + LEAP hand, ViperX + LEAP). The estimator reaches F1 0.62--0.96 with under 3\,\% false alarms on three
+robots in held-out simulation. In RL, the current-based channel matches the oracle wherever force is used; on the
+grasp-and-place task the gripper needs no force at all (blind $\approx$ svc $\approx$ oracle, 3 seeds), the hand
+on the UR5e learns the full task only with a force channel (4 of 11 force-channel seeds, 0 of 3 blind), and
+masking the force input of those four policies on the same episodes collapses them (0.37--0.59 to at most 0.16
+placed, $p<10^{-15}$ each), with the current-based channels relied on exactly as the oracle is; on weight sorting, where only the felt weight
+tells the right tray, the \svc{} channel raises success from 0.17 (blind) to 0.43 and tray accuracy from chance to
+0.89--0.99 through its current-based payload-mass estimate, and masking it returns the policy to chance; and the
+control interface --- not the sensor --- decides whether the gripper learns at all (0 of 15 seeds with free
+Cartesian control, 15 of 15 with residual control on a scripted plan). Every run, including failed variants, is
+logged and released with the code.
+\end{abstract}
+
+\begin{IEEEkeywords}
+contact estimation, proprioception, sensorless force sensing, visuomotor policies, reinforcement learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+Imitation-learned visuomotor policies (BC-Transformer~\cite{liu2023libero}, ACT~\cite{zhao2023aloha}, Diffusion
+Policy~\cite{chi2023diffusion}) map images and joint states to actions. The moment that decides success ---
+contact --- happens behind the object, under a fingertip, or at millimetre scale, and is hard to see. Tactile
+skins and wrist F/T sensors measure it but are expensive and fragile, and the arms most used for low-cost robot
+learning (Interbotix ViperX, ALOHA, the LEAP hand~\cite{shaw2023leap}) have neither.
+
+Every Dynamixel servo reports its present current $i$, and current is torque, $\tau_m = k_t i$. After the torque
+explained by the robot's own dynamics and friction is subtracted, the remainder is the torque caused by contact.
+This paper asks how far that signal can replace contact sensors for learning-based manipulation, and answers
+with an estimator, two ways of handing it to a policy, and a large, fully logged set of experiments.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_concept.pdf}
+\caption{The \svc{} pipeline (top) and data from it (bottom): servo current, estimated vs.\ true external torque,
+and the camera image before and after the contact overlay (ViperX 300\,s, held-out episode).}
+\label{fig:concept}
+\end{figure*}
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item \textbf{A sensorless contact estimator for hobby-grade servos} (momentum observer, online friction
+identification, friction-cone likelihood, per-group particle filter) that works across a parallel gripper, a
+16-servo hand and a Franka Panda by changing one configuration file, together with a CRLB observability analysis
+of where on each robot contact can be localised (\S\ref{sec:method}, \S\ref{sec:est}).
+\item \textbf{Visible contact for unmodified image policies}: the posterior is projected into the camera image. The
+sensorless overlay raises LIBERO-Object success from 0.72 to 0.91 and beats seven alternative input conditions,
+including non-visual current inputs and a ground-truth overlay (\S\ref{sec:il}).
+\item \textbf{A controlled RL test of sensor replacement} on three embodiments and four observation sets that
+differ only in the force channel, with a redesigned task that removes the shortcuts a blind policy otherwise uses,
+an improved current-based F/T channel (payload compensation, pose-dependent bias, fast contact onset,
+confidence), and force-necessary tasks (\S\ref{sec:rl}).
+\item \textbf{Negative and process results}, reported in full: where blind matches every force channel, why, and
+how the control interface dominates the sensing question for exploration (\S\ref{sec:rl:control}).
+\end{enumerate}
+
+\section{Related work}
+\textbf{Proprioceptive contact estimation.} The momentum observer~\cite{haddadin2017collision} gives external joint
+torque without accelerations. The Contact Particle Filter~\cite{manuelli2016cpf} localises contacts on the robot
+surface from joint torques, extended to multiple contacts~\cite{mcpep2023}; learned localisation without torque
+sensing was shown on arms in motion~\cite{liang2021contact}. These use joint torque sensors or industrial arms;
+\svc{} works from hobby-servo current with its friction, quantisation and noise, adds online friction
+identification and an observability analysis, and is evaluated as an input to learned policies.
+
+\textbf{Contact for visuomotor and RL policies.} Recent work renders tactile-sensor readings into the policy
+image~\cite{visibletouch2026}, predicts force from vision~\cite{visualforce2026}, fuses vision and joint torque inside
+the network~\cite{seefeel2026}, or feeds a 10-step history of raw, unfiltered motor current and joint position to an imitation policy
+trained from teleoperation on dexterous hands, with no force model~\cite{currenttouch2026}. \svc{} is
+model-based instead: it reports a localised wrench, per-finger grip, payload mass and their uncertainty, draws
+the \emph{posterior} rather than a reading, and measures how much of the benefit of perfect contact information
+survives estimation error, for imitation and for RL. A policy on the same input recipe as \cite{currenttouch2026}
+(\code{cat}) is one of the weight-sorting baselines (Sec.~\ref{sec:rl:tasks}).
+Residual RL on top of a scripted or model-based controller~\cite{johannink2019residual,silver2018residual} is the
+interface our results end up favouring.
+
+\section{Method}
+\label{sec:method}
+\subsection{Sensing model}
+The estimator receives what a Dynamixel bus delivers: current $i=\tau_m/k_t+\epsilon$ quantised to the register
+LSB (XM540 2.4\,N\,m/A, XM430 1.8\,N\,m/A, XC330 0.52\,N\,m/A; LSB 1--2.7\,mA), quantised positions and noisy
+velocities. The simulated robot (MuJoCo~\cite{todorov2012mujoco}) is domain-randomised per episode (damping
+$0.7$--$1.3\times$, Coulomb friction $0.5$--$2\times$, armature, masses, $k_t$ $\pm10$\,\%, noise $0.5$--$2\times$), while
+the estimator keeps the nominal model.
+
+\subsection{External torque}
+With generalised momentum $p=M(q)\dot q$, the momentum observer
+\begin{equation}
+r = K\Big(p(t)-p(0)-\!\int_0^t\!\big(\tau_{\text{known}}+\dot M\dot q-C\dot q-g+r\big)ds\Big)
+\end{equation}
+satisfies $\dot r=K(\tau_{\text{ext}}-r)$, with $\tau_{\text{known}}=k_t i+\tau_{\text{passive}}-\hat\tau_{\text{fric}}$
+and $K=40\,\mathrm{s}^{-1}$. Friction, the largest model error on geared servos, is identified online by per-joint
+recursive least squares on a Coulomb + viscous model, only on contact-free sliding steps (the elbow Coulomb estimate
+correlates at 0.98 with the randomised truth). The noise $\sigma$ per joint blends a moving and a stiction-band value
+calibrated on contact-free episodes.
+
+\subsection{Contact likelihood, detection and localisation}
+For a candidate surface point $x$ with normal $n$ and point Jacobian $J(x)$,
+\begin{equation}
+e(x)=\min_{f\in\mathcal{FC}(n,\mu)}\big\|\Sigma_r^{-1/2}(r-J(x)^\top f)\big\|^2,\quad L(x)\propto e^{-e(x)/2T},
+\end{equation}
+with the friction cone linearised into six edges ($f=D\lambda$, $\lambda\ge0$), solved for all candidates at once.
+The evidence gap $\Delta=\|\Sigma^{-1/2}r\|^2-\min_x e(x)$ is mapped to $P(\text{contact})$ by a zero-anchored Hill
+curve, which gives exactly zero without evidence (a logistic drew ``ghost'' contacts on unobservable links). Each
+contact group (jaw, finger, palm) carries a 300-particle filter that moves on a $k$-NN graph of 1200--1500 surface
+points; it outputs $P(\text{contact})$, the MAP point and normal, force, and a covariance.
+
+\subsection{Observability}
+For a point contact with surface coordinates $u$ and force $f$, $\partial\tau/\partial u_i=J_r^\top(t_i\times f)$
+and $\partial\tau/\partial f=J_p^\top$; stacking the whitened sensitivities over the poses visited during a contact
+gives the Fisher information and a CRLB on the location, used as an identifiability floor in the drawn covariance.
+
+\subsection{Interfaces to learning}
+\textbf{Image overlay (imitation).} The 3-D Gaussian of each group projects to a 2-D Gaussian through the camera
+Jacobian and is alpha-blended with opacity $\propto P(\text{contact})$, plus a force arrow. The policy is unchanged.
+
+\textbf{Force channel (RL).} For RL the same observer gives a software F/T wrench at the grasp point,
+$\hat W=J_w^{+\top} r_{\text{arm}}$, tared on the empty hand in the carry pose, and a grip force per jaw or finger
+(\code{svc_basic}). The improved channel (\code{svc}) adds four parts motivated by RL failure traces: payload
+compensation (the held mass $\hat m$ from the lifted carry; the policy sees $\hat W-\hat m g$ and $\hat m$), a
+pose-dependent bias fit (RLS on Fourier features of the joints, contact-free steps only), a fast contact-onset
+term (unfiltered observer high-passed at 0.2\,s), and a confidence $P(\text{contact})$ from the residual's
+$\chi^2$. A fifth idea, a per-finger grip gain calibration, raised the grip error on both hands and is off.
+
+\section{Estimator results}
+\label{sec:est}
+Table~\ref{tab:h1} summarises held-out probe episodes. The LEAP fingers are easy (four light servos per finger);
+the ViperX jaws are hard (one gripper servo for both jaws, stiff noisy arm joints). Missed contacts are almost all
+below 2\,N. Distal links are localised at 12--18\,mm by the CRLB, proximal ones at 21--33\,mm, and the fixed LEAP
+palm not at all; moving during a contact helps everywhere (ViperX jaws 34$\to$25\,mm, LEAP thumb 31$\to$17\,mm).
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Estimator accuracy on held-out episodes (location error on detected contact steps: median per episode, mean over episodes).}
+\label{tab:h1}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llrrr@{}}
+\toprule
+robot & group & F1 & false al. & loc.\ err.\\
+\midrule
+ViperX 300\,s & left / right jaw & 0.69 / 0.62 & 1.4 / 1.2\,\% & 28 / 25\,mm\\
+ & palm & 0.76 & 2.6\,\% & 19\,mm\\
+LEAP hand & index / middle & 0.96 / 0.95 & 0.9 / 1.2\,\% & 20 / 19\,mm\\
+ & ring / thumb & 0.94 / 0.95 & 1.0 / 1.7\,\% & 20 / 21\,mm\\
+Panda (LIBERO) & left / right finger & 0.94 / 0.91 & 0.7 / 0.5\,\% & 40 / 35\,mm\\
+ & hand & 0.35 & 2.6\,\% & 30\,mm\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_observability.pdf}
+\caption{Median CRLB location standard deviation per contact group, static vs.\ five poses during the contact.}
+\label{fig:obs}
+\end{figure}
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{RL force channel against ground truth on scripted pick-and-place replays (medians over 12 episodes per
+robot): the improved channel vs the basic observer wrench.}
+\label{tab:svcplus}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+robot & channel & free-motion wrench err.\ [N] & contact-only carry err.\ [N] & payload err. & touch latency [steps] & $P(\text{contact})$ AUC\\
+\midrule
+ViperX gripper & basic / improved & 1.65 / \textbf{0.58} & 1.27 / \textbf{0.95} & 38 / \textbf{13}\,\% & 1.0 / \textbf{0.0} & -- / 0.93\\
+UR5e + LEAP & basic / improved & 5.57 / \textbf{3.50} & 5.77 / \textbf{4.18} & 39 / \textbf{15}\,\% & 0.0 / 0.0 & -- / 0.96\\
+ViperX + LEAP & basic / improved & 4.41 / \textbf{1.84} & 4.94 / \textbf{4.42} & 32 / \textbf{23}\,\% & 0.5 / $-$0.5 & -- / 0.97\\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\section{Visible contact for imitation learning}
+\label{sec:il}
+\textbf{Setup.} BC-Transformer~\cite{liu2023libero} on LIBERO-Object (10 tasks, Franka Panda), trained on the
+standard demonstrations with eight input conditions that differ only in what is drawn into or appended to the
+observation: plain images; always-on link markers; current and residual in the low-dimensional state;
+command--execution mismatch in state; binary contact markers; the \svc{} MAP point (fixed-size blob, opacity
+$P$, force arrow); the full \svc{} posterior; and a ground-truth contact overlay (oracle). Each condition is
+trained with five seeds and evaluated on 200 rollouts per seed.
+
+\textbf{Results} (Table~\ref{tab:sweep}). With perfect information (3 seeds), visible contact helps: 0.727 $\to$
+0.887 ($p=0.036$). Over five seeds the sensorless point overlay is the strongest and most stable condition,
+0.914 $\pm$ 0.025 vs plain 0.719 $\pm$ 0.108 (Welch $p=0.014$; exact permutation $p=1/252=0.004$ one-sided, every
+\svc{} seed above every plain seed; Wilcoxon over tasks $p=0.002$), and the only one significantly above plain. With a
+Holm correction over the seven comparisons the permutation test still passes ($0.028$); the Welch test does not. The same
+information given non-visually (current in state 0.670, mismatch 0.745) or as a cue without location (markers
+0.717, binary 0.719) does not help: \emph{where} the contact is drawn is what matters. Showing the full uncertainty
+did not help further (0.819), plausibly because large blobs hide the gripper in the $128\times128$ wrist view. The
+point overlay also beat the oracle overlay (0.804, spread 0.70--0.93). We have no explanation for this. Flicker is
+ruled out (true contact switches on and off 2.7 times per episode, the estimator 3.0), and so is the amount drawn
+(the oracle covers 3.1\,\% of the wrist image, the estimator 0.85\,\%, but a noise-matched overlay covering
+0.93\,\% reaches only 0.80, Sec.~\ref{sec:xsensor}). The oracle also draws the Panda's hand group in 22\,\% of
+frames where the estimator detects it in 6\,\%; whether those hand contacts are what hurts is untested.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{LIBERO-Object success per input condition (5 seeds, 200 rollouts each; Welch $p$ vs plain; $R$ =
+share of the oracle--plain gap recovered).}
+\label{tab:sweep}
+\resizebox{\columnwidth}{!}{\input{../generated/sweep}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_main_sweep.pdf}
+\caption{LIBERO-Object: success per input condition (dots: seeds; bars: 95\,\% CI) and sensor-gap recovery.}
+\label{fig:sweep}
+\end{figure}
+
+\subsection{The contact image as a sensor-agnostic interface}
+\label{sec:xsensor}
+The overlay lives on the robot's surface, so any contact source draws the same picture. We took the trained
+policies and changed only the source at test time (\code{svc/cross_eval.py}; no retraining; paired hierarchical
+bootstrap over seeds and tasks, 95\,\% intervals). A policy trained on the current-based overlay keeps its success
+with perfect contact: 0.914 $\to$ 0.911 ($-0.003$, $[-0.034, +0.031]$). A policy trained on perfect contact drops
+on current: 0.804 $\to$ 0.721 ($-0.083$, $[-0.157, -0.023]$). Deployed on perfect contact, the current-trained policy
+beats the perfect-trained one by $+0.107$ $[+0.022, +0.195]$. With the overlay removed both collapse ($-0.59$ /
+$-0.52$, 3 seeds): the policies use it.
+
+\textbf{Noise-matched training.} To test whether the drop is the estimator's error statistics, we fitted an error
+model of the estimator (confidence by contact force, AR(1) persistence of misses and false alarms, location and
+force errors; \code{svc/data/noise_matched.py}, fitted on demos 30--49 and checked on 0--29: finger F1 0.973 vs
+0.977, location error 40.8 vs 40.7\,mm) and trained five seeds on perfect contact drawn through it. The swap drop
+disappears ($+0.002$ $[-0.033, +0.040]$ between current and perfect contact): the drop is explained by the error
+statistics, and the interface can be reached from either side. The level does not rise: 0.799 on current and 0.797 on
+perfect contact, against 0.914 for training on current ($-0.115$ $[-0.254, +0.003]$), with a larger seed spread
+(sd 0.16 vs 0.025). Its overlay covers 0.93\,\% of the wrist image, like current's 0.85\,\%, so coverage is not the
+reason either. Two candidates remain, both untested: the timing of errors (the model switches contact on and off
+1.8$\times$ as often as the real estimator, whose misses come in runs) and errors that follow the robot's own
+motion, which no model driven by ground truth produces. The practical recipe is unchanged: train on the
+estimator's real output from simulated current, which simulation always has.
+
+\section{Force from current for reinforcement learning}
+\label{sec:rl}
+\subsection{Task and observation sets}
+A grasp-and-place task is shared by three embodiments: the ViperX 300\,s with its parallel gripper, a UR5e with
+the LEAP hand, and the ViperX with the LEAP hand (\code{svc/rl/grasp_env.py}). Observation sets differ only in the
+force channel: \textbf{blind} (servo $q,\dot q$, a camera's noisy object pose and tray height), \textbf{svc} (blind
++ the current-based wrench and grip forces of \S\ref{sec:method}), \textbf{svc\_basic} (the observer wrench without
+the four improvements), \textbf{oracle} (blind + the true wrench and true jaw/finger forces, i.e.\ an ideal wrist F/T
+and tactile skin) and \textbf{current} (blind + every joint's raw motor torque $k_t i$).
+
+An earlier version of the task let a blind policy do without force (blind matched every force channel on every
+object: 0.71--0.82 placed vs 0.73--0.85), for three reasons we removed: the camera saw the object inside the
+closed hand, each object's exact size identified its fragility, and the tray height was known within the drop
+limit. The redesigned task occludes the object in the hand, varies its width unseen ($\pm8$\,\% for the hands),
+randomises mass ($0.6$--$1.6\times$), friction ($0.5$--$1.0$) and a hidden break threshold
+($1.5$--$3\times$, hands $2$--$4\times$ the gentlest grip that holds the object), and places the tray at $\pm5$\,cm
+with a 3\,cm camera error. Rewards are potential-based shaping~\cite{ng1999shaping} toward approach, grasp, lift,
+carry and lowering, $+10$ placed, $-5$ crushed, $-3$ dropped or lost, $-1.5$ for timing out without lifting, and
+failures pay the remaining episode's time cost. 80\,\% of training episodes are handed over part-way along a
+scripted pick-and-place (stratified over the plan), 20\,\% start from the full task. PPO~\cite{schulman2017ppo}
+(Stable-Baselines3~\cite{raffin2021sb3}), 16 environments per run, 15\,M steps (gripper) or 12\,M (hands).
+Evaluation is deterministic on fixed seeds: full task (from the pose above the object) and handed over part-way,
+150 episodes each.
+
+\subsection{The control interface decides whether the grasp is learned}
+\label{sec:rl:control}
+With free Cartesian control of the gripper (6\,mm steps, yaw, grip rate), 0 of 15 policies (5 observation sets
+$\times$ 3 seeds) placed anything from the full task after 15\,M steps, although two seed-40 pilots with identical
+settings had (0.37 and 0.23). Reaching, aligning and closing must all be found by exploration from 11\,cm above the
+object; most seeds never find them. Giving the gripper the residual interface used for the hands --- the arm
+follows a scripted pick-and-place plan at a pace the policy sets (at least 0.3 plan steps per step), plus a bounded
+offset ($\pm7$\,cm) and the grip --- every one of the 15 policies learns the full task
+(Table~\ref{tab:rlmatrix}). The same seed 0 went from 0.00 to 0.38--0.52 placed after only 5\,h. This dwarfs every
+sensing effect we measured, and it is a caution for RL sensing studies: an observation-set comparison is only
+meaningful once the policy class can learn the task at all.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Grasp-and-place, deterministic evaluation, mean $\pm$ sd over seeds. All robots use residual control
+on the scripted plan. ``Handed over'': started part-way.}
+\label{tab:rlmatrix}
+\resizebox{\columnwidth}{!}{\input{../generated/rl_matrix}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_rl_matrix.png}
+\caption{Grasp-and-place per seed: full task (dots, bar = mean) and handed over part-way (faint diamonds).}
+\label{fig:rlmatrix}
+\end{figure*}
+
+\subsection{Grasp-and-place: sensing results}
+\textbf{Gripper.} With residual control, blind, svc, oracle and current place 0.56, 0.57, 0.49 and 0.57 of
+full-task episodes and crush 15--22\,\%, with no ordering beyond seed noise, at every point of training. The
+ViperX gripper servo produces nearly the same 2--4\,N however hard it is commanded to close, so grip force is not a
+lever a policy can pull, and the remaining failures (crushes of the most fragile objects, drops) are not prevented
+by knowing the force. An early pilot (seed 0, 5\,h) suggested force cut crushing (blind 0.35 vs svc 0.19); with 15\,M
+steps and three seeds the blind policy caught up, so we report it as a learning-speed fluctuation, not an effect.
+
+\textbf{UR5e + LEAP.} The UR5e is the hardest embodiment: the LEAP grip force is a cliff in the command (a
+little past closing turns a gentle hold into a crush), and UR5e policies often stall the plan before the lift. No blind seed ever learned the full task (0 of 3;
+handed over 0.25), whereas 4 of 11 force-channel seeds did (current 2 of 3, svc\_basic 1 of 2, oracle 1 of 3; up
+to 0.59 placed), and force-channel policies place more when handed over (current 0.40, svc\_basic 0.39, oracle
+0.34). The improved svc channel did \emph{not} help on the UR5e (0 of 3, handed over 0.22): its pose-dependent bias
+fit occasionally diverges on this arm (one scripted replay in 12 exceeds 20\,N free-motion error), and the policy
+cannot trust it. Force information therefore helps the hand on the UR5e, the raw currents and the plain observer
+wrench carry it, and the improved channel needs a safeguard on stiff industrial arms.
+
+\textbf{How sure are these differences?} Table~\ref{tab:rlstats} gives each observation set's gain over blind
+with a 95\,\% hierarchical bootstrap interval (resampling seeds, then episodes within seeds). On the gripper every
+interval contains 0 in both success and crushing, which is the null result stated above. On the UR5e the gains of
+\code{current} (+0.33) and \code{svc_basic} (+0.25) are large, but their intervals reach down to 0: with three
+seeds, one of which fails for every set, the data show that a force channel \emph{can} make the hand task learnable
+on this arm, not that it does so reliably. The paired ablation below tests whether the successful policies actually rely on force.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Gain over blind in full-task success and crushing, mean and 95\,\% hierarchical bootstrap interval over
+seeds and episodes ($^*$: interval excludes 0).}
+\label{tab:rlstats}
+\resizebox{\columnwidth}{!}{\input{../generated/rl_stats}}
+\end{table}
+
+\input{sec_ablation}
+
+\textbf{ViperX + LEAP} runs are slower (0.5--0.7\,M steps/h with the estimator in the loop) and are reported as
+they finish; seed 0 blind places 0 from the full task and 0.35 handed over.
+
+\input{sec_tasks_v2}
+
+\section{Limitations}\label{sec:limits}
+Everything is simulated; the sensor model includes quantisation, noise, friction and domain randomisation, and
+optional real-servo effects (current lag, stale reads, Hall bias, thermal $k_t$ drift), but no hardware result is
+reported. RL comparisons use three seeds (two for some hand cells); seed variance is large on the hands, so the
+bootstrap intervals of the hand gains reach 0 even where the ablation shows the learned policies rely on force.
+Reward-variant and SAC blocks were planned and queued but did not run before the deadline, and peg insertion as
+configured is solved blind (0.96). On weight sorting the \code{svc} policies match an ideal sensor given the same mass feature (\code{oracle_plus}, 0.43 vs
+0.43) and do not beat it; the no-force and raw-current baselines fail partly by training collapse (two of three seeds never
+learn the full task), so their placed rates understate them and tray accuracy is the fairer measure. The imitation oracle
+differs from the estimator's overlay in opacity and in how often the hand group is drawn, and the advantage of training
+on current is unexplained (Sec.~\ref{sec:xsensor}). Location errors are reported on detected contact steps. Estimator
+constants other than the detection threshold and temperature were hand-picked, not tuned. The 2026 related-work entries are recent preprints and must be checked against the full papers.
+
+\section{Conclusion}
+Servo current is enough to recover where and roughly how hard a robot is touched on three embodiments, with
+honest uncertainty about where it cannot. Drawn into the image it is the best of eight input conditions for an
+imitation policy; given to RL it matches an ideal F/T + tactile oracle wherever force is used --- the hand policies
+that learned collapse without it, exactly as oracle policies do, and on weight sorting it is what lets the policy
+put an object on the right tray --- and where it is not,
+the reason is the task or the actuator, not the estimate. The largest effect on RL was neither sensor: it was
+whether the control interface let the policy find the grasp. Code, configurations, every run's log, evaluation and
+media, and the failed variants are released with this paper.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

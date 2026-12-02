@@ -1,0 +1,3132 @@
+{
+ "task": "weight_sort",
+ "robot": "vx300s",
+ "obs": "blind",
+ "reward": "shaped",
+ "algo": "ppo",
+ "seed": 4,
+ "n": 150,
+ "placed": 0.0,
+ "wrong_bin": 0.0,
+ "crushed": 0.02666666666666667,
+ "dropped": 0.0,
+ "lost": 0.0,
+ "timeout": 0.9733333333333334,
+ "unstable": 0.0,
+ "per_object": {
+  "foam_cube": {
+   "placed": 0.0,
+   "wrong_bin": 0.0,
+   "crushed": 0.0,
+   "dropped": 0.0,
+   "lost": 0.0,
+   "timeout": 1.0,
+   "unstable": 0.0
+  },
+  "soda_can": {
+   "placed": 0.0,
+   "wrong_bin": 0.0,
+   "crushed": 0.0,
+   "dropped": 0.0,
+   "lost": 0.0,
+   "timeout": 1.0,
+   "unstable": 0.0
+  },
+  "steel_weight": {
+   "placed": 0.0,
+   "wrong_bin": 0.0,
+   "crushed": 0.11764705882352941,
+   "dropped": 0.0,
+   "lost": 0.0,
+   "timeout": 0.8823529411764706,
+   "unstable": 0.0
+  },
+  "tennis_ball": {
+   "placed": 0.0,
+   "wrong_bin": 0.0,
+   "crushed": 0.0,
+   "dropped": 0.0,
+   "lost": 0.0,
+   "timeout": 1.0,
+   "unstable": 0.0
+  },
+  "wood_block": {
+   "placed": 0.0,
+   "wrong_bin": 0.0,
+   "crushed": 0.0,
+   "dropped": 0.0,
+   "lost": 0.0,
+   "timeout": 1.0,
+   "unstable": 0.0
+  }
+ },
+ "grip_ratio": 0.0976838132262279,
+ "metrics": {
+  "heavy": 0.5333333333333333,
+  "sorted": 0.0
+ },
+ "handover": {
+  "n": 150,
+  "placed": 0.14666666666666667,
+  "wrong_bin": 0.2,
+  "crushed": 0.15333333333333332,
+  "dropped": 0.11333333333333333,
+  "lost": 0.12666666666666668,
+  "timeout": 0.26,
+  "unstable": 0.0,
+  "per_object": {
+   "foam_cube": {
+    "placed": 0.07692307692307693,
+    "wrong_bin": 0.3076923076923077,
+    "crushed": 0.038461538461538464,
+    "dropped": 0.038461538461538464,
+    "lost": 0.07692307692307693,
+    "timeout": 0.46153846153846156,
+    "unstable": 0.0
+   },
+   "soda_can": {
+    "placed": 0.07692307692307693,
+    "wrong_bin": 0.2692307692307692,
+    "crushed": 0.3076923076923077,
+    "dropped": 0.07692307692307693,
+    "lost": 0.11538461538461539,
+    "timeout": 0.15384615384615385,
+    "unstable": 0.0
+   },
+   "steel_weight": {
+    "placed": 0.20588235294117646,
+    "wrong_bin": 0.0,
+    "crushed": 0.3235294117647059,
+    "dropped": 0.17647058823529413,
+    "lost": 0.08823529411764706,
+    "timeout": 0.20588235294117646,
+    "unstable": 0.0
+   },
+   "tennis_ball": {
+    "placed": 0.05128205128205128,
+    "wrong_bin": 0.1794871794871795,
+    "crushed": 0.0,
+    "dropped": 0.1794871794871795,
+    "lost": 0.23076923076923078,
+    "timeout": 0.358974358974359,
+    "unstable": 0.0
+   },
+   "wood_block": {
+    "placed": 0.36,
+    "wrong_bin": 0.32,
+    "crushed": 0.12,
+    "dropped": 0.04,
+    "lost": 0.08,
+    "timeout": 0.08,
+    "unstable": 0.0
+   }
+  },
+  "grip_ratio": 0.43711377828104525,
+  "metrics": {
+   "heavy": 0.5333333333333333,
+   "sorted": 0.14666666666666667
+  }
+ },
+ "episodes": [
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.2532285540034857,
+   "max_grip": 0.19907878077934443,
+   "f_break": 4.229241239223915,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.30183405678254266,
+   "max_grip": 0.39626415921544633,
+   "f_break": 3.5029032392866086,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.08015196605649971,
+   "max_grip": 1.1556399471545347,
+   "f_break": 1.5,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.06740614187553956,
+   "max_grip": 1.757416147506584,
+   "f_break": 1.5,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.05955181855758511,
+   "max_grip": 0.0,
+   "f_break": 8.777693983895414,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.2701149654301285,
+   "max_grip": 1.228861808950962,
+   "f_break": 11.017366310181483,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.3333461746662102,
+   "max_grip": 1.6440962918808377,
+   "f_break": 4.479653703135897,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.3090138344179289,
+   "max_grip": 0.6147300436155608,
+   "f_break": 8.233169624466008,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.32525766552793706,
+   "max_grip": 0.9692272639436659,
+   "f_break": 5.514066238266123,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.05437338850733009,
+   "max_grip": 1.036988856588637,
+   "f_break": 1.5,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.09827144442228161,
+   "max_grip": 0.7273609667774038,
+   "f_break": 3.618464745825269,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.2814107135563041,
+   "max_grip": 0.4108409764636355,
+   "f_break": 9.227807690795325,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.05423982219090937,
+   "max_grip": 1.5871443689072962,
+   "f_break": 1.5,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.3237638877671729,
+   "max_grip": 0.9420497475712781,
+   "f_break": 4.947123297292776,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.11474600903644593,
+   "max_grip": 0.6357777000008457,
+   "f_break": 5.529550397108818,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.31498248681616875,
+   "max_grip": 1.4874899727685174,
+   "f_break": 6.995184162302672,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.06521696038709524,
+   "max_grip": 0.0,
+   "f_break": 7.749513754732554,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.11669358826657797,
+   "max_grip": 0.5336404748809842,
+   "f_break": 5.5776020224826794,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.06388750445517935,
+   "max_grip": 0.0,
+   "f_break": 6.508088057422045,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.0782833687037153,
+   "max_grip": 0.6939438925602731,
+   "f_break": 5.325606842056555,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.3410795248692893,
+   "max_grip": 1.4729458798683424,
+   "f_break": 6.361601425395249,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.11475512305213692,
+   "max_grip": 0.6244881608229335,
+   "f_break": 6.34967573118144,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.09727270745103225,
+   "max_grip": 0.5095904785931267,
+   "f_break": 8.338194148687753,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.09840800084584908,
+   "max_grip": 0.0,
+   "f_break": 5.701682158400148,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.10589852825897032,
+   "max_grip": 1.2474070856753499,
+   "f_break": 2.5446108621454946,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.06744897527695654,
+   "max_grip": 0.0,
+   "f_break": 6.147546673441438,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.32205398597369617,
+   "max_grip": 1.8457992176944966,
+   "f_break": 4.808943295819729,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.3043009514770266,
+   "max_grip": 0.0,
+   "f_break": 5.145935327651966,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.2687794438365928,
+   "max_grip": 1.4475675130027899,
+   "f_break": 6.975441860393008,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.33496153949040514,
+   "max_grip": 1.6448201237835873,
+   "f_break": 6.212067430418444,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.052673166974330984,
+   "max_grip": 0.7512127925793534,
+   "f_break": 6.2396400462077155,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.10285068747851991,
+   "max_grip": 0.17125279120401815,
+   "f_break": 9.410219228868169,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.2618843583008968,
+   "max_grip": 0.5713155395763229,
+   "f_break": 6.509257674895327,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.1146699097587487,
+   "max_grip": 1.6931169401702175,
+   "f_break": 5.132389863438255,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.30153369120297396,
+   "max_grip": 0.1349700730245442,
+   "f_break": 4.637900333425702,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.3308193137251599,
+   "max_grip": 1.6400337828955478,
+   "f_break": 6.026601978022432,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.28523324446300913,
+   "max_grip": 1.498552684728993,
+   "f_break": 7.258962444941878,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.32388863909572696,
+   "max_grip": 0.9964189253149585,
+   "f_break": 9.274220742216391,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.25744558924710736,
+   "max_grip": 2.3858528159678563,
+   "f_break": 5.418979836590926,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.11544006985404691,
+   "max_grip": 0.4363706224600267,
+   "f_break": 6.580060528631143,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.297087138716209,
+   "max_grip": 0.409207489015527,
+   "f_break": 2.9603425154702814,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.10369325635666105,
+   "max_grip": 0.0,
+   "f_break": 4.705630911813403,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.11188422534489187,
+   "max_grip": 0.0,
+   "f_break": 7.828470631037049,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.11222175695753911,
+   "max_grip": 0.39668541698003706,
+   "f_break": 3.6232807181472224,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.317849517603825,
+   "max_grip": 0.3005630092743438,
+   "f_break": 6.7223183821819275,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.3088387228708112,
+   "max_grip": 0.49822528187588655,
+   "f_break": 10.057137712359577,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.26271232889680834,
+   "max_grip": 0.6586004080809329,
+   "f_break": 4.025246357670078,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.3076011359320371,
+   "max_grip": 0.0,
+   "f_break": 5.178002444249752,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.08878990747353618,
+   "max_grip": 0.0,
+   "f_break": 8.674878017220026,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.31444131397398223,
+   "max_grip": 0.5960080411276907,
+   "f_break": 4.255628357131223,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.28289116456622043,
+   "max_grip": 0.0,
+   "f_break": 6.738613774631357,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.2991969545485332,
+   "max_grip": 1.9845444669528307,
+   "f_break": 3.8913115384920482,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.06444949169522679,
+   "max_grip": 1.3340609801728405,
+   "f_break": 6.141802267399702,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.07944330104653928,
+   "max_grip": 0.2589435336720335,
+   "f_break": 2.2243334983266396,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.09991514620401731,
+   "max_grip": 1.24407984335525,
+   "f_break": 1.5,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.34774298954763294,
+   "max_grip": 0.31038595999236956,
+   "f_break": 3.884445894850485,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.07521012464193737,
+   "max_grip": 0.7212054288348634,
+   "f_break": 8.248202915453996,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.2661617891666701,
+   "max_grip": 0.035309587566073115,
+   "f_break": 5.152830756127351,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.050537417644189085,
+   "max_grip": 0.0,
+   "f_break": 6.603851357851157,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.0968132612361495,
+   "max_grip": 0.5391967900845591,
+   "f_break": 5.829579062447737,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.26678687800191686,
+   "max_grip": 0.3381577365394932,
+   "f_break": 7.697682472959832,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.3252100234670824,
+   "max_grip": 0.0,
+   "f_break": 7.768499338272614,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.2510740897320715,
+   "max_grip": 0.7160240556439781,
+   "f_break": 3.6402176003107987,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.11279344717686594,
+   "max_grip": 0.0,
+   "f_break": 7.42758796563229,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.2629883900831418,
+   "max_grip": 0.0,
+   "f_break": 7.259192547595357,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.3340938977255114,
+   "max_grip": 1.5614711853646595,
+   "f_break": 7.721871438132771,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.11244373912094607,
+   "max_grip": 0.0,
+   "f_break": 5.024241798989623,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.07601451280374152,
+   "max_grip": 0.0,
+   "f_break": 5.2802621399833525,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.05575695247196771,
+   "max_grip": 0.0,
+   "f_break": 6.619951127780353,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.11173141973036671,
+   "max_grip": 0.5296847080310666,
+   "f_break": 5.79104364466686,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.2678964175283266,
+   "max_grip": 0.6017940710068581,
+   "f_break": 4.560005300551933,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.264802709684833,
+   "max_grip": 1.1406826990109606,
+   "f_break": 4.749586103953455,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.2906034296572699,
+   "max_grip": 0.30219539698196357,
+   "f_break": 3.0001860888966125,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.09874199358211273,
+   "max_grip": 0.563457952045217,
+   "f_break": 4.855349851173868,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.08183123214542551,
+   "max_grip": 0.0,
+   "f_break": 7.359814124574729,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.274575490433179,
+   "max_grip": 0.6622343177476382,
+   "f_break": 6.403884467560215,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.3305301272231922,
+   "max_grip": 0.5639961618941087,
+   "f_break": 9.328404297862765,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.2631764929127934,
+   "max_grip": 0.7507899058425043,
+   "f_break": 5.92502757808927,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.3431202237009985,
+   "max_grip": 0.0,
+   "f_break": 5.262032443257824,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.05455233433043084,
+   "max_grip": 0.0,
+   "f_break": 4.891008638251543,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.2915672092067968,
+   "max_grip": 2.183398218235131,
+   "f_break": 3.7453737216031238,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.3273285881855358,
+   "max_grip": 0.30872040777382254,
+   "f_break": 6.2666906186384885,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.2927879184597011,
+   "max_grip": 1.411798641184518,
+   "f_break": 3.8137134234772128,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.3159685530319307,
+   "max_grip": 0.0,
+   "f_break": 6.65977981586619,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.2905258761742767,
+   "max_grip": 0.2151887473655176,
+   "f_break": 8.317465311884336,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.10256250774561902,
+   "max_grip": 0.4546828786597916,
+   "f_break": 5.540363390377954,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.2875661291724718,
+   "max_grip": 0.0,
+   "f_break": 5.711331554552062,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.340591220808631,
+   "max_grip": 1.260810920752481,
+   "f_break": 4.561747504668327,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.31473937993125894,
+   "max_grip": 1.4408492643599085,
+   "f_break": 5.5730233587565445,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.10841420329029477,
+   "max_grip": 1.3756676201961318,
+   "f_break": 10.180788672413874,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.31100409988391864,
+   "max_grip": 1.3188564921312895,
+   "f_break": 8.891018538876015,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.07945120253401498,
+   "max_grip": 1.7054197149480177,
+   "f_break": 8.470740561138273,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.10104894890333521,
+   "max_grip": 1.143316549147872,
+   "f_break": 1.5,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.26620522379162476,
+   "max_grip": 1.5510271993820943,
+   "f_break": 7.608958508799418,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.09593349324010875,
+   "max_grip": 0.5395789174691508,
+   "f_break": 9.42168243927963,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.27757458578147454,
+   "max_grip": 0.9690131121237942,
+   "f_break": 9.199216899863018,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.34241496959422246,
+   "max_grip": 0.6235057511909279,
+   "f_break": 3.522863970002865,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.09197668981742532,
+   "max_grip": 0.06480459902749496,
+   "f_break": 6.967304744992465,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.05390003915577687,
+   "max_grip": 0.7049139371626749,
+   "f_break": 4.147159670825209,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.33556998834166635,
+   "max_grip": 1.334450721094724,
+   "f_break": 4.651200435285126,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.05343419278950974,
+   "max_grip": 1.010574336047887,
+   "f_break": 4.383868327399282,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.09767872664460348,
+   "max_grip": 0.35940675500891495,
+   "f_break": 6.634739435287134,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.2744229954503723,
+   "max_grip": 0.8747472506440073,
+   "f_break": 2.3982011962603416,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.29795814452519415,
+   "max_grip": 2.291848809232077,
+   "f_break": 6.260513514720892,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.3309134454360409,
+   "max_grip": 0.1645027113188638,
+   "f_break": 8.135832918366233,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.3485745192717097,
+   "max_grip": 0.5587196098248783,
+   "f_break": 9.693693191540467,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.2633046078762084,
+   "max_grip": 0.24344140817995807,
+   "f_break": 10.504314238655228,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.11232588407273594,
+   "max_grip": 0.3414386427175762,
+   "f_break": 5.206070231476036,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.3285489455506262,
+   "max_grip": 0.9394747493364811,
+   "f_break": 8.221892572946903,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.08653689268152052,
+   "max_grip": 0.0,
+   "f_break": 8.26394672043542,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.2526248400060862,
+   "max_grip": 0.1539542987193458,
+   "f_break": 7.60514348494675,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.09918464600386621,
+   "max_grip": 0.5132240539035459,
+   "f_break": 6.06180564957902,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.33559637804891174,
+   "max_grip": 22.51039677073704,
+   "f_break": 6.551439417888709,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.30539449235805644,
+   "max_grip": 1.05600409557373,
+   "f_break": 6.699549564151161,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.3450360789173934,
+   "max_grip": 0.7951756745537587,
+   "f_break": 8.196165424816156,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.34473938917836733,
+   "max_grip": 0.0,
+   "f_break": 5.3095647121305865,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.08397588562294583,
+   "max_grip": 0.715955888586048,
+   "f_break": 9.318816048134952,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.11018576607759903,
+   "max_grip": 0.4129762902571491,
+   "f_break": 8.574822197174463,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.2873477406773901,
+   "max_grip": 0.32371588245804994,
+   "f_break": 4.082603201384432,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.09510179648996651,
+   "max_grip": 0.0,
+   "f_break": 8.238074516055322,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.2681830170768985,
+   "max_grip": 0.5630346409744051,
+   "f_break": 6.159103485693594,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.11763205000215621,
+   "max_grip": 0.6734273988125351,
+   "f_break": 6.4266322615514415,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.2685198139082186,
+   "max_grip": 0.0,
+   "f_break": 5.19631879361474,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.3481705196460839,
+   "max_grip": 1.4203244453939448,
+   "f_break": 4.543522806129926,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.09036342260250922,
+   "max_grip": 0.5861438059975791,
+   "f_break": 5.026700012601069,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.11835360615832326,
+   "max_grip": 0.5623433464852168,
+   "f_break": 4.869618995486758,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.059557661785203386,
+   "max_grip": 1.7834417005429717,
+   "f_break": 5.652861396905867,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.11424817765136738,
+   "max_grip": 0.4227745838523379,
+   "f_break": 4.805646668245357,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.2648116542565867,
+   "max_grip": 0.48498300363038616,
+   "f_break": 5.022901864960898,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.11589016189488899,
+   "max_grip": 1.0655227514239498,
+   "f_break": 8.27421818680806,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.08065750216424276,
+   "max_grip": 0.5798899059741451,
+   "f_break": 4.031479934198373,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.08230168408518033,
+   "max_grip": 0.7843554181345332,
+   "f_break": 4.0241852335388755,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.28938625725143263,
+   "max_grip": 1.5457890028480257,
+   "f_break": 7.59834717773169,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.10729468198205327,
+   "max_grip": 0.7733914923836989,
+   "f_break": 5.83542145319602,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.08099485902096659,
+   "max_grip": 0.0,
+   "f_break": 6.024432914287134,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.3053025961239595,
+   "max_grip": 0.0,
+   "f_break": 4.980669612202653,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.3228065012699475,
+   "max_grip": 0.21303925967371326,
+   "f_break": 6.1279154264418345,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.08506053556837272,
+   "max_grip": 0.0,
+   "f_break": 7.094096976091466,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.251495005221372,
+   "max_grip": 0.3974299310245706,
+   "f_break": 9.688562210277215,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.10951228675706748,
+   "max_grip": 1.6766958476396898,
+   "f_break": 1.6436108176653443,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.0830005118249008,
+   "max_grip": 0.2476101975396378,
+   "f_break": 4.738607754151904,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.10115290094271034,
+   "max_grip": 0.28169858968793315,
+   "f_break": 6.140729565462202,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.2856035037018795,
+   "max_grip": 1.6362147418371595,
+   "f_break": 6.765739979141414,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.33165004281735094,
+   "max_grip": 0.5561705105921615,
+   "f_break": 6.105900647784212,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.2752548702163229,
+   "max_grip": 0.20853436816946044,
+   "f_break": 5.141413651584474,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.11607977198134117,
+   "max_grip": 0.4814184695069702,
+   "f_break": 9.48674970578426,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.1178385283905819,
+   "max_grip": 0.6684454782202977,
+   "f_break": 4.577849042406808,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.06267555880558259,
+   "max_grip": 0.45030967194177446,
+   "f_break": 6.3283710209867685,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.3486865585643345,
+   "max_grip": 1.9790122880865502,
+   "f_break": 4.2930143722193685,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.3499428386348782,
+   "max_grip": 2.2632669893118984,
+   "f_break": 7.601753730249986,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.2532285540034857,
+   "max_grip": 0.1884434365635198,
+   "f_break": 4.229241239223915,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tennis_ball",
+   "mass": 0.30183405678254266,
+   "max_grip": 3.410246905190779,
+   "f_break": 3.5029032392866086,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.08015196605649971,
+   "max_grip": 1.6598433949585314,
+   "f_break": 1.5,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.06740614187553956,
+   "max_grip": 0.8456810146833249,
+   "f_break": 1.5,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "foam_cube",
+   "mass": 0.05955181855758511,
+   "max_grip": 1.9170542307246898,
+   "f_break": 8.777693983895414,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "wood_block",
+   "mass": 0.2701149654301285,
+   "max_grip": 3.445308351596074,
+   "f_break": 11.017366310181483,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "steel_weight",
+   "mass": 0.3333461746662102,
+   "max_grip": 2.8831798661688683,
+   "f_break": 4.479653703135897,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "wood_block",
+   "mass": 0.3090138344179289,
+   "max_grip": 3.400012962756837,
+   "f_break": 8.233169624466008,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "steel_weight",
+   "mass": 0.32525766552793706,
+   "max_grip": 2.6744405396980673,
+   "f_break": 5.514066238266123,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.05437338850733009,
+   "max_grip": 1.5421207442666522,
+   "f_break": 1.5,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.09827144442228161,
+   "max_grip": 0.011679960008724795,
+   "f_break": 3.618464745825269,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "wood_block",
+   "mass": 0.2814107135563041,
+   "max_grip": 2.3288978134969707,
+   "f_break": 9.227807690795325,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.05423982219090937,
+   "max_grip": 1.5406015801027215,
+   "f_break": 1.5,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "soda_can",
+   "mass": 0.3237638877671729,
+   "max_grip": 29.685303469127952,
+   "f_break": 4.947123297292776,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.11474600903644593,
+   "max_grip": 0.21113368627744888,
+   "f_break": 5.529550397108818,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "wood_block",
+   "mass": 0.31498248681616875,
+   "max_grip": 74.5839786185187,
+   "f_break": 6.995184162302672,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "foam_cube",
+   "mass": 0.06521696038709524,
+   "max_grip": 1.8384287406890676,
+   "f_break": 7.749513754732554,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "tennis_ball",
+   "mass": 0.11669358826657797,
+   "max_grip": 3.482619385829076,
+   "f_break": 5.5776020224826794,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "foam_cube",
+   "mass": 0.06388750445517935,
+   "max_grip": 2.726075794914285,
+   "f_break": 6.508088057422045,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "soda_can",
+   "mass": 0.0782833687037153,
+   "max_grip": 2.8439411485048747,
+   "f_break": 5.325606842056555,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.3410795248692893,
+   "max_grip": 1.0046354005965243,
+   "f_break": 6.361601425395249,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.11475512305213692,
+   "max_grip": 0.570027911114112,
+   "f_break": 6.34967573118144,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "soda_can",
+   "mass": 0.09727270745103225,
+   "max_grip": 2.9179371787187254,
+   "f_break": 8.338194148687753,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "foam_cube",
+   "mass": 0.09840800084584908,
+   "max_grip": 2.9470912486912653,
+   "f_break": 5.701682158400148,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.10589852825897032,
+   "max_grip": 2.5683422173266046,
+   "f_break": 2.5446108621454946,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "foam_cube",
+   "mass": 0.06744897527695654,
+   "max_grip": 2.12876326677086,
+   "f_break": 6.147546673441438,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "steel_weight",
+   "mass": 0.32205398597369617,
+   "max_grip": 2.901495420706899,
+   "f_break": 4.808943295819729,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_cube",
+   "mass": 0.3043009514770266,
+   "max_grip": 2.294913362790406,
+   "f_break": 5.145935327651966,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.2687794438365928,
+   "max_grip": 3.245275313609556,
+   "f_break": 6.975441860393008,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "soda_can",
+   "mass": 0.33496153949040514,
+   "max_grip": 3.333557158683549,
+   "f_break": 6.212067430418444,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "tennis_ball",
+   "mass": 0.052673166974330984,
+   "max_grip": 1.7216803314376656,
+   "f_break": 6.2396400462077155,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "wood_block",
+   "mass": 0.10285068747851991,
+   "max_grip": 16.306844251283394,
+   "f_break": 9.410219228868169,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "wood_block",
+   "mass": 0.2618843583008968,
+   "max_grip": 3.9461324839769465,
+   "f_break": 6.509257674895327,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "soda_can",
+   "mass": 0.1146699097587487,
+   "max_grip": 34.145081854476715,
+   "f_break": 5.132389863438255,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.30153369120297396,
+   "max_grip": 0.018237298638765956,
+   "f_break": 4.637900333425702,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "soda_can",
+   "mass": 0.3308193137251599,
+   "max_grip": 37.16191056609261,
+   "f_break": 6.026601978022432,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "steel_weight",
+   "mass": 0.28523324446300913,
+   "max_grip": 2.894384957259435,
+   "f_break": 7.258962444941878,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "wood_block",
+   "mass": 0.32388863909572696,
+   "max_grip": 2.4919588857430304,
+   "f_break": 9.274220742216391,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "steel_weight",
+   "mass": 0.25744558924710736,
+   "max_grip": 2.694155760082784,
+   "f_break": 5.418979836590926,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.11544006985404691,
+   "max_grip": 0.006374339148626278,
+   "f_break": 6.580060528631143,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.297087138716209,
+   "max_grip": 0.3608267823340441,
+   "f_break": 2.9603425154702814,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.10369325635666105,
+   "max_grip": 0.2012738998921145,
+   "f_break": 4.705630911813403,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "foam_cube",
+   "mass": 0.11188422534489187,
+   "max_grip": 2.730285436142218,
+   "f_break": 7.828470631037049,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.11222175695753911,
+   "max_grip": 0.005435009708643367,
+   "f_break": 3.6232807181472224,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "soda_can",
+   "mass": 0.317849517603825,
+   "max_grip": 3.169707881462408,
+   "f_break": 6.7223183821819275,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "wood_block",
+   "mass": 0.3088387228708112,
+   "max_grip": 3.6839021626168993,
+   "f_break": 10.057137712359577,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.26271232889680834,
+   "max_grip": 0.017307637179156395,
+   "f_break": 4.025246357670078,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.3076011359320371,
+   "max_grip": 0.2858440712735798,
+   "f_break": 5.178002444249752,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.08878990747353618,
+   "max_grip": 0.25890098425029434,
+   "f_break": 8.674878017220026,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "tennis_ball",
+   "mass": 0.31444131397398223,
+   "max_grip": 3.5590400916880447,
+   "f_break": 4.255628357131223,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.28289116456622043,
+   "max_grip": 0.0,
+   "f_break": 6.738613774631357,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "steel_weight",
+   "mass": 0.2991969545485332,
+   "max_grip": 2.890040455203021,
+   "f_break": 3.8913115384920482,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "soda_can",
+   "mass": 0.06444949169522679,
+   "max_grip": 61.897975878382155,
+   "f_break": 6.141802267399702,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.07944330104653928,
+   "max_grip": 7.712345210591226,
+   "f_break": 2.2243334983266396,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.09991514620401731,
+   "max_grip": 1.5108409691999503,
+   "f_break": 1.5,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "tennis_ball",
+   "mass": 0.34774298954763294,
+   "max_grip": 2.4524473964029103,
+   "f_break": 3.884445894850485,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "soda_can",
+   "mass": 0.07521012464193737,
+   "max_grip": 3.129978036734415,
+   "f_break": 8.248202915453996,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.2661617891666701,
+   "max_grip": 0.19744916387512731,
+   "f_break": 5.152830756127351,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "soda_can",
+   "mass": 0.050537417644189085,
+   "max_grip": 24.839565034214786,
+   "f_break": 6.603851357851157,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "wood_block",
+   "mass": 0.0968132612361495,
+   "max_grip": 4.058608642611816,
+   "f_break": 5.829579062447737,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "soda_can",
+   "mass": 0.26678687800191686,
+   "max_grip": 22.105855305501876,
+   "f_break": 7.697682472959832,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.3252100234670824,
+   "max_grip": 0.5050521971235032,
+   "f_break": 7.768499338272614,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.2510740897320715,
+   "max_grip": 58.38405635023071,
+   "f_break": 3.6402176003107987,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.11279344717686594,
+   "max_grip": 0.24048281146147907,
+   "f_break": 7.42758796563229,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.2629883900831418,
+   "max_grip": 0.0,
+   "f_break": 7.259192547595357,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.3340938977255114,
+   "max_grip": 0.4302978644168357,
+   "f_break": 7.721871438132771,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "foam_cube",
+   "mass": 0.11244373912094607,
+   "max_grip": 0.3480847407686777,
+   "f_break": 5.024241798989623,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "soda_can",
+   "mass": 0.07601451280374152,
+   "max_grip": 3.1089578281384243,
+   "f_break": 5.2802621399833525,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_cube",
+   "mass": 0.05575695247196771,
+   "max_grip": 1.4201457363998455,
+   "f_break": 6.619951127780353,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "soda_can",
+   "mass": 0.11173141973036671,
+   "max_grip": 27.93452461276172,
+   "f_break": 5.79104364466686,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "steel_weight",
+   "mass": 0.2678964175283266,
+   "max_grip": 2.804293491599109,
+   "f_break": 4.560005300551933,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "steel_weight",
+   "mass": 0.264802709684833,
+   "max_grip": 2.4800916029449604,
+   "f_break": 4.749586103953455,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.2906034296572699,
+   "max_grip": 0.14573870750100315,
+   "f_break": 3.0001860888966125,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tennis_ball",
+   "mass": 0.09874199358211273,
+   "max_grip": 3.607722556765961,
+   "f_break": 4.855349851173868,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "foam_cube",
+   "mass": 0.08183123214542551,
+   "max_grip": 1.674506107996531,
+   "f_break": 7.359814124574729,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "wood_block",
+   "mass": 0.274575490433179,
+   "max_grip": 3.394544213705766,
+   "f_break": 6.403884467560215,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "wood_block",
+   "mass": 0.3305301272231922,
+   "max_grip": 4.3580566946356765,
+   "f_break": 9.328404297862765,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "tennis_ball",
+   "mass": 0.2631764929127934,
+   "max_grip": 3.4440492852886195,
+   "f_break": 5.92502757808927,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.3431202237009985,
+   "max_grip": 0.7366685340371419,
+   "f_break": 5.262032443257824,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "foam_cube",
+   "mass": 0.05455233433043084,
+   "max_grip": 1.8240021567773648,
+   "f_break": 4.891008638251543,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "steel_weight",
+   "mass": 0.2915672092067968,
+   "max_grip": 2.458813369786566,
+   "f_break": 3.7453737216031238,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.3273285881855358,
+   "max_grip": 0.0274374554351075,
+   "f_break": 6.2666906186384885,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "steel_weight",
+   "mass": 0.2927879184597011,
+   "max_grip": 2.981425253472831,
+   "f_break": 3.8137134234772128,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tennis_ball",
+   "mass": 0.3159685530319307,
+   "max_grip": 3.5256213841152935,
+   "f_break": 6.65977981586619,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "wood_block",
+   "mass": 0.2905258761742767,
+   "max_grip": 4.0723997420823554,
+   "f_break": 8.317465311884336,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tennis_ball",
+   "mass": 0.10256250774561902,
+   "max_grip": 3.5628838701408974,
+   "f_break": 5.540363390377954,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "foam_cube",
+   "mass": 0.2875661291724718,
+   "max_grip": 19.12513574266209,
+   "f_break": 5.711331554552062,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.340591220808631,
+   "max_grip": 14.562022619613888,
+   "f_break": 4.561747504668327,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.31473937993125894,
+   "max_grip": 26.4086782617149,
+   "f_break": 5.5730233587565445,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_block",
+   "mass": 0.10841420329029477,
+   "max_grip": 2.915430682298805,
+   "f_break": 10.180788672413874,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "soda_can",
+   "mass": 0.31100409988391864,
+   "max_grip": 3.2361951474841097,
+   "f_break": 8.891018538876015,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "soda_can",
+   "mass": 0.07945120253401498,
+   "max_grip": 3.1896529730201326,
+   "f_break": 8.470740561138273,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.10104894890333521,
+   "max_grip": 0.1593555050355191,
+   "f_break": 1.5,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_block",
+   "mass": 0.26620522379162476,
+   "max_grip": 3.17904852065643,
+   "f_break": 7.608958508799418,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "wood_block",
+   "mass": 0.09593349324010875,
+   "max_grip": 4.0672855450799865,
+   "f_break": 9.42168243927963,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "wood_block",
+   "mass": 0.27757458578147454,
+   "max_grip": 63.77472618909124,
+   "f_break": 9.199216899863018,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.34241496959422246,
+   "max_grip": 0.6275240495273517,
+   "f_break": 3.522863970002865,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.09197668981742532,
+   "max_grip": 0.9932917145253587,
+   "f_break": 6.967304744992465,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "tennis_ball",
+   "mass": 0.05390003915577687,
+   "max_grip": 1.620585821385575,
+   "f_break": 4.147159670825209,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.33556998834166635,
+   "max_grip": 2.870768786566572,
+   "f_break": 4.651200435285126,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tennis_ball",
+   "mass": 0.05343419278950974,
+   "max_grip": 3.529510133829576,
+   "f_break": 4.383868327399282,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "tennis_ball",
+   "mass": 0.09767872664460348,
+   "max_grip": 3.3667120973806406,
+   "f_break": 6.634739435287134,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.2744229954503723,
+   "max_grip": 2.414167605348033,
+   "f_break": 2.3982011962603416,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "steel_weight",
+   "mass": 0.29795814452519415,
+   "max_grip": 2.986778284766828,
+   "f_break": 6.260513514720892,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.3309134454360409,
+   "max_grip": 3.0776321829978275,
+   "f_break": 8.135832918366233,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "wood_block",
+   "mass": 0.3485745192717097,
+   "max_grip": 4.2897827071468555,
+   "f_break": 9.693693191540467,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "wood_block",
+   "mass": 0.2633046078762084,
+   "max_grip": 4.293747915697543,
+   "f_break": 10.504314238655228,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tennis_ball",
+   "mass": 0.11232588407273594,
+   "max_grip": 1.4578227813131173,
+   "f_break": 5.206070231476036,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.3285489455506262,
+   "max_grip": 2.9039073789048566,
+   "f_break": 8.221892572946903,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.08653689268152052,
+   "max_grip": 2.1055887083645644,
+   "f_break": 8.26394672043542,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "soda_can",
+   "mass": 0.2526248400060862,
+   "max_grip": 97.71733476116864,
+   "f_break": 7.60514348494675,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "tennis_ball",
+   "mass": 0.09918464600386621,
+   "max_grip": 1.1703712384880245,
+   "f_break": 6.06180564957902,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "steel_weight",
+   "mass": 0.33559637804891174,
+   "max_grip": 2.6113579815133416,
+   "f_break": 6.551439417888709,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "steel_weight",
+   "mass": 0.30539449235805644,
+   "max_grip": 1.4969369782969777,
+   "f_break": 6.699549564151161,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "soda_can",
+   "mass": 0.3450360789173934,
+   "max_grip": 3.3225699044609205,
+   "f_break": 8.196165424816156,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.34473938917836733,
+   "max_grip": 0.0,
+   "f_break": 5.3095647121305865,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "wood_block",
+   "mass": 0.08397588562294583,
+   "max_grip": 3.699210624637478,
+   "f_break": 9.318816048134952,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "wood_block",
+   "mass": 0.11018576607759903,
+   "max_grip": 3.823730008800311,
+   "f_break": 8.574822197174463,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "tennis_ball",
+   "mass": 0.2873477406773901,
+   "max_grip": 3.210424968683613,
+   "f_break": 4.082603201384432,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "foam_cube",
+   "mass": 0.09510179648996651,
+   "max_grip": 3.179560712560208,
+   "f_break": 8.238074516055322,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tennis_ball",
+   "mass": 0.2681830170768985,
+   "max_grip": 3.4931750991272827,
+   "f_break": 6.159103485693594,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "tennis_ball",
+   "mass": 0.11763205000215621,
+   "max_grip": 2.321475905649596,
+   "f_break": 6.4266322615514415,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.2685198139082186,
+   "max_grip": 0.8830780417763652,
+   "f_break": 5.19631879361474,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "steel_weight",
+   "mass": 0.3481705196460839,
+   "max_grip": 2.8353088340270354,
+   "f_break": 4.543522806129926,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "tennis_ball",
+   "mass": 0.09036342260250922,
+   "max_grip": 2.741174558762125,
+   "f_break": 5.026700012601069,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "tennis_ball",
+   "mass": 0.11835360615832326,
+   "max_grip": 3.5953039504719295,
+   "f_break": 4.869618995486758,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "soda_can",
+   "mass": 0.059557661785203386,
+   "max_grip": 3.20393219898069,
+   "f_break": 5.652861396905867,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "tennis_ball",
+   "mass": 0.11424817765136738,
+   "max_grip": 3.5002461422097584,
+   "f_break": 4.805646668245357,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.2648116542565867,
+   "max_grip": 0.005074637572956659,
+   "f_break": 5.022901864960898,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "wood_block",
+   "mass": 0.11589016189488899,
+   "max_grip": 4.251113454410065,
+   "f_break": 8.27421818680806,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "tennis_ball",
+   "mass": 0.08065750216424276,
+   "max_grip": 3.620283434895248,
+   "f_break": 4.031479934198373,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tennis_ball",
+   "mass": 0.08230168408518033,
+   "max_grip": 3.281504564669677,
+   "f_break": 4.0241852335388755,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "steel_weight",
+   "mass": 0.28938625725143263,
+   "max_grip": 0.5371011986681868,
+   "f_break": 7.59834717773169,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "soda_can",
+   "mass": 0.10729468198205327,
+   "max_grip": 3.1422701337331755,
+   "f_break": 5.83542145319602,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.08099485902096659,
+   "max_grip": 0.0,
+   "f_break": 6.024432914287134,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_cube",
+   "mass": 0.3053025961239595,
+   "max_grip": 0.0,
+   "f_break": 4.980669612202653,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.3228065012699475,
+   "max_grip": 0.38055754767681554,
+   "f_break": 6.1279154264418345,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "foam_cube",
+   "mass": 0.08506053556837272,
+   "max_grip": 1.9293354689017006,
+   "f_break": 7.094096976091466,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "wood_block",
+   "mass": 0.251495005221372,
+   "max_grip": 3.997380081771341,
+   "f_break": 9.688562210277215,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "steel_weight",
+   "mass": 0.10951228675706748,
+   "max_grip": 1.6562250108330403,
+   "f_break": 1.6436108176653443,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.0830005118249008,
+   "max_grip": 0.0,
+   "f_break": 4.738607754151904,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "tennis_ball",
+   "mass": 0.10115290094271034,
+   "max_grip": 3.5344884199099793,
+   "f_break": 6.140729565462202,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "steel_weight",
+   "mass": 0.2856035037018795,
+   "max_grip": 2.852177169988253,
+   "f_break": 6.765739979141414,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tennis_ball",
+   "mass": 0.33165004281735094,
+   "max_grip": 0.34064394050175656,
+   "f_break": 6.105900647784212,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "tennis_ball",
+   "mass": 0.2752548702163229,
+   "max_grip": 3.6233810772926236,
+   "f_break": 5.141413651584474,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_block",
+   "mass": 0.11607977198134117,
+   "max_grip": 3.30623026051206,
+   "f_break": 9.48674970578426,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tennis_ball",
+   "mass": 0.1178385283905819,
+   "max_grip": 3.4233776601337307,
+   "f_break": 4.577849042406808,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "wood_block",
+   "mass": 0.06267555880558259,
+   "max_grip": 4.148771924694449,
+   "f_break": 6.3283710209867685,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "steel_weight",
+   "mass": 0.3486865585643345,
+   "max_grip": 2.669642853117528,
+   "f_break": 4.2930143722193685,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.3499428386348782,
+   "max_grip": 0.3895575141989528,
+   "f_break": 7.601753730249986,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  }
+ ]
+}

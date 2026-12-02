@@ -1,0 +1,184 @@
+robot:
+  name: leap_right
+  mjcf: leap_hand/right_hand.xml
+  root_body: palm
+  joints:
+  - if_mcp
+  - if_rot
+  - if_pip
+  - if_dip
+  - mf_mcp
+  - mf_rot
+  - mf_pip
+  - mf_dip
+  - rf_mcp
+  - rf_rot
+  - rf_pip
+  - rf_dip
+  - th_cmc
+  - th_axl
+  - th_mcp
+  - th_ipl
+  groups:
+    index:
+    - if_bs
+    - if_px
+    - if_md
+    - if_ds
+    middle:
+    - mf_bs
+    - mf_px
+    - mf_md
+    - mf_ds
+    ring:
+    - rf_bs
+    - rf_px
+    - rf_md
+    - rf_ds
+    thumb:
+    - th_mp
+    - th_bs
+    - th_px
+    - th_ds
+    palm:
+    - palm
+  home: {}
+  sample_ranges: {}
+  current:
+    kt:
+    - 0.52
+    - 0.52
+    - 0.52
+    - 0.52
+    - 0.52
+    - 0.52
+    - 0.52
+    - 0.52
+    - 0.52
+    - 0.52
+    - 0.52
+    - 0.52
+    - 0.52
+    - 0.52
+    - 0.52
+    - 0.52
+    lsb: 0.001
+    noise_std: 0.003
+  surface_points: 1200
+task:
+  n_targets: 3
+  press_depth:
+  - 0.004
+  - 0.015
+  slide_dist:
+  - 0.0
+  - 0.012
+  proprio_hz: 200
+  camera_hz: 10
+  floor: false
+  ik_tol: 0.006
+  render: false
+  cameras:
+  - name: front
+    pos:
+    - 0.35
+    - 0.0
+    - 0.25
+    lookat:
+    - 0.0
+    - -0.03
+    - 0.05
+    fovy: 58
+    width: 256
+    height: 256
+  - name: side
+    pos:
+    - 0.0
+    - 0.35
+    - 0.2
+    lookat:
+    - 0.0
+    - -0.03
+    - 0.05
+    fovy: 58
+    width: 256
+    height: 256
+  dr:
+    enabled: true
+    damping:
+    - 0.7
+    - 1.3
+    frictionloss:
+    - 0.5
+    - 2.0
+    armature:
+    - 0.8
+    - 1.2
+    mass:
+    - 0.9
+    - 1.1
+    kt:
+    - 0.9
+    - 1.1
+    noise_scale:
+    - 0.5
+    - 2.0
+estimator:
+  observer_gain: 40.0
+  n_particles: 300
+  mu: 0.6
+  cone_edges: 6
+  qp_iters: 80
+  sigma_r: 0.05
+  lik_temperature: 10.0
+  detect_threshold: 4.0
+  detect_scale: 4.0
+  p_smoothing: 0.5
+  gibbs_sweeps: 2
+  anchor_reseed: true
+  pf_every: 1
+  crlb_prior_u: 0.03
+  crlb_prior_f: 20.0
+  learned_weight: 0.0
+  history: 32
+  seed: 0
+  filter_tau: 0.0
+  friction_id: true
+  friction_forget: 0.9995
+  sigma_r_still: null
+  friction_id_exclude: []
+overlay:
+  style:
+    max_alpha: 0.85
+    n_sigma: 2.0
+    min_sigma_px: 2.0
+    fixed_sigma_px: 6.0
+    arrow_m_per_N: 0.01
+    arrow_max_m: 0.08
+    marker_px: 4
+    draw_arrows: true
+  conditions:
+  - plain
+  - markers
+  - binary
+  - svc_point
+  - svc_posterior
+  - oracle
+  camera: front
+seed: 0
+n_episodes: 1
+episode_offset: 60
+data_root: ${oc.env:SVC_DATA,${hydra:runtime.cwd}/data}
+probe_dir: data/probe/leap_right
+est_dir: data/fusion/leap_right/tune/loc30
+calib_file: ${data_root}/calib/${robot.name}.yaml
+learned_model: ${data_root}/models/${robot.name}_learned.pt
+epochs: 20
+skip_existing: true
+vision:
+  cameras:
+  - front
+  - side
+  eps: 0.05
+  support_gain: 30
+  support_in_detection: false

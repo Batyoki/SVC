@@ -1,0 +1,27 @@
+# UR5e + LEAP hand (right) on a mount plate with a wrist camera (svc/robots/compose.py). No F/T sensor: force
+# signals are the UR5e joint currents and the hand's 16 Dynamixel (XC330) currents.
+name: ur5e_leap
+mjcf: compose:ur5e_leap
+root_body: base
+joints: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint,
+         if_mcp, if_rot, if_pip, if_dip, mf_mcp, mf_rot, mf_pip, mf_dip, rf_mcp, rf_rot, rf_pip, rf_dip, th_cmc, th_axl, th_mcp, th_ipl]
+groups:
+  index: [if_bs, if_px, if_md, if_ds]
+  middle: [mf_bs, mf_px, mf_md, mf_ds]
+  ring: [rf_bs, rf_px, rf_md, rf_ds]
+  thumb: [th_mp, th_bs, th_px, th_ds]
+  palm: [palm]
+home: {shoulder_pan_joint: 1.248, shoulder_lift_joint: -0.631, elbow_joint: -2.518, wrist_1_joint: 3.148,
+       wrist_2_joint: -0.323, wrist_3_joint: 0.0}   # ready pose: palm facing forward at (0.5, 0, 0.33)
+sample_ranges: {}
+current:
+  # UR5e joint torque per motor amp including the 101:1 harmonic drive (approximate; size-3 joints ~13, size-1 ~9).
+  # The controller reports joint current at ~1 mA; noise assumed 20 mA on the arm (larger motors, PWM ripple)
+  # vs. 3 mA on the hand's Dynamixels. Both are assumptions, not datasheet values.
+  kt: [13.0, 13.0, 13.0, 9.0, 9.0, 9.0,
+       0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52]
+  lsb: 1.0e-3
+  noise_std: [0.02, 0.02, 0.02, 0.02, 0.02, 0.02,
+              3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3,
+              3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3]
+surface_points: 1200

@@ -1,0 +1,79 @@
+\section*{Compilation: all work so far at a glance}
+\addcontentsline{toc}{section}{Compilation: all work so far at a glance}
+\label{sec:compilation}
+
+\paragraph{One sentence.} \svc{} turns the current every Dynamixel servo already reports into a contact estimate
+(which finger or jaw, where, how hard, how sure) and draws it into the camera image, so an unmodified visuomotor
+policy can see touch without any tactile or force sensor.
+
+\subsection*{Headline numbers}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{4.4cm}p{4.9cm}X@{}}
+\toprule
+what & setting & result \\
+\midrule
+Contact detection, LEAP hand & 4 fingers, held-out probe episodes & F1 0.94--0.96, false alarms $\le$1.7\% \\
+Contact detection, Panda fingers & LIBERO demos 13--49 & F1 0.91--0.94, false alarms $<$1\% \\
+Contact detection, ViperX jaws & held-out probe episodes & F1 0.62--0.76, false alarms $\le$2.6\% \\
+Location error & median per episode & 19--40\,mm \\
+Visible contact helps a policy (G0) & LIBERO-Object, oracle vs.\ plain & 0.887 vs.\ 0.727 ($p=0.036$) \\
+Sensorless overlay (main sweep) & SVC point, 5 seeds & \textbf{0.914} vs.\ plain 0.719 ($p=0.014$) \\
+Checkpoint robustness & epoch 40 vs.\ 50, 21 cells & mean $|\Delta|$ = 0.035 \\
+Active probing (C2 follow-up) & chosen vs.\ random probing poses & only 0--16\% better: dropped \\
+Camera prior (upper bound) & exact scene geometry, 2--5\,mm noise & rules out the wrong group in 91--97\% of steps \\
+Camera--current fusion (F1) & held-out splits, ViperX, LEAP, Panda & location error $-$35--43\% on every robot; F1 up to +0.06 \\
+Software F/T (F3) & ViperX pick-and-place, 5 objects 30--500\,g & weight $\pm$17--38\,g per episode; grip force $\pm$0.06\,N \\
+LEAP hand pick-and-place (F3) & UR5e / ViperX + LEAP, 5 objects 40--550\,g, 40/40 placed & weight $\pm$26--70 / 20--43\,g per episode \\
+``Tip, not create'' (F1) & one rule, 3 robots, held-out & LEAP F1 0.949$\to$0.961, palm FA 0\%; ViperX gain kept \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Stages completed}
+\begin{enumerate}[label=\textbf{S\arabic*}]
+\item \textbf{Workspace and environments} (2026-10-27): clean project, three conda environments (\code{svc},
+\code{svc-libero}, \code{svc-lerobot}), cluster job templates.
+\item \textbf{Sensing simulation}: datasheet servo model (current, quantisation, noise), per-episode domain
+randomisation, simulator ground truth; probe episodes for the ViperX~300s and LEAP hand (200 each).
+\item \textbf{Estimator}: momentum observer, online friction identification, two-regime noise model,
+friction-cone likelihood, Hill-curve detection, surface particle filter, CRLB covariance (\S\ref{sec:method}).
+\item \textbf{Tuning and evaluation (H1)}: per-robot tuning under a false-alarm budget; held-out accuracy on three
+embodiments; ablations (friction ID on the gripper, Hill curve, LIBERO tuning) (\S\ref{sec:res:est}).
+\item \textbf{Observability (C2)}: Cram\'er--Rao maps over every contact group; motion helps; proximal links and
+fixed palms are hard or impossible.
+\item \textbf{Rendering}: projection of the posterior into the image; eight policy-input conditions; overlay style
+fixes (capped arrows, fade-out blobs).
+\item \textbf{LIBERO integration}: replay of the official demos with servo-level logging, condition datasets
+(8 $\times$ 7\,GB), a live estimator inside the evaluation environment, train/eval consistency check.
+\item \textbf{G0 go/no-go}: perfect visible contact improves the BC-Transformer by 16 points (\S\ref{sec:res:policy}).
+\item \textbf{Main sweep}: 8 conditions $\times$ 5 seeds; crashed cells re-scored; checkpoint check.
+\item \textbf{Robustness study (Wave~A)}: real-servo effects, impacts, pushes, whole-arm contact, WX250s; built and
+queued (\S\ref{sec:dev:wavea}).
+\item \textbf{Next contribution}: literature check, two feasibility studies, choice of visuo-proprioceptive fusion;
+camera prior inside the estimator, tuned and confirmed on held-out data of all three robots (\S\ref{sec:fusion:res}).
+\item \textbf{Software F/T and LEAP pick-and-place (F3)}: weight and grip from motor current on the ViperX gripper
+and on a LEAP hand carried by a UR5e and by a ViperX (arm + hand composed in MuJoCo; no F/T sensor); one synced
+video per camera view and per graph for every object (\S\ref{sec:f3}).
+\item \textbf{``Tip, not create''}: one camera--current detection rule for all three robots (\S\ref{sec:tip}).
+\item \textbf{RL sensor-replacement experiment (F5)}: a force-critical pick-and-place where PPO sees no force,
+current-based force, true F/T + tactile, or raw current (\S\ref{sec:f5}).
+\item \textbf{Infrastructure and data}: eval-only jobs, auto-generated report tables, 130\,GB of finished data moved
+to NVMe, this living report.
+\end{enumerate}
+
+\subsection*{Artefacts}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+artefact & where \\
+\midrule
+Code (estimator, simulation, rendering, LIBERO glue, vision prior) & \code{svc/} ($\approx$4k lines), \code{scripts/}, \code{analysis/}, \code{slurm/} \\
+Probe datasets and estimates & \code{data/probe}, \code{data/estimates} \\
+Policy datasets and trained policies & \code{data/policy_datasets_v2}, \code{data/policies/libero_svc} (checkpoints every 10 epochs) \\
+Figures and numbers & \code{figures/} (PDF/PNG, \code{numbers.json}, feasibility JSONs) \\
+Media & \code{data/showcase/<robot>/} (HD videos, stills), condition tiles \\
+Documents & this report (\code{report/}), slide deck (\code{report/slides/}), \code{docs/TECHNICAL_REPORT.md}, \code{docs/ROADMAP_SIM.md} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\clearpage

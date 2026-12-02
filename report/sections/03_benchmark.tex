@@ -1,0 +1,74 @@
+\section{Benchmarks and protocols}
+\label{sec:benchmark}
+
+\subsection{Estimator benchmark: probe episodes}
+To test contacts all over the surface (\code{svc/sim/probe.py}), each episode moves freely for 0.6\,s
+(contact-free data), then picks three targets, each a random surface point of a random group plus a reachable arm
+pose; a box, sphere or cylinder obstacle is placed exactly there; the robot approaches, presses 4--15\,mm, holds,
+optionally slides up to 12\,mm, and retracts. Physics runs at 2\,ms, logging at 4\,ms.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+split & episodes & use \\
+\midrule
+calibration & 0--49 & $\sigma$ (contact-free parts) \\
+tuning & 50--99 & temperature $T$, threshold $\theta$ \\
+test & 100--199 & every reported number \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Metrics.} Per step, a group counts as detected when $P>0.5$; F1 and the false-alarm rate (share of
+no-contact steps) are computed per episode and averaged with 95\% CIs. Location error is the median distance from
+the MAP point to the true contact point while detected. Coverage is the share of steps whose true point lies inside
+the 90\% ellipsoid. New in Wave~A: onset detection rate and latency (time from contact onset to the first detected
+step within 1\,s, after $\ge$0.3\,s without contact).
+
+\paragraph{Tuning rule.} $T\in\{1,10\}$, $\theta\in\{16,32,64,128\}$; choose the highest F1 with false alarms
+$\le$5\% on the tuning split (``best F1'' alone picked a setting with 27\% false alarms). Chosen: VX300s $T{=}1$,
+$\theta{=}16$; LEAP $T{=}10$, $\theta{=}4$; Panda-LIBERO $T{=}10$, $\theta{=}64$.
+
+\subsection{Policy benchmark: LIBERO-Object}
+\begin{itemize}
+\item \textbf{Data.} LIBERO-Object~\citep{liu2023libero}: 10 pick-and-place tasks $\times$ 50 human demos.
+Each demo is replayed in robosuite 1.4 / MuJoCo 3.2.7 at 500\,Hz with servo-level logging; 42 of 500 demos fail or
+diverge and are dropped for every condition alike. $\sigma$ is calibrated on contact-free steps, the estimator is
+tuned on demos 3--12 and evaluated on 13--49. Each condition's dataset is the official HDF5 with every frame of both
+cameras redrawn (7\,GB per condition).
+\item \textbf{Policy.} LIBERO's own multitask BC-Transformer, unmodified, 50 epochs, default optimiser; weights saved
+every 10 epochs.
+\item \textbf{Evaluation.} 20 rollouts per task from LIBERO's fixed initial states (200 per seed), max 600 steps,
+LIBERO's success predicate. During rollouts \code{SVCRenderEnv} runs the same estimator \emph{live} and draws the
+condition into the images, so training and evaluation see the same overlay (verified frame-by-frame,
+Figure~\ref{fig:traineval}).
+\item \textbf{Primary metric.} Sensor-gap recovery $R_c = (S_c - S_{\text{plain}})/(S_{\text{oracle}} - S_{\text{plain}})$:
+0 = no better than plain, 1 = as good as perfect sensing.
+\item \textbf{Statistics.} Seeds are the unit of replication (Welch $t$-test over seed means); tasks give a paired
+secondary test. With $n=3$ seeds and a seed standard deviation of 0.07--0.23, only large effects are detectable,
+hence seeds 3--4 (\S\ref{sec:runs}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{fig_train_eval_consistency.png}
+\caption{Training vs.\ evaluation images (front and wrist camera), one row every 20 steps of a demo: the overlay
+appears at the same steps in both.}
+\label{fig:traineval}
+\end{figure}
+
+\subsection{Comparisons the sweep answers}
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+comparison & question \\
+\midrule
+\code{svc_posterior} vs.\ \code{plain} & does sensorless visible contact help? \\
+\code{svc_posterior} vs.\ \code{oracle} & how much is lost to estimation error? \\
+\code{svc_posterior} vs.\ \code{svc_point} & is drawing the uncertainty useful? \\
+\code{svc_*} vs.\ \code{binary} & does location matter beyond ``in contact''? \\
+\code{svc_*} vs.\ \code{current_in_state} & is the visual channel better than raw proprioception? \\
+\code{markers} vs.\ \code{plain} & control: do dots alone change anything? \\
+\bottomrule
+\end{tabular}
+\end{center}

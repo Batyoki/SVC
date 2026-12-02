@@ -1,0 +1,83 @@
+% main_v2.tex: main.tex plus sections/11_audit_2026-11-16 (results since 2026-11-13 and the audit).
+% SVC -- Sensorless Visible Contact: living progress report (B.Tech project, IIT Dharwad).
+% Overleaf: upload this folder (zip of report/) and compile main.tex with pdfLaTeX. Locally: tectonic main.tex.
+% Result tables in generated/ and figures in figures/ are rebuilt by `python analysis/report_tables.py`.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable,multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[section]{placeins}   % floats stay inside their own section
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\graphicspath{{figures/}}
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=true}
+\emergencystretch=3em   % long \code{} paths would otherwise overflow the margin
+
+\newcommand{\svc}{\textsc{SVC}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\status}[1]{\textcolor{orange!80!black}{\textbf{[#1]}}}
+\newcommand{\todo}[1]{\textcolor{red!70!black}{\textbf{TODO:} #1}}
+
+\title{\textbf{SVC --- Sensorless Visible Contact}\\[4pt]
+\large Contact location and force from servo current, drawn into the camera image for visuomotor policies\\[2pt]
+\normalsize Living progress report: ideology, benchmarks, runs, results and development}
+\author{B.Tech Project, IIT Dharwad}
+\date{Last updated: \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Visuomotor policies act on camera images, yet contact --- which finger touches, where, and how hard --- is mostly
+invisible in them. Tactile skins and force/torque (F/T) sensors measure contact but are costly and absent on most
+low-cost arms, whereas every Dynamixel servo already reports its present current, which is torque. \svc{} estimates
+contact from that signal alone: a momentum observer with online friction identification yields the external
+joint torque, a friction-cone likelihood over the robot's surface and a particle filter give the probability,
+location, force and uncertainty of a contact on each finger or jaw, and the result is \emph{drawn into the camera
+image}, so an unmodified image-based policy can see it. On held-out simulated data the estimator reaches F1
+0.62--0.96 with under 3\% false alarms on three embodiments (ViperX~300s gripper, LEAP hand, Franka Panda in
+LIBERO). Ground-truth contact overlays raise LIBERO-Object success of a BC-Transformer from 0.727 to 0.887
+(G0, $p=0.036$), and in the main sweep the sensorless point overlay reaches \textbf{0.925} over three seeds
+($p=0.025$ vs.\ plain images). This report records the ideas, the benchmarks, every stage and run, the problems met
+and fixed, the current development (robustness study ``Wave~A'', more seeds), and a proposed next contribution:
+\emph{visuo-proprioceptive contact inference}, where the camera says where contact \emph{can} be and the current says
+whether and how hard it \emph{is}, with calibrated uncertainty, a software F/T sensor, and use in imitation and
+force-constrained reinforcement learning.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\input{sections/00_compilation}
+\input{sections/01_intro}
+\input{sections/02_method}
+\input{sections/03_benchmark}
+\input{sections/04_results_estimator}
+\input{sections/05_results_policy}
+\input{sections/06_runs}
+\input{sections/07_development}
+\input{sections/08_novelty}
+\input{sections/085_upcoming}
+\input{sections/09_roadmap}
+\input{sections/11_audit_2026-11-16}
+\input{sections/10_limitations}
+
+\appendix
+\input{sections/A_reproduce}
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

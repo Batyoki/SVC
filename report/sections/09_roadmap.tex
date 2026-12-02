@@ -1,0 +1,22 @@
+\section{Roadmap}
+\label{sec:roadmap}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}rlXl@{}}
+\toprule
+\# & priority & item & depends on \\
+\midrule
+1 & now & Finish seeds 3--4; final sweep table with 5 seeds, bootstrap CIs for $R$ & running jobs \\
+2 & now & Wave~A report: realism ladder, impact latency, push, whole arm, WX250s & CPU queue \\
+3 & high & Oracle flicker analysis: is the simulator contact overlay less consistent than SVC point? & -- \\
+4 & high & Overlay-style ablation for SVC posterior (blob size cap, arrow only, opacity scale) & -- \\
+5 & high & F1 done on three robots; next the ``tip, not create'' detection rule, then F2--F3: conformal calibration, software F/T & -- \\
+6 & high & Degraded-oracle curve (F6) & GPU \\
+7 & medium & F4: fused overlay on LIBERO & 5 \\
+8 & medium & F5: force-constrained RL on VX300s tasks & 5 \\
+9 & medium & Second suite (LIBERO-10) and second architecture (Diffusion Policy) & GPU \\
+10 & later & ALOHA bimanual tasks with ACT & scripted demos \\
+11 & later & Rollout videos: plain fails, SVC succeeds (from saved weights) & -- \\
+\bottomrule
+\end{tabularx}
+\end{center}

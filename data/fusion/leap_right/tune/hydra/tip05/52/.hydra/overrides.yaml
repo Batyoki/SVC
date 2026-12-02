@@ -1,0 +1,9 @@
+- robot=leap_right
+- task=probe_leap
+- estimator=leap_right
+- probe_dir=data/probe/leap_right
+- n_episodes=1
+- episode_offset=52
+- est_dir=data/fusion/leap_right/tune/tip05
+- skip_existing=true
+- vision={cameras:[front,side],eps:0.05,support_gain:10,tip_margin:0.5}

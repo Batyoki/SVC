@@ -1,0 +1,376 @@
+{
+ "observability_median_sigma_mm": {
+  "vx300s": {
+   "static": {
+    "left_jaw": 34.34,
+    "right_jaw": 34.34,
+    "palm": 36.14
+   },
+   "motion5": {
+    "left_jaw": 25.34,
+    "right_jaw": 25.73,
+    "palm": 28.82
+   },
+   "motion5_normal_prior": {
+    "left_jaw": 25.01,
+    "right_jaw": 25.66,
+    "palm": 24.1
+   }
+  },
+  "leap_right": {
+   "static": {
+    "index": 41.45,
+    "middle": 41.56,
+    "ring": 41.54,
+    "thumb": 30.67
+   },
+   "motion5": {
+    "index": 37.92,
+    "middle": 33.87,
+    "ring": 38.81,
+    "thumb": 16.63
+   },
+   "motion5_normal_prior": {
+    "index": 36.61,
+    "middle": 30.43,
+    "ring": 37.3,
+    "thumb": 13.68
+   }
+  }
+ },
+ "libero_gallery": {
+  "task_file": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket_demo.hdf5",
+  "demo": "demo_13",
+  "frame": 79,
+  "log": "task00_demo_13.h5"
+ },
+ "g0": {
+  "plain": [
+   0.8,
+   0.705,
+   0.675
+  ],
+  "oracle": [
+   0.905,
+   0.9,
+   0.855
+  ],
+  "welch_p": 0.036,
+  "wilcoxon_tasks_p": 0.0195
+ },
+ "process_episode": {
+  "robot": "vx300s",
+  "episode": "ep_00111",
+  "mean_err_mm": 21.544958702990133
+ },
+ "estimator": {
+  "ViperX 300s gripper": {
+   "left_jaw": {
+    "f1": [
+     0.6873,
+     0.0708,
+     79
+    ],
+    "false_alarm_rate": [
+     1.3909,
+     0.4053,
+     79
+    ],
+    "err_map_mm": [
+     27.5824,
+     3.5642,
+     71
+    ]
+   },
+   "right_jaw": {
+    "f1": [
+     0.6151,
+     0.0792,
+     78
+    ],
+    "false_alarm_rate": [
+     1.2055,
+     0.4058,
+     78
+    ],
+    "err_map_mm": [
+     25.4128,
+     3.3835,
+     68
+    ]
+   },
+   "palm": {
+    "f1": [
+     0.7613,
+     0.0634,
+     73
+    ],
+    "false_alarm_rate": [
+     2.5775,
+     0.9666,
+     73
+    ],
+    "err_map_mm": [
+     19.214,
+     3.0429,
+     70
+    ]
+   }
+  },
+  "LEAP hand": {
+   "index": {
+    "f1": [
+     0.9609,
+     0.0079,
+     45
+    ],
+    "false_alarm_rate": [
+     0.9183,
+     0.2318,
+     45
+    ],
+    "err_map_mm": [
+     20.0016,
+     3.1137,
+     45
+    ]
+   },
+   "middle": {
+    "f1": [
+     0.9452,
+     0.02,
+     29
+    ],
+    "false_alarm_rate": [
+     1.1504,
+     0.4084,
+     29
+    ],
+    "err_map_mm": [
+     18.6462,
+     4.1229,
+     29
+    ]
+   },
+   "ring": {
+    "f1": [
+     0.9388,
+     0.0359,
+     54
+    ],
+    "false_alarm_rate": [
+     0.9793,
+     0.2474,
+     54
+    ],
+    "err_map_mm": [
+     20.0032,
+     3.8957,
+     53
+    ]
+   },
+   "thumb": {
+    "f1": [
+     0.9472,
+     0.0095,
+     61
+    ],
+    "false_alarm_rate": [
+     1.6857,
+     0.3016,
+     61
+    ],
+    "err_map_mm": [
+     20.5484,
+     3.1222,
+     61
+    ]
+   }
+  },
+  "Panda in LIBERO": {
+   "left_finger": {
+    "f1": [
+     0.9424,
+     0.016,
+     369
+    ],
+    "false_alarm_rate": [
+     0.6984,
+     0.1577,
+     369
+    ],
+    "err_map_mm": [
+     39.8627,
+     0.624,
+     362
+    ]
+   },
+   "right_finger": {
+    "f1": [
+     0.913,
+     0.0173,
+     370
+    ],
+    "false_alarm_rate": [
+     0.5113,
+     0.171,
+     370
+    ],
+    "err_map_mm": [
+     34.5572,
+     0.8053,
+     364
+    ]
+   },
+   "hand": {
+    "f1": [
+     0.3508,
+     0.0371,
+     224
+    ],
+    "false_alarm_rate": [
+     2.6236,
+     1.2895,
+     224
+    ],
+    "err_map_mm": [
+     29.6375,
+     4.3672,
+     210
+    ]
+   }
+  }
+ },
+ "libero_tuning": {
+  "T10_th128": [
+   0.312,
+   0.7295
+  ],
+  "T10_th16": [
+   15.729,
+   0.7647
+  ],
+  "T10_th32": [
+   5.032,
+   0.7608
+  ],
+  "T10_th64": [
+   1.729,
+   0.7605
+  ],
+  "T1_th128": [
+   0.314,
+   0.7287
+  ],
+  "T1_th16": [
+   15.701,
+   0.7642
+  ],
+  "T1_th32": [
+   5.005,
+   0.7587
+  ],
+  "T1_th64": [
+   1.739,
+   0.7598
+  ]
+ },
+ "ablations": {
+  "gripper_id_f1": {
+   "left_jaw": [
+    0.6342,
+    0.6873
+   ],
+   "right_jaw": [
+    0.5551,
+    0.6151
+   ]
+  },
+  "leap_palm_p_no_contact": {
+   "logistic": 0.2688,
+   "Hill (final)": 0.0
+  },
+  "libero_false_alarm": {
+   "left_finger": [
+    0.0783,
+    0.007
+   ],
+   "right_finger": [
+    0.0781,
+    0.0051
+   ],
+   "hand": [
+    0.3748,
+    0.0262
+   ]
+  }
+ },
+ "sweep": {
+  "success": {
+   "plain": [
+    0.8,
+    0.705,
+    0.675,
+    0.57,
+    0.845
+   ],
+   "markers": [
+    0.5,
+    0.675,
+    0.785,
+    0.82,
+    0.805
+   ],
+   "current_in_state": [
+    0.415,
+    0.88,
+    0.67,
+    0.725,
+    0.66
+   ],
+   "ec2c": [
+    0.87,
+    0.585,
+    0.855,
+    0.575,
+    0.84
+   ],
+   "binary": [
+    0.59,
+    0.905,
+    0.82,
+    0.76,
+    0.52
+   ],
+   "svc_point": [
+    0.935,
+    0.94,
+    0.9,
+    0.88,
+    0.915
+   ],
+   "svc_posterior": [
+    0.79,
+    0.89,
+    0.735,
+    0.87,
+    0.81
+   ],
+   "oracle": [
+    0.695,
+    0.93,
+    0.87,
+    0.765,
+    0.76
+   ]
+  },
+  "recovery": {
+   "markers": -0.0235,
+   "current_in_state": -0.5765,
+   "ec2c": 0.3059,
+   "binary": 0.0,
+   "svc_point": 2.2941,
+   "svc_posterior": 1.1765
+  }
+ }
+}

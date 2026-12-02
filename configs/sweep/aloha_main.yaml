@@ -1,0 +1,4 @@
+backend: lerobot_act
+conditions: [plain, markers, current_in_state, ec2c, binary, svc_point, svc_posterior, oracle]
+seeds: [0, 1, 2, 3, 4]
+tasks: [aloha_insertion, aloha_transfer_cube]

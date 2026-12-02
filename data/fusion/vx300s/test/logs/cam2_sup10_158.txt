@@ -1,0 +1,59 @@
+/export/home/kote/.conda/envs/svc/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+ep_00158.h5 {"left_jaw": {"f1": 0.759, "precision": 0.886, "recall": 0.663, "false_alarm_rate": 0.046, "onset_detect_rate": 0.75, "ttd_ms": 8.0, "err_map_mm": 14.317, "err_mean_mm": 11.931, "geodesic_map_mm": 16.397, "force_angle_deg": 22.045, "force_mag_ratio": 0.863, "coverage_90": 0.792, "nll": -5.808}, "right_jaw": {"f1": 0.0, "precision": 0.0, "false_alarm_rate": 0.022}, "palm": {"f1": 0.0, "precision": 0.0, "false_alarm_rate": 0.202}}
+{
+ "residual_rmse": [
+  0.5574822797259984,
+  0.6786489436284195,
+  0.40080081326913486,
+  0.17447091284496813,
+  0.06172756212983352,
+  0.014934059823294068,
+  2.1474978349143936
+ ],
+ "left_jaw": {
+  "f1": 0.7585155058464667,
+  "precision": 0.8859857482185273,
+  "recall": 0.6631111111111111,
+  "false_alarm_rate": 0.045714285714285714,
+  "n_contact_steps": 1125.0,
+  "latency_ms": [
+   4.0,
+   60.0,
+   8.0,
+   null
+  ],
+  "n_onsets": 4.0,
+  "onset_detect_rate": 0.75,
+  "ttd_ms": 8.0,
+  "err_map_mm": 14.316681245716264,
+  "err_mean_mm": 11.930772485579618,
+  "geodesic_map_mm": 16.397414776025318,
+  "force_angle_deg": 22.045057163261315,
+  "force_mag_ratio": 0.8627098262655899,
+  "coverage_90": 0.792225201072386,
+  "nll": -5.8075241403775895
+ },
+ "right_jaw": {
+  "f1": 0.0,
+  "precision": 0.0,
+  "recall": null,
+  "false_alarm_rate": 0.021705426356589147,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ },
+ "palm": {
+  "f1": 0.0,
+  "precision": 0.0,
+  "recall": null,
+  "false_alarm_rate": 0.20248062015503876,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ }
+}

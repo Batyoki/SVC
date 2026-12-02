@@ -1,0 +1,27 @@
+# ViperX 300 s with the gripper replaced by a LEAP hand (right), mount plate and wrist camera (svc/robots/compose.py).
+# Hand + camera + plate = 0.85 kg, above the arm's 750 g rated payload: joint torques are limited to the Dynamixel
+# stall torques in the model, so the sim shows what the real motors could hold. No F/T sensor anywhere.
+name: vx300s_leap
+mjcf: compose:vx300s_leap
+root_body: base_link
+joints: [waist, shoulder, elbow, forearm_roll, wrist_angle, wrist_rotate,
+         if_mcp, if_rot, if_pip, if_dip, mf_mcp, mf_rot, mf_pip, mf_dip, rf_mcp, rf_rot, rf_pip, rf_dip, th_cmc, th_axl, th_mcp, th_ipl]
+groups:
+  index: [if_bs, if_px, if_md, if_ds]
+  middle: [mf_bs, mf_px, mf_md, mf_ds]
+  ring: [rf_bs, rf_px, rf_md, rf_ds]
+  thumb: [th_mp, th_bs, th_px, th_ds]
+  palm: [palm]
+home: {waist: 0.062, shoulder: -1.071, elbow: 1.314, forearm_roll: 0.249, wrist_angle: -0.25, wrist_rotate: 1.329}  # ready: palm forward at (0.33, 0, 0.27)
+sample_ranges: {}
+current:
+  # arm: XM540-W270 ~2.4 N m/A, XM430-W350 ~1.8 N m/A (as configs/robot/vx300s.yaml); hand: XC330 0.52 N m/A
+  kt: [2.4, 2.4, 2.4, 1.8, 1.8, 1.8,
+       0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52, 0.52]
+  lsb: [2.69e-3, 2.69e-3, 2.69e-3, 2.69e-3, 2.69e-3, 2.69e-3,
+        1.0e-3, 1.0e-3, 1.0e-3, 1.0e-3, 1.0e-3, 1.0e-3, 1.0e-3, 1.0e-3, 1.0e-3, 1.0e-3, 1.0e-3, 1.0e-3, 1.0e-3,
+        1.0e-3, 1.0e-3, 1.0e-3]
+  noise_std: [5.0e-3, 5.0e-3, 5.0e-3, 5.0e-3, 5.0e-3, 5.0e-3,
+              3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3,
+              3.0e-3, 3.0e-3, 3.0e-3, 3.0e-3]
+surface_points: 1200

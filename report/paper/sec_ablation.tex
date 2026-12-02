@@ -1,0 +1,42 @@
+% Force-channel ablation (svc/rl/ablate_force.py, analysis/rl_stats.py). Text updated from generated/rl_ablation.
+\textbf{Does the policy use its force channel?} A gain over blind could come from anything that differs between
+the runs. We therefore re-evaluate every trained force-channel policy on the \emph{same} 150 full-task episodes with
+its force features replaced by their training mean (the policy sees ``average force, always''). The environment is
+rebuilt for each evaluation chunk exactly as in the original evaluation, so the unmasked re-run reproduces
+\code{eval.json} on 150 of 150 episodes (checked on a gripper and a hand run) and any change is caused by the force
+channel alone
+(Table~\ref{tab:ablation}).
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Force-channel ablation: the same 150 full-task episodes per run, as trained and with the force features
+set to their training mean (mean over seeds).}
+\label{tab:ablation}
+\resizebox{\columnwidth}{!}{\input{../generated/rl_ablation}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_rl_ablation.png}
+\caption{Force-channel ablation per run (dots: seeds). Masking the force input removes almost all success of the
+UR5e + LEAP policies and a quarter to a third of most gripper policies'.}
+\label{fig:ablation}
+\end{figure}
+
+The result is clear on the hand. Every UR5e + LEAP policy that learned the full task (\code{current} seeds 0 and 2,
+\code{svc_basic} seed 1, \code{oracle} seed 2) collapses when its force input is masked, from 0.37--0.59 to
+0.00--0.16 placed; per run, 54--69 of its successful episodes fail and at most 4 failures turn into successes
+(exact McNemar test, $p<10^{-15}$ for each of the four runs). These policies do not merely correlate with a force
+channel, they \emph{depend} on it, and the motor-current channels (\code{current}, \code{svc_basic}) are depended on
+exactly as the ideal tactile oracle is. Together with the bootstrap intervals, the honest statement is: force from
+current is what the successful hand policies run on, while whether a seed finds such a policy at all is still
+seed-dependent at three seeds.
+
+On the gripper the picture is subtler and, we think, instructive. Masking costs the \code{current}, \code{svc} and \code{oracle} policies 0.10--0.21
+of their success (\code{svc_basic} only 0.01; 11 of 12 runs lose more episodes than they gain, $p<0.05$ in 8), so they \emph{use} force ---
+yet blind policies reach the same success without it (Table~\ref{tab:rlstats}). On this task force is a convenient
+cue the policy learns to lean on, not information it needs: the plan, the camera and the gripper's nearly constant
+grip force already determine the outcome. A sensing benefit has to be shown against a blind policy trained for the
+task, not by ablating a trained policy alone; the force-necessary tasks (Section~\ref{sec:rl:tasks}) are built for
+that comparison.

@@ -1,0 +1,6800 @@
+{
+ "episodes": [
+  100,
+  140
+ ],
+ "per_episode": {
+  "vx300s": {
+   "v1": {
+    "105": {
+     "left_jaw": {
+      "f1": 0.8635634028892456,
+      "precision": 0.7729885057471264,
+      "recall": 0.9781818181818182,
+      "false_alarm_rate": 0.026779661016949154,
+      "n_contact_steps": 275,
+      "latency_ms": [
+       24.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 24.0,
+      "err_map_mm": 52.14769461528401,
+      "err_mean_mm": 49.42382826927167,
+      "geodesic_map_mm": 60.04728508106072,
+      "force_angle_deg": 22.62392197753135,
+      "force_mag_ratio": 1.466516099373935,
+      "coverage_90": 0.08921933085501858,
+      "nll": 40.01559685737585
+     },
+     "right_jaw": {
+      "f1": 0.1643835616438356,
+      "precision": 0.967741935483871,
+      "recall": 0.08982035928143713,
+      "false_alarm_rate": 0.0003459010722933241,
+      "n_contact_steps": 334,
+      "latency_ms": [
+       168.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 168.0,
+      "err_map_mm": 15.737971103031612,
+      "err_mean_mm": 13.100611613534253,
+      "geodesic_map_mm": 17.998070382113497,
+      "force_angle_deg": 38.80126862775644,
+      "force_mag_ratio": 0.5104985335116374,
+      "coverage_90": 1.0,
+      "nll": -9.705350034562718
+     },
+     "palm": {
+      "f1": 0.21505376344086022,
+      "precision": 0.3389830508474576,
+      "recall": 0.15748031496062992,
+      "false_alarm_rate": 0.026253786603837093,
+      "n_contact_steps": 254,
+      "latency_ms": [
+       12.0,
+       504.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 258.0,
+      "err_map_mm": 19.986512206730374,
+      "err_mean_mm": 31.946004603258956,
+      "geodesic_map_mm": 24.258869607164208,
+      "force_angle_deg": 9.839248475993973,
+      "force_mag_ratio": 1.1589521800846083,
+      "coverage_90": 0.925,
+      "nll": -7.885318847253345
+     },
+     "_gated": 0
+    },
+    "103": {
+     "left_jaw": {
+      "f1": 0.2719602977667494,
+      "precision": 0.19120725750174458,
+      "recall": 0.47079037800687284,
+      "false_alarm_rate": 0.43851683692773363,
+      "n_contact_steps": 582,
+      "latency_ms": [
+       0.0,
+       140.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 70.0,
+      "err_map_mm": 20.516699471821887,
+      "err_mean_mm": 21.72175676158518,
+      "geodesic_map_mm": 25.169061238250407,
+      "force_angle_deg": 70.13340635407509,
+      "force_mag_ratio": 20.634294157152507,
+      "coverage_90": 0.072992700729927,
+      "nll": -5.363986693874032
+     },
+     "right_jaw": {
+      "f1": 0.17779824965453708,
+      "precision": 0.11980136561142148,
+      "recall": 0.34464285714285714,
+      "false_alarm_rate": 0.5320825515947467,
+      "n_contact_steps": 560,
+      "latency_ms": [
+       16.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 16.0,
+      "err_map_mm": 32.364967125854065,
+      "err_mean_mm": 36.63489343731039,
+      "geodesic_map_mm": 40.35130241413859,
+      "force_angle_deg": 16.850181574057096,
+      "force_mag_ratio": 0.716710049202927,
+      "coverage_90": 0.9533678756476683,
+      "nll": -9.523118590012057
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.03226913834534844,
+      "n_contact_steps": 312,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "100": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.5578294573643411,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.0023584905660377358,
+      "precision": 0.0013679890560875513,
+      "recall": 0.008547008547008548,
+      "false_alarm_rate": 0.7620041753653445,
+      "n_contact_steps": 351,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 40.5152776149792,
+      "err_mean_mm": 39.977940896792326,
+      "geodesic_map_mm": 44.14883763423188,
+      "force_angle_deg": 74.10880564167259,
+      "force_mag_ratio": 0.6038917795374675,
+      "coverage_90": 0.0,
+      "nll": 23.261760253325118
+     },
+     "palm": {
+      "f1": 0.26008230452674896,
+      "precision": 0.2696245733788396,
+      "recall": 0.25119236883942764,
+      "false_alarm_rate": 0.16486902927580893,
+      "n_contact_steps": 629,
+      "latency_ms": [
+       null,
+       56.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 56.0,
+      "err_map_mm": 24.173049427197903,
+      "err_mean_mm": 25.725289820694897,
+      "geodesic_map_mm": 31.379594733960513,
+      "force_angle_deg": 64.5898817485663,
+      "force_mag_ratio": 0.5041404786023401,
+      "coverage_90": 0.4810126582278481,
+      "nll": 7.742015128075915
+     },
+     "_gated": 0
+    },
+    "104": {
+     "left_jaw": {
+      "f1": 0.44844290657439445,
+      "precision": 0.28902765388046386,
+      "recall": 1.0,
+      "false_alarm_rate": 0.27473285074112375,
+      "n_contact_steps": 324,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 46.599857753665965,
+      "err_mean_mm": 45.01069932738918,
+      "geodesic_map_mm": 52.745953018318524,
+      "force_angle_deg": 14.59001150868805,
+      "force_mag_ratio": 1.6195319249531743,
+      "coverage_90": 0.3888888888888889,
+      "nll": -8.301922954346503
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.4378294573643411,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.629156010230179,
+      "precision": 0.9892761394101877,
+      "recall": 0.46125,
+      "false_alarm_rate": 0.0016494845360824743,
+      "n_contact_steps": 800,
+      "latency_ms": [
+       180.0,
+       312.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 246.0,
+      "err_map_mm": 17.774643184528397,
+      "err_mean_mm": 22.43348793939099,
+      "geodesic_map_mm": 30.27714833958243,
+      "force_angle_deg": 3.232460541116999,
+      "force_mag_ratio": 1.0439458472995473,
+      "coverage_90": 0.8075880758807588,
+      "nll": -6.626939665125628
+     },
+     "_gated": 0
+    },
+    "107": {
+     "left_jaw": {
+      "f1": 0.7172774869109948,
+      "precision": 0.5591836734693878,
+      "recall": 1.0,
+      "false_alarm_rate": 0.11513859275053305,
+      "n_contact_steps": 411,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 45.30220997745029,
+      "err_mean_mm": 44.86256639916489,
+      "geodesic_map_mm": 53.37058034667478,
+      "force_angle_deg": 17.381780625046673,
+      "force_mag_ratio": 1.2121122145271384,
+      "coverage_90": 0.072992700729927,
+      "nll": -5.200076237103958
+     },
+     "right_jaw": {
+      "f1": 0.6511627906976745,
+      "precision": 0.5560747663551402,
+      "recall": 0.7854785478547854,
+      "false_alarm_rate": 0.0650239561943874,
+      "n_contact_steps": 303,
+      "latency_ms": [
+       52.00000000000001
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 52.00000000000001,
+      "err_map_mm": 56.14862103636356,
+      "err_mean_mm": 44.1125115214967,
+      "geodesic_map_mm": 59.902701077040206,
+      "force_angle_deg": 11.211165864023986,
+      "force_mag_ratio": 1.1375575926058994,
+      "coverage_90": 0.5462184873949579,
+      "nll": 0.2816572762483111
+     },
+     "palm": {
+      "f1": 0.9017693715680293,
+      "precision": 0.9510939510939511,
+      "recall": 0.857308584686775,
+      "false_alarm_rate": 0.01608125264494287,
+      "n_contact_steps": 862,
+      "latency_ms": [
+       432.0,
+       20.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 226.0,
+      "err_map_mm": 18.2078601483913,
+      "err_mean_mm": 17.684271618514316,
+      "geodesic_map_mm": 17.28898320662575,
+      "force_angle_deg": 3.767190490562619,
+      "force_mag_ratio": 1.1664350692180634,
+      "coverage_90": 0.8024357239512855,
+      "nll": 6.043855384359526
+     },
+     "_gated": 0
+    },
+    "106": {
+     "left_jaw": {
+      "f1": 0.15248618784530388,
+      "precision": 0.08253588516746412,
+      "recall": 1.0,
+      "false_alarm_rate": 0.7624254473161034,
+      "n_contact_steps": 207,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 41.586225414705446,
+      "err_mean_mm": 39.750952301326095,
+      "geodesic_map_mm": 45.8306678799396,
+      "force_angle_deg": 71.7906747950241,
+      "force_mag_ratio": 12.68226876274978,
+      "coverage_90": 0.09178743961352658,
+      "nll": 40.15641741704001
+     },
+     "right_jaw": {
+      "f1": 0.17553559087767795,
+      "precision": 0.09621212121212121,
+      "recall": 1.0,
+      "false_alarm_rate": 0.8030966004712218,
+      "n_contact_steps": 254,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 20.94338660256484,
+      "err_mean_mm": 14.089198140618958,
+      "geodesic_map_mm": 24.541076778522598,
+      "force_angle_deg": 20.474514653311942,
+      "force_mag_ratio": 4.169100424077177,
+      "coverage_90": 1.0,
+      "nll": -10.53667212764115
+     },
+     "palm": {
+      "f1": 0.45575757575757575,
+      "precision": 0.373015873015873,
+      "recall": 0.5856697819314641,
+      "false_alarm_rate": 0.10881542699724518,
+      "n_contact_steps": 321,
+      "latency_ms": [
+       520.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 520.0,
+      "err_map_mm": 29.48105241663388,
+      "err_mean_mm": 45.57472821151693,
+      "geodesic_map_mm": 32.86341828963137,
+      "force_angle_deg": 45.96490264356308,
+      "force_mag_ratio": 0.825383121454139,
+      "coverage_90": 0.5212765957446809,
+      "nll": 197.0229332881535
+     },
+     "_gated": 0
+    },
+    "101": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.7048062015503876,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.3311668214175178,
+      "precision": 0.20037453183520598,
+      "recall": 0.9536541889483066,
+      "false_alarm_rate": 0.8014264264264265,
+      "n_contact_steps": 561,
+      "latency_ms": [
+       96.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 48.0,
+      "err_map_mm": 28.043585788385467,
+      "err_mean_mm": 23.1038492158261,
+      "geodesic_map_mm": 29.31633035425302,
+      "force_angle_deg": 13.599115094643299,
+      "force_mag_ratio": 2.4586894861840314,
+      "coverage_90": 0.5514018691588785,
+      "nll": -2.292721662062788
+     },
+     "palm": {
+      "f1": 0.14590747330960854,
+      "precision": 0.13355048859934854,
+      "recall": 0.1607843137254902,
+      "false_alarm_rate": 0.19594843462246778,
+      "n_contact_steps": 510,
+      "latency_ms": [
+       null,
+       460.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 460.0,
+      "err_map_mm": 55.770325342820506,
+      "err_mean_mm": 47.42035719713489,
+      "geodesic_map_mm": 56.96094602893719,
+      "force_angle_deg": 20.719522097045008,
+      "force_mag_ratio": 0.23914656121070044,
+      "coverage_90": 0.6341463414634146,
+      "nll": -5.882473865987333
+     },
+     "_gated": 0
+    },
+    "102": {
+     "left_jaw": {
+      "f1": 0.16972878390201224,
+      "precision": 0.09273422562141491,
+      "recall": 1.0,
+      "false_alarm_rate": 0.9703476482617587,
+      "n_contact_steps": 291,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 22.787456551907603,
+      "err_mean_mm": 24.26909664110064,
+      "geodesic_map_mm": 25.968931699445985,
+      "force_angle_deg": 44.49570963851989,
+      "force_mag_ratio": 2.7806318103310566,
+      "coverage_90": 0.048109965635738834,
+      "nll": 0.9320872193565131
+     },
+     "right_jaw": {
+      "f1": 0.18289920724801811,
+      "precision": 0.10065440947335619,
+      "recall": 1.0,
+      "false_alarm_rate": 0.994486560992419,
+      "n_contact_steps": 323,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 7.631423666623331,
+      "err_mean_mm": 7.152873337559879,
+      "geodesic_map_mm": 8.72828043633497,
+      "force_angle_deg": 81.48986723357183,
+      "force_mag_ratio": 0.3941519935265399,
+      "coverage_90": 1.0,
+      "nll": -10.592085999863539
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.2161642078255292,
+      "n_contact_steps": 107,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "108": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.33829457364341087,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.32558139534883723,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.5467440361057382,
+      "precision": 0.5333333333333333,
+      "recall": 0.5608465608465608,
+      "false_alarm_rate": 0.15026326447954638,
+      "n_contact_steps": 756,
+      "latency_ms": [
+       16.0,
+       null,
+       40.0,
+       null
+      ],
+      "n_onsets": 4,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 28.0,
+      "err_map_mm": 6.6311757882951845,
+      "err_mean_mm": 7.438001450123733,
+      "geodesic_map_mm": 8.196105928309256,
+      "force_angle_deg": 1.2302659245288252,
+      "force_mag_ratio": 0.9425967104160686,
+      "coverage_90": 0.9976415094339622,
+      "nll": -11.58167220551762
+     },
+     "_gated": 0
+    },
+    "110": {
+     "left_jaw": {
+      "f1": 0.6905916585838991,
+      "precision": 0.9700272479564033,
+      "recall": 0.536144578313253,
+      "false_alarm_rate": 0.004295197188598204,
+      "n_contact_steps": 664,
+      "latency_ms": [
+       64.0,
+       52.00000000000001
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 58.0,
+      "err_map_mm": 44.909909326557404,
+      "err_mean_mm": 44.776570735923556,
+      "geodesic_map_mm": 50.63786889532268,
+      "force_angle_deg": 35.41520114865067,
+      "force_mag_ratio": 1.6929389735255755,
+      "coverage_90": 0.45224719101123595,
+      "nll": 1.3022158488809334
+     },
+     "right_jaw": {
+      "f1": 0.7186046511627907,
+      "precision": 0.9223880597014925,
+      "recall": 0.5885714285714285,
+      "false_alarm_rate": 0.00962962962962963,
+      "n_contact_steps": 525,
+      "latency_ms": [
+       816.0000000000001,
+       68.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 442.00000000000006,
+      "err_map_mm": 46.38432424293838,
+      "err_mean_mm": 42.265238427433644,
+      "geodesic_map_mm": 50.4012752392033,
+      "force_angle_deg": 48.39580514745579,
+      "force_mag_ratio": 0.997258336084851,
+      "coverage_90": 0.9741100323624595,
+      "nll": -9.395269685597476
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.005271317829457364,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "111": {
+     "left_jaw": {
+      "f1": 0.6304347826086957,
+      "precision": 0.5927672955974843,
+      "recall": 0.6732142857142858,
+      "false_alarm_rate": 0.09718574108818011,
+      "n_contact_steps": 560,
+      "latency_ms": [
+       56.0,
+       144.00000000000003
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 100.00000000000001,
+      "err_map_mm": 23.074554637363843,
+      "err_mean_mm": 21.4908470554515,
+      "geodesic_map_mm": 24.83388833841323,
+      "force_angle_deg": 28.193400874825734,
+      "force_mag_ratio": 1.2970834015084616,
+      "coverage_90": 0.6472148541114059,
+      "nll": -6.732468167342403
+     },
+     "right_jaw": {
+      "f1": 0.020833333333333332,
+      "precision": 0.010810810810810811,
+      "recall": 0.2857142857142857,
+      "false_alarm_rate": 0.056867619639527654,
+      "n_contact_steps": 7,
+      "latency_ms": [
+       20.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 20.0,
+      "err_map_mm": 40.16576937202762,
+      "err_mean_mm": 36.638739337579395,
+      "geodesic_map_mm": 45.191544956574724,
+      "force_angle_deg": 90.0,
+      "force_mag_ratio": 1300942678.4589548,
+      "coverage_90": 1.0,
+      "nll": -6.825688264685768
+     },
+     "palm": {
+      "f1": 0.7103064066852368,
+      "precision": 0.9586466165413534,
+      "recall": 0.5641592920353983,
+      "false_alarm_rate": 0.003966822935448972,
+      "n_contact_steps": 452,
+      "latency_ms": [
+       104.00000000000001
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 104.00000000000001,
+      "err_map_mm": 11.790910640255513,
+      "err_mean_mm": 17.722005705820116,
+      "geodesic_map_mm": 25.9410877378119,
+      "force_angle_deg": 12.469695417674524,
+      "force_mag_ratio": 0.952091190956008,
+      "coverage_90": 0.996078431372549,
+      "nll": -10.351184651005896
+     },
+     "_gated": 0
+    },
+    "109": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.5655813953488372,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.006132879045996593,
+      "precision": 0.004,
+      "recall": 0.013138686131386862,
+      "false_alarm_rate": 0.8822834645669292,
+      "n_contact_steps": 685,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 34.73403793749741,
+      "err_mean_mm": 25.07643109317595,
+      "geodesic_map_mm": 39.10569139523901,
+      "force_angle_deg": 138.86026148058392,
+      "force_mag_ratio": 0.41490107772091317,
+      "coverage_90": 0.6666666666666666,
+      "nll": -8.756706103786431
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.3612836438923395,
+      "n_contact_steps": 327,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "114": {
+     "left_jaw": {
+      "f1": 0.30278884462151395,
+      "precision": 0.22334172963895885,
+      "recall": 0.46996466431095407,
+      "false_alarm_rate": 0.3478751410304626,
+      "n_contact_steps": 566,
+      "latency_ms": [
+       24.0,
+       696.0000000000001
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 360.00000000000006,
+      "err_map_mm": 56.53410407976104,
+      "err_mean_mm": 49.50145699976462,
+      "geodesic_map_mm": 63.78304829822752,
+      "force_angle_deg": 31.92196382255612,
+      "force_mag_ratio": 1.0502503685351887,
+      "coverage_90": 0.7218045112781954,
+      "nll": 35.784416797355625
+     },
+     "right_jaw": {
+      "f1": 0.15477214101461736,
+      "precision": 0.11152416356877323,
+      "recall": 0.25280898876404495,
+      "false_alarm_rate": 0.24991286162425932,
+      "n_contact_steps": 356,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 59.044298144484756,
+      "err_mean_mm": 52.62827674560157,
+      "geodesic_map_mm": 64.28490909324009,
+      "force_angle_deg": 32.62753028373497,
+      "force_mag_ratio": 1.0460421516305258,
+      "coverage_90": 0.8666666666666667,
+      "nll": -4.821144214787204
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.02907546553413917,
+      "n_contact_steps": 164,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "113": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.1888372093023256,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.5956589147286822,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.8850174216027874,
+      "precision": 0.9299163179916318,
+      "recall": 0.8442545109211775,
+      "false_alarm_rate": 0.030847145488029467,
+      "n_contact_steps": 1053,
+      "latency_ms": [
+       40.0,
+       156.0,
+       60.0,
+       12.0
+      ],
+      "n_onsets": 4,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 50.0,
+      "err_map_mm": 64.87804719817618,
+      "err_mean_mm": 61.83146949387628,
+      "geodesic_map_mm": 81.58804997069754,
+      "force_angle_deg": 14.759426283914827,
+      "force_mag_ratio": 1.0136521471695379,
+      "coverage_90": 0.3543307086614173,
+      "nll": 85.61999367807972
+     },
+     "_gated": 0
+    },
+    "112": {
+     "left_jaw": {
+      "f1": 0.7318718381112985,
+      "precision": 0.5786666666666667,
+      "recall": 0.9954128440366973,
+      "false_alarm_rate": 0.2685932851678708,
+      "n_contact_steps": 872,
+      "latency_ms": [
+       16.0,
+       0.0,
+       0.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 46.98543175131827,
+      "err_mean_mm": 42.17320701109542,
+      "geodesic_map_mm": 50.42279351485759,
+      "force_angle_deg": 28.213357505488908,
+      "force_mag_ratio": 2.0276282771108267,
+      "coverage_90": 0.7396313364055299,
+      "nll": 3.972036650327593
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.1537984496124031,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "false_alarm_rate": 0.0,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "115": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.5100775193798449,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.4307914709071196,
+      "precision": 0.27490774907749077,
+      "recall": 0.994991652754591,
+      "false_alarm_rate": 0.5986290936785986,
+      "n_contact_steps": 599,
+      "latency_ms": [
+       4.0,
+       8.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 6.0,
+      "err_map_mm": 64.33977924072035,
+      "err_mean_mm": 59.79365026560602,
+      "geodesic_map_mm": 68.43279973833208,
+      "force_angle_deg": 17.15216886625781,
+      "force_mag_ratio": 1.6528487880395737,
+      "coverage_90": 0.8624161073825504,
+      "nll": -8.23896912022397
+     },
+     "palm": {
+      "f1": 0.5276073619631901,
+      "precision": 0.37625,
+      "recall": 0.8826979472140762,
+      "false_alarm_rate": 0.1730235783633842,
+      "n_contact_steps": 341,
+      "latency_ms": [
+       52.00000000000001
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 52.00000000000001,
+      "err_map_mm": 7.472904775959043,
+      "err_mean_mm": 6.4419930944090575,
+      "geodesic_map_mm": 3.20364156720321,
+      "force_angle_deg": 7.049817866760462,
+      "force_mag_ratio": 1.0815230133864842,
+      "coverage_90": 0.7541528239202658,
+      "nll": 42.21057123828354
+     },
+     "_gated": 0
+    },
+    "117": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.00124031007751938,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.9260355029585798,
+      "precision": 0.9072463768115943,
+      "recall": 0.945619335347432,
+      "false_alarm_rate": 0.0110573600552868,
+      "n_contact_steps": 331,
+      "latency_ms": [
+       56.0,
+       8.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 32.0,
+      "err_map_mm": 32.0375416557639,
+      "err_mean_mm": 35.20017231187833,
+      "geodesic_map_mm": 37.85860275112632,
+      "force_angle_deg": 25.08812851482932,
+      "force_mag_ratio": 0.6966742547045321,
+      "coverage_90": 0.939297124600639,
+      "nll": -9.122208740165343
+     },
+     "palm": {
+      "f1": 0.9386503067484663,
+      "precision": 0.9683544303797469,
+      "recall": 0.9107142857142857,
+      "false_alarm_rate": 0.003461405330564209,
+      "n_contact_steps": 336,
+      "latency_ms": [
+       null,
+       32.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 32.0,
+      "err_map_mm": 31.942740496931805,
+      "err_mean_mm": 25.202381731050682,
+      "geodesic_map_mm": 34.69684107479816,
+      "force_angle_deg": 11.335432270548093,
+      "force_mag_ratio": 0.851236257575898,
+      "coverage_90": 0.9901960784313726,
+      "nll": -9.411182386277146
+     },
+     "_gated": 0
+    },
+    "118": {
+     "left_jaw": {
+      "f1": 0.27403846153846156,
+      "precision": 0.17981072555205047,
+      "recall": 0.5757575757575758,
+      "false_alarm_rate": 0.7187993680884676,
+      "n_contact_steps": 693,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 54.056630690841736,
+      "err_mean_mm": 51.852489857729374,
+      "geodesic_map_mm": 60.3755504818685,
+      "force_angle_deg": 102.61510349324533,
+      "force_mag_ratio": 0.09981295304822123,
+      "coverage_90": 0.9122807017543859,
+      "nll": -6.363437796200564
+     },
+     "right_jaw": {
+      "f1": 0.001932367149758454,
+      "precision": 0.0010608203677510608,
+      "recall": 0.010830324909747292,
+      "false_alarm_rate": 0.9582767978290366,
+      "n_contact_steps": 277,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 20.613753848007544,
+      "err_mean_mm": 21.53193239964606,
+      "geodesic_map_mm": 23.616496178984967,
+      "force_angle_deg": 55.06089319756216,
+      "force_mag_ratio": 1.5272482610778246,
+      "coverage_90": 0.0,
+      "nll": -0.5096169727046492
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.12465116279069767,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "116": {
+     "left_jaw": {
+      "f1": 0.00686641697877653,
+      "precision": 0.0034471952366029457,
+      "recall": 0.8461538461538461,
+      "false_alarm_rate": 0.9900373599003736,
+      "n_contact_steps": 13,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 46.37349866702508,
+      "err_mean_mm": 36.30389289242622,
+      "geodesic_map_mm": 51.31944597128912,
+      "force_angle_deg": 48.68599431347059,
+      "force_mag_ratio": 0.1705441254792744,
+      "coverage_90": 1.0,
+      "nll": -9.062377125712613
+     },
+     "right_jaw": {
+      "f1": 0.4556596971881759,
+      "precision": 0.2950513538748833,
+      "recall": 1.0,
+      "false_alarm_rate": 0.994729907773386,
+      "n_contact_steps": 948,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 51.24685217332898,
+      "err_mean_mm": 52.13836346590286,
+      "geodesic_map_mm": 59.73445558681594,
+      "force_angle_deg": 17.960667604426064,
+      "force_mag_ratio": 0.8263352134464437,
+      "coverage_90": 0.40822784810126583,
+      "nll": 4.722997756174349
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.22046449007068328,
+      "n_contact_steps": 254,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "120": {
+     "left_jaw": {
+      "f1": 0.2737115634473798,
+      "precision": 0.15855494229804315,
+      "recall": 1.0,
+      "false_alarm_rate": 0.5764867652114128,
+      "n_contact_steps": 316,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 37.06912689860967,
+      "err_mean_mm": 33.82076010316693,
+      "geodesic_map_mm": 41.4120437204249,
+      "force_angle_deg": 15.109440332639082,
+      "force_mag_ratio": 2.0121190813444745,
+      "coverage_90": 1.0,
+      "nll": -10.18880617798257
+     },
+     "right_jaw": {
+      "f1": 0.3819173811379579,
+      "precision": 0.23603082851637766,
+      "recall": 1.0,
+      "false_alarm_rate": 0.26610738255033556,
+      "n_contact_steps": 245,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 10.181388082299902,
+      "err_mean_mm": 10.483942032604173,
+      "geodesic_map_mm": 11.360894630484081,
+      "force_angle_deg": 23.138852706885977,
+      "force_mag_ratio": 10.370824637403816,
+      "coverage_90": 0.3224489795918367,
+      "nll": -6.247932933855929
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.022354173943415996,
+      "n_contact_steps": 362,
+      "latency_ms": [
+       null,
+       null,
+       null
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "122": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.18387596899224806,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.07191780821917808,
+      "precision": 0.07526881720430108,
+      "recall": 0.06885245901639345,
+      "false_alarm_rate": 0.08835616438356164,
+      "n_contact_steps": 305,
+      "latency_ms": [
+       984.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 984.0,
+      "err_map_mm": 40.596909901538375,
+      "err_mean_mm": 35.05376912746712,
+      "geodesic_map_mm": 48.821317325959335,
+      "force_angle_deg": 37.36508266120556,
+      "force_mag_ratio": 1.4857330454153943,
+      "coverage_90": 0.47619047619047616,
+      "nll": -1.2404123009232995
+     },
+     "palm": {
+      "f1": 0.8388037928519329,
+      "precision": 0.8914728682170543,
+      "recall": 0.7920110192837465,
+      "false_alarm_rate": 0.028011204481792718,
+      "n_contact_steps": 726,
+      "latency_ms": [
+       84.0,
+       80.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 82.0,
+      "err_map_mm": 26.11851313098427,
+      "err_mean_mm": 25.25473092483852,
+      "geodesic_map_mm": 32.62509785462194,
+      "force_angle_deg": 4.697878066158454,
+      "force_mag_ratio": 0.8522935685075639,
+      "coverage_90": 0.6539130434782608,
+      "nll": -6.956985664893453
+     },
+     "_gated": 0
+    },
+    "121": {
+     "left_jaw": {
+      "f1": 0.5499655410062027,
+      "precision": 0.4727488151658768,
+      "recall": 0.657331136738056,
+      "false_alarm_rate": 0.16997708174178763,
+      "n_contact_steps": 607,
+      "latency_ms": [
+       48.0,
+       16.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 32.0,
+      "err_map_mm": 31.922665556648294,
+      "err_mean_mm": 29.240444366050326,
+      "geodesic_map_mm": 35.293582964643804,
+      "force_angle_deg": 19.070007639171696,
+      "force_mag_ratio": 1.0386568011503399,
+      "coverage_90": 0.7644110275689223,
+      "nll": 9.835693570217549
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.2034108527131783,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.6685082872928176,
+      "precision": 0.502770083102493,
+      "recall": 0.9972527472527473,
+      "false_alarm_rate": 0.12548060118839566,
+      "n_contact_steps": 364,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 13.095274761837635,
+      "err_mean_mm": 15.175172527049284,
+      "geodesic_map_mm": 15.533864950031894,
+      "force_angle_deg": 7.403824855242337,
+      "force_mag_ratio": 0.9524846727698794,
+      "coverage_90": 0.6721763085399449,
+      "nll": 27.026787544832104
+     },
+     "_gated": 0
+    },
+    "119": {
+     "left_jaw": {
+      "f1": 0.17445838084378562,
+      "precision": 0.09556527170518427,
+      "recall": 1.0,
+      "false_alarm_rate": 0.9921205892428914,
+      "n_contact_steps": 306,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 37.91791937565228,
+      "err_mean_mm": 30.610187375268563,
+      "geodesic_map_mm": 45.091807975177005,
+      "force_angle_deg": 157.0889471853509,
+      "force_mag_ratio": 1.7301493882846688,
+      "coverage_90": 1.0,
+      "nll": -9.733811183830435
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.9277519379844962,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.1380952380952381,
+      "precision": 0.34523809523809523,
+      "recall": 0.08630952380952381,
+      "false_alarm_rate": 0.04308656482569526,
+      "n_contact_steps": 672,
+      "latency_ms": [
+       324.0,
+       null,
+       260.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 0.6666666666666666,
+      "ttd_ms": 292.0,
+      "err_map_mm": 48.346009560748016,
+      "err_mean_mm": 47.079616809005174,
+      "geodesic_map_mm": 49.214019516073385,
+      "force_angle_deg": 31.668621207887725,
+      "force_mag_ratio": 3.865956945236145,
+      "coverage_90": 0.20689655172413793,
+      "nll": 49.853460079413054
+     },
+     "_gated": 0
+    },
+    "123": {
+     "left_jaw": {
+      "f1": 0.21516872702973605,
+      "precision": 0.12271341463414634,
+      "recall": 0.8726287262872628,
+      "false_alarm_rate": 0.8060224089635855,
+      "n_contact_steps": 369,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 17.821805514856113,
+      "err_mean_mm": 18.348748391589154,
+      "geodesic_map_mm": 18.854326261702106,
+      "force_angle_deg": 20.165496395859343,
+      "force_mag_ratio": 1.102435100793944,
+      "coverage_90": 0.7453416149068323,
+      "nll": -10.310918490793833
+     },
+     "right_jaw": {
+      "f1": 0.041237113402061855,
+      "precision": 0.027522935779816515,
+      "recall": 0.0821917808219178,
+      "false_alarm_rate": 0.7429906542056075,
+      "n_contact_steps": 657,
+      "latency_ms": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 53.76521395924548,
+      "err_mean_mm": 50.60679910501938,
+      "geodesic_map_mm": 59.35183651180971,
+      "force_angle_deg": 147.60768118302218,
+      "force_mag_ratio": 4.810747905709098,
+      "coverage_90": 0.4074074074074074,
+      "nll": 68.19288047487883
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.12744186046511627,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "127": {
+     "left_jaw": {
+      "f1": 0.730999146029035,
+      "precision": 0.9164882226980728,
+      "recall": 0.6079545454545454,
+      "false_alarm_rate": 0.015470051566838556,
+      "n_contact_steps": 704,
+      "latency_ms": [
+       32.0,
+       12.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 22.0,
+      "err_map_mm": 46.028734616696624,
+      "err_mean_mm": 43.10480359209019,
+      "geodesic_map_mm": 50.52388219251863,
+      "force_angle_deg": 29.027419028532137,
+      "force_mag_ratio": 1.766332568003265,
+      "coverage_90": 0.2616822429906542,
+      "nll": 41.94172482305359
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.02188679245283019,
+      "n_contact_steps": 575,
+      "latency_ms": [
+       null,
+       null
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.07410852713178294,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "128": {
+     "left_jaw": {
+      "f1": 0.7487373737373737,
+      "precision": 0.8682284040995608,
+      "recall": 0.658157602663707,
+      "false_alarm_rate": 0.0387263339070568,
+      "n_contact_steps": 901,
+      "latency_ms": [
+       20.0,
+       732.0,
+       48.0,
+       4.0,
+       88.0
+      ],
+      "n_onsets": 5,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 48.0,
+      "err_map_mm": 37.066438920854004,
+      "err_mean_mm": 36.11693403970285,
+      "geodesic_map_mm": 45.08069557256684,
+      "force_angle_deg": 40.29011165560509,
+      "force_mag_ratio": 1.6758662638615134,
+      "coverage_90": 0.5075885328836425,
+      "nll": 6.489398089552349
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.0021705426356589145,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.08248062015503876,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "124": {
+     "left_jaw": {
+      "f1": 0.19761828130028966,
+      "precision": 0.10964285714285714,
+      "recall": 1.0,
+      "false_alarm_rate": 0.8543522960932145,
+      "n_contact_steps": 307,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 18.362548734531437,
+      "err_mean_mm": 18.45421229767119,
+      "geodesic_map_mm": 21.455364514950105,
+      "force_angle_deg": 28.05733929098681,
+      "force_mag_ratio": 2.1042751136499604,
+      "coverage_90": 1.0,
+      "nll": -10.58069702019969
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.8555038759689922,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.011684518013631937,
+      "precision": 0.015625,
+      "recall": 0.00933125972006221,
+      "false_alarm_rate": 0.1463981409759876,
+      "n_contact_steps": 643,
+      "latency_ms": [
+       120.0,
+       28.0,
+       null
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 0.6666666666666666,
+      "ttd_ms": 74.0,
+      "err_map_mm": 113.29676981534337,
+      "err_mean_mm": 60.05866481143851,
+      "geodesic_map_mm": 138.38913626327133,
+      "force_angle_deg": 138.06760180109143,
+      "force_mag_ratio": 0.8932706455156543,
+      "coverage_90": 0.8333333333333334,
+      "nll": -4.824724295946632
+     },
+     "_gated": 0
+    },
+    "126": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.0015503875968992248,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.9489539748953975,
+      "precision": 0.9759036144578314,
+      "recall": 0.9234527687296417,
+      "false_alarm_rate": 0.005361930294906166,
+      "n_contact_steps": 614,
+      "latency_ms": [
+       36.00000000000001,
+       48.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 42.0,
+      "err_map_mm": 47.13039909525912,
+      "err_mean_mm": 41.90328434193474,
+      "geodesic_map_mm": 52.4705641622466,
+      "force_angle_deg": 16.17801971607421,
+      "force_mag_ratio": 1.3242741481623135,
+      "coverage_90": 0.9664902998236331,
+      "nll": -9.353355478551409
+     },
+     "palm": {
+      "f1": 0.9773299748110831,
+      "precision": 0.9716193656093489,
+      "recall": 0.9831081081081081,
+      "false_alarm_rate": 0.006456513482719331,
+      "n_contact_steps": 592,
+      "latency_ms": [
+       24.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 24.0,
+      "err_map_mm": 10.162034042776058,
+      "err_mean_mm": 11.99738566503285,
+      "geodesic_map_mm": 11.484570914311847,
+      "force_angle_deg": 9.198453845378737,
+      "force_mag_ratio": 1.0228064541310569,
+      "coverage_90": 0.979381443298969,
+      "nll": -10.166107882503477
+     },
+     "_gated": 0
+    },
+    "125": {
+     "left_jaw": {
+      "f1": 0.4354289253638898,
+      "precision": 0.2855402112103981,
+      "recall": 0.9165580182529335,
+      "false_alarm_rate": 0.7156224572823434,
+      "n_contact_steps": 767,
+      "latency_ms": [
+       0.0,
+       16.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 8.0,
+      "err_map_mm": 43.46318340597714,
+      "err_mean_mm": 40.05346443746291,
+      "geodesic_map_mm": 45.80482739128724,
+      "force_angle_deg": 4.797902085835066,
+      "force_mag_ratio": 1.01186520777257,
+      "coverage_90": 0.6002844950213371,
+      "nll": 20.323149246829573
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.6700775193798449,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.03389830508474576,
+      "precision": 0.02514792899408284,
+      "recall": 0.05198776758409786,
+      "false_alarm_rate": 0.22739820565907523,
+      "n_contact_steps": 327,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null,
+      "err_map_mm": 94.95796091865874,
+      "err_mean_mm": 92.44505944024036,
+      "geodesic_map_mm": 98.99766398255996,
+      "force_angle_deg": 64.99614501014213,
+      "force_mag_ratio": 0.8144452191639575,
+      "coverage_90": 0.0,
+      "nll": 209.4551693158546
+     },
+     "_gated": 0
+    },
+    "129": {
+     "left_jaw": {
+      "f1": 0.8714180749448934,
+      "precision": 0.8046132971506106,
+      "recall": 0.9503205128205128,
+      "false_alarm_rate": 0.05536332179930796,
+      "n_contact_steps": 624,
+      "latency_ms": [
+       72.00000000000001,
+       596.0,
+       16.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 72.00000000000001,
+      "err_map_mm": 45.95511180356039,
+      "err_mean_mm": 42.981638116485186,
+      "geodesic_map_mm": 52.3061504476302,
+      "force_angle_deg": 41.98020053512043,
+      "force_mag_ratio": 1.074069445016569,
+      "coverage_90": 0.7099494097807757,
+      "nll": -7.172799027699548
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.2820957668285913,
+      "n_contact_steps": 343,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.5797752808988764,
+      "precision": 0.9084507042253521,
+      "recall": 0.42574257425742573,
+      "false_alarm_rate": 0.004449007529089665,
+      "n_contact_steps": 303,
+      "latency_ms": [
+       424.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 424.0,
+      "err_map_mm": 10.496060458283893,
+      "err_mean_mm": 17.62926465186673,
+      "geodesic_map_mm": 17.359527405672605,
+      "force_angle_deg": 11.47936343738945,
+      "force_mag_ratio": 0.9198871115099897,
+      "coverage_90": 1.0,
+      "nll": -9.674068048320576
+     },
+     "_gated": 0
+    },
+    "130": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.9733333333333334,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.395556759685722,
+      "precision": 0.24653833164471461,
+      "recall": 1.0,
+      "false_alarm_rate": 0.894188376753507,
+      "n_contact_steps": 730,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 40.5521125617542,
+      "err_mean_mm": 40.468410470441334,
+      "geodesic_map_mm": 46.200783451909224,
+      "force_angle_deg": 6.3598316600758515,
+      "force_mag_ratio": 1.2427709215333549,
+      "coverage_90": 0.036986301369863014,
+      "nll": 37.578710965280266
+     },
+     "palm": {
+      "f1": 0.016842105263157894,
+      "precision": 0.02564102564102564,
+      "recall": 0.012539184952978056,
+      "false_alarm_rate": 0.05230557467309016,
+      "n_contact_steps": 319,
+      "latency_ms": [
+       88.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 88.0,
+      "err_map_mm": 88.25575529552727,
+      "err_mean_mm": 86.14286647216093,
+      "geodesic_map_mm": 101.8280355297833,
+      "force_angle_deg": 99.19291120363705,
+      "force_mag_ratio": 0.3195371175261861,
+      "coverage_90": 0.5,
+      "nll": -2.3278572994447564
+     },
+     "_gated": 0
+    },
+    "131": {
+     "left_jaw": {
+      "f1": 0.663527397260274,
+      "precision": 0.6342062193126022,
+      "recall": 0.6956912028725314,
+      "false_alarm_rate": 0.211747986736144,
+      "n_contact_steps": 1114,
+      "latency_ms": [
+       12.0,
+       null,
+       null,
+       0.0
+      ],
+      "n_onsets": 4,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 6.0,
+      "err_map_mm": 38.570109678239625,
+      "err_mean_mm": 38.34704021705446,
+      "geodesic_map_mm": 42.05982214499513,
+      "force_angle_deg": 7.262729308038991,
+      "force_mag_ratio": 1.3403478646634361,
+      "coverage_90": 0.21161290322580645,
+      "nll": 47.198259022384356
+     },
+     "right_jaw": {
+      "f1": 0.09516256938937351,
+      "precision": 0.06315789473684211,
+      "recall": 0.19292604501607716,
+      "false_alarm_rate": 0.30542210020590255,
+      "n_contact_steps": 311,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null,
+      "err_map_mm": 40.696056896392456,
+      "err_mean_mm": 40.00883215675585,
+      "geodesic_map_mm": 43.64659490137711,
+      "force_angle_deg": 8.363677748555233,
+      "force_mag_ratio": 0.8472769977760761,
+      "coverage_90": 0.3333333333333333,
+      "nll": 36.46282162281249
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.12751677852348994,
+      "n_contact_steps": 245,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "133": {
+     "left_jaw": {
+      "f1": 0.0032520325203252032,
+      "precision": 0.0021390374331550803,
+      "recall": 0.006779661016949152,
+      "false_alarm_rate": 0.31843003412969284,
+      "n_contact_steps": 295,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 28.07623893232684,
+      "err_mean_mm": 19.353812487750176,
+      "geodesic_map_mm": 32.53101713789489,
+      "force_angle_deg": 64.09029197646176,
+      "force_mag_ratio": 0.24460051301697622,
+      "coverage_90": 1.0,
+      "nll": -8.305882094397589
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.34449612403100777,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.6744930629669157,
+      "precision": 0.9321533923303835,
+      "recall": 0.5284280936454849,
+      "false_alarm_rate": 0.008755234107346783,
+      "n_contact_steps": 598,
+      "latency_ms": [
+       36.00000000000001,
+       28.0,
+       null
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 0.6666666666666666,
+      "ttd_ms": 32.0,
+      "err_map_mm": 7.455465317569708,
+      "err_mean_mm": 11.962287144538514,
+      "geodesic_map_mm": 13.036915754314284,
+      "force_angle_deg": 10.878139680099249,
+      "force_mag_ratio": 1.0418703260012259,
+      "coverage_90": 0.7563291139240507,
+      "nll": -3.4584207984299393
+     },
+     "_gated": 0
+    },
+    "132": {
+     "left_jaw": {
+      "f1": 0.5637755102040817,
+      "precision": 0.39570277529095793,
+      "recall": 0.9800443458980045,
+      "false_alarm_rate": 0.24333093006488823,
+      "n_contact_steps": 451,
+      "latency_ms": [
+       20.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 20.0,
+      "err_map_mm": 41.0788992685662,
+      "err_mean_mm": 41.102706281934275,
+      "geodesic_map_mm": 44.32095127306633,
+      "force_angle_deg": 99.8571890479287,
+      "force_mag_ratio": 1.2187125480060659,
+      "coverage_90": 0.20135746606334842,
+      "nll": 24.44928029569773
+     },
+     "right_jaw": {
+      "f1": 0.7483870967741936,
+      "precision": 0.606694560669456,
+      "recall": 0.9764309764309764,
+      "false_alarm_rate": 0.06420765027322405,
+      "n_contact_steps": 297,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 5.819447080504608,
+      "err_mean_mm": 5.701468021675638,
+      "geodesic_map_mm": 6.540778709105662,
+      "force_angle_deg": 25.19090861114267,
+      "force_mag_ratio": 1.6353677471074932,
+      "coverage_90": 0.9,
+      "nll": -9.732117522643549
+     },
+     "palm": {
+      "f1": 0.06923076923076923,
+      "precision": 0.4090909090909091,
+      "recall": 0.037815126050420166,
+      "false_alarm_rate": 0.015531660692951015,
+      "n_contact_steps": 714,
+      "latency_ms": [
+       24.0,
+       null,
+       940.0000000000001,
+       88.0
+      ],
+      "n_onsets": 4,
+      "onset_detect_rate": 0.75,
+      "ttd_ms": 88.0,
+      "err_map_mm": 5.31861022830725,
+      "err_mean_mm": 18.95062711522629,
+      "geodesic_map_mm": 6.192855677169145,
+      "force_angle_deg": 7.490936295296647,
+      "force_mag_ratio": 0.9192972332493727,
+      "coverage_90": 0.9259259259259259,
+      "nll": -7.491799679349026
+     },
+     "_gated": 0
+    },
+    "134": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.6945863125638406,
+      "n_contact_steps": 288,
+      "latency_ms": [
+       null,
+       688.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 688.0
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.6347203274215553,
+      "n_contact_steps": 293,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.1563997262149213,
+      "n_contact_steps": 303,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "135": {
+     "left_jaw": {
+      "f1": 0.004540295119182747,
+      "precision": 0.0025391451544646637,
+      "recall": 0.02142857142857143,
+      "false_alarm_rate": 0.800339558573854,
+      "n_contact_steps": 280,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 41.20589133309438,
+      "err_mean_mm": 32.47646147821798,
+      "geodesic_map_mm": 36.06442403391335,
+      "force_angle_deg": 139.26955683979955,
+      "force_mag_ratio": 0.7831472183980717,
+      "coverage_90": 0.6666666666666666,
+      "nll": -7.342484889152075
+     },
+     "right_jaw": {
+      "f1": 0.15841584158415842,
+      "precision": 0.09703053115851108,
+      "recall": 0.4312267657992565,
+      "false_alarm_rate": 0.8034983252698177,
+      "n_contact_steps": 538,
+      "latency_ms": [
+       48.0,
+       0.0,
+       0.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 49.389845033829,
+      "err_mean_mm": 43.61768766868952,
+      "geodesic_map_mm": 55.591394411572644,
+      "force_angle_deg": 120.26852399757433,
+      "force_mag_ratio": 7.369720600150867,
+      "coverage_90": 0.4827586206896552,
+      "nll": 33.30915752655308
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.1516279069767442,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "137": {
+     "left_jaw": {
+      "f1": 0.04644194756554307,
+      "precision": 0.03540833809251856,
+      "recall": 0.06746463547334058,
+      "false_alarm_rate": 0.7324371205550737,
+      "n_contact_steps": 919,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 42.39984409513116,
+      "err_mean_mm": 41.30507135936082,
+      "geodesic_map_mm": 47.012183860249436,
+      "force_angle_deg": 60.85727666743412,
+      "force_mag_ratio": 0.6799122703478745,
+      "coverage_90": 0.3870967741935484,
+      "nll": 1.520688238816104
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.8480620155038759,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.20967741935483872,
+      "precision": 0.1961206896551724,
+      "recall": 0.22524752475247525,
+      "false_alarm_rate": 0.13222261609358382,
+      "n_contact_steps": 404,
+      "latency_ms": [
+       156.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 156.0,
+      "err_map_mm": 61.48685724949326,
+      "err_mean_mm": 57.53101401544214,
+      "geodesic_map_mm": 66.318725867574,
+      "force_angle_deg": 44.63964213963147,
+      "force_mag_ratio": 0.16633646201687644,
+      "coverage_90": 0.4835164835164835,
+      "nll": 37.46090490912213
+     },
+     "_gated": 0
+    },
+    "136": {
+     "left_jaw": {
+      "f1": 0.2651788644568428,
+      "precision": 0.1941374339259971,
+      "recall": 0.41821946169772256,
+      "false_alarm_rate": 0.7423638778220452,
+      "n_contact_steps": 966,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 27.691091408603416,
+      "err_mean_mm": 26.032823975243094,
+      "geodesic_map_mm": 32.15615586409385,
+      "force_angle_deg": 43.169013832102465,
+      "force_mag_ratio": 0.5613672870520041,
+      "coverage_90": 0.1806930693069307,
+      "nll": 10.267893632324828
+     },
+     "right_jaw": {
+      "f1": 0.2558382711746253,
+      "precision": 0.1466826538768985,
+      "recall": 1.0,
+      "false_alarm_rate": 0.7470258922323303,
+      "n_contact_steps": 367,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 46.945389888851594,
+      "err_mean_mm": 46.26196013827513,
+      "geodesic_map_mm": 51.3081629539,
+      "force_angle_deg": 23.78772550884278,
+      "force_mag_ratio": 0.8058165714810847,
+      "coverage_90": 0.051771117166212535,
+      "nll": 32.01451392655247
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.2815503875968992,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "138": {
+     "left_jaw": {
+      "f1": 0.8655959425190194,
+      "precision": 0.8462809917355372,
+      "recall": 0.8858131487889274,
+      "false_alarm_rate": 0.03513411409142425,
+      "n_contact_steps": 578,
+      "latency_ms": [
+       8.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 8.0,
+      "err_map_mm": 11.44871749567811,
+      "err_mean_mm": 11.607151506330615,
+      "geodesic_map_mm": 12.376483715164994,
+      "force_angle_deg": 9.8204724471177,
+      "force_mag_ratio": 1.0508234399735363,
+      "coverage_90": 0.9453125,
+      "nll": -9.43013408402549
+     },
+     "right_jaw": {
+      "f1": 0.8051724137931034,
+      "precision": 0.9873150105708245,
+      "recall": 0.6797671033478894,
+      "false_alarm_rate": 0.002364066193853428,
+      "n_contact_steps": 687,
+      "latency_ms": [
+       724.0,
+       76.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 400.0,
+      "err_map_mm": 23.160647579576416,
+      "err_mean_mm": 18.98226747227919,
+      "geodesic_map_mm": 24.91349477665814,
+      "force_angle_deg": 10.403892904553874,
+      "force_mag_ratio": 0.8329847635792594,
+      "coverage_90": 0.7815845824411135,
+      "nll": -1.0314907265939166
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.08155038759689923,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "139": {
+     "left_jaw": {
+      "f1": 0.3492063492063492,
+      "precision": 0.21202775636083268,
+      "recall": 0.9892086330935251,
+      "false_alarm_rate": 0.34679334916864607,
+      "n_contact_steps": 278,
+      "latency_ms": [
+       4.0,
+       8.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 6.0,
+      "err_map_mm": 47.83414898079472,
+      "err_mean_mm": 46.13107713644009,
+      "geodesic_map_mm": 53.884881362751536,
+      "force_angle_deg": 14.918030250097434,
+      "force_mag_ratio": 3.0939858825446303,
+      "coverage_90": 0.9345454545454546,
+      "nll": -8.30733300408659
+     },
+     "right_jaw": {
+      "f1": 0.29162656400384984,
+      "precision": 0.1707042253521127,
+      "recall": 1.0,
+      "false_alarm_rate": 0.5037645448323066,
+      "n_contact_steps": 303,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 39.87095368841784,
+      "err_mean_mm": 38.350031586850534,
+      "geodesic_map_mm": 46.805474031862126,
+      "force_angle_deg": 13.63011913735427,
+      "force_mag_ratio": 2.2425725818080267,
+      "coverage_90": 0.9933993399339934,
+      "nll": -9.687953926089763
+     },
+     "palm": {
+      "f1": 0.4026666666666667,
+      "precision": 0.412568306010929,
+      "recall": 0.3932291666666667,
+      "false_alarm_rate": 0.07567757831749385,
+      "n_contact_steps": 384,
+      "latency_ms": [
+       180.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 180.0,
+      "err_map_mm": 17.32176995475481,
+      "err_mean_mm": 20.20455560171274,
+      "geodesic_map_mm": 18.10120041218225,
+      "force_angle_deg": 1.0823348557482324,
+      "force_mag_ratio": 1.0441051605732636,
+      "coverage_90": 0.46357615894039733,
+      "nll": -6.979044459192623
+     },
+     "_gated": 0
+    }
+   },
+   "v2": {
+    "100": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.5562790697674419,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.0023538642604943117,
+      "precision": 0.001364877161055505,
+      "recall": 0.008547008547008548,
+      "false_alarm_rate": 0.7637439109255393,
+      "n_contact_steps": 351,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 40.5152776149792,
+      "err_mean_mm": 40.186797456162495,
+      "geodesic_map_mm": 44.14883763423188,
+      "force_angle_deg": 74.10880564167259,
+      "force_mag_ratio": 0.6038917795374675,
+      "coverage_90": 0.0,
+      "nll": 58.128716958685054
+     },
+     "palm": {
+      "f1": 0.2643957826439578,
+      "precision": 0.26986754966887416,
+      "recall": 0.2591414944356121,
+      "false_alarm_rate": 0.16987673343605547,
+      "n_contact_steps": 629,
+      "latency_ms": [
+       null,
+       56.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 56.0,
+      "err_map_mm": 24.04186284374917,
+      "err_mean_mm": 25.065312103146937,
+      "geodesic_map_mm": 31.276073962640815,
+      "force_angle_deg": 60.49527228645081,
+      "force_mag_ratio": 0.6525018510391046,
+      "coverage_90": 0.5030674846625767,
+      "nll": 13.892363667233665
+     },
+     "_gated": 9
+    },
+    "101": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.706046511627907,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.3310601363918165,
+      "precision": 0.200375234521576,
+      "recall": 0.9518716577540107,
+      "false_alarm_rate": 0.799924924924925,
+      "n_contact_steps": 561,
+      "latency_ms": [
+       96.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 48.0,
+      "err_map_mm": 24.53569680214586,
+      "err_mean_mm": 22.079390177242683,
+      "geodesic_map_mm": 27.71171411080779,
+      "force_angle_deg": 13.720219436014862,
+      "force_mag_ratio": 2.5413206523312883,
+      "coverage_90": 0.3445692883895131,
+      "nll": 3.224873659427122
+     },
+     "palm": {
+      "f1": 0.13257575757575757,
+      "precision": 0.1282051282051282,
+      "recall": 0.13725490196078433,
+      "false_alarm_rate": 0.17532228360957644,
+      "n_contact_steps": 510,
+      "latency_ms": [
+       null,
+       684.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 684.0,
+      "err_map_mm": 55.79140985614557,
+      "err_mean_mm": 49.383004532631645,
+      "geodesic_map_mm": 56.96094602893719,
+      "force_angle_deg": 20.677462006164298,
+      "force_mag_ratio": 0.2453947056489115,
+      "coverage_90": 0.37142857142857144,
+      "nll": -3.663768302187388
+     },
+     "_gated": 5
+    },
+    "105": {
+     "left_jaw": {
+      "f1": 0.864951768488746,
+      "precision": 0.7752161383285303,
+      "recall": 0.9781818181818182,
+      "false_alarm_rate": 0.026440677966101694,
+      "n_contact_steps": 275,
+      "latency_ms": [
+       24.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 24.0,
+      "err_map_mm": 52.14769461528401,
+      "err_mean_mm": 49.44928924284388,
+      "geodesic_map_mm": 60.48040396519141,
+      "force_angle_deg": 22.676162417823864,
+      "force_mag_ratio": 1.4657996750347209,
+      "coverage_90": 0.05947955390334572,
+      "nll": 43.79658672391187
+     },
+     "right_jaw": {
+      "f1": 0.15934065934065933,
+      "precision": 0.9666666666666667,
+      "recall": 0.08682634730538923,
+      "false_alarm_rate": 0.0003459010722933241,
+      "n_contact_steps": 334,
+      "latency_ms": [
+       168.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 168.0,
+      "err_map_mm": 9.331769221631475,
+      "err_mean_mm": 15.411983355938682,
+      "geodesic_map_mm": 22.530067943100715,
+      "force_angle_deg": 39.87085934989856,
+      "force_mag_ratio": 0.5081428602133102,
+      "coverage_90": 1.0,
+      "nll": -9.626532201301677
+     },
+     "palm": {
+      "f1": 0.21983914209115282,
+      "precision": 0.3445378151260504,
+      "recall": 0.16141732283464566,
+      "false_alarm_rate": 0.026253786603837093,
+      "n_contact_steps": 254,
+      "latency_ms": [
+       12.0,
+       504.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 258.0,
+      "err_map_mm": 24.398289358077083,
+      "err_mean_mm": 30.431599981799298,
+      "geodesic_map_mm": 27.18964478179903,
+      "force_angle_deg": 9.365979699728667,
+      "force_mag_ratio": 1.1645040072589432,
+      "coverage_90": 0.926829268292683,
+      "nll": -7.668297494222195
+     },
+     "_gated": 41
+    },
+    "102": {
+     "left_jaw": {
+      "f1": 0.1756715967401147,
+      "precision": 0.09629384513567174,
+      "recall": 1.0,
+      "false_alarm_rate": 0.930811179277437,
+      "n_contact_steps": 291,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 17.96121044970482,
+      "err_mean_mm": 18.905438182704145,
+      "geodesic_map_mm": 20.02806013655791,
+      "force_angle_deg": 43.768810671000935,
+      "force_mag_ratio": 2.7588452427559593,
+      "coverage_90": 0.058419243986254296,
+      "nll": -0.952393520392617
+     },
+     "right_jaw": {
+      "f1": 0.18352272727272728,
+      "precision": 0.1010322177040976,
+      "recall": 1.0,
+      "false_alarm_rate": 0.9903514817367333,
+      "n_contact_steps": 323,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 7.608098403467446,
+      "err_mean_mm": 7.180911719066026,
+      "geodesic_map_mm": 8.72828043633497,
+      "force_angle_deg": 80.39594396918713,
+      "force_mag_ratio": 0.39696730419208354,
+      "coverage_90": 0.9814241486068112,
+      "nll": -10.176165942325492
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.241180243745991,
+      "n_contact_steps": 107,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 7
+    },
+    "104": {
+     "left_jaw": {
+      "f1": 0.4462809917355372,
+      "precision": 0.2872340425531915,
+      "recall": 1.0,
+      "false_alarm_rate": 0.27714581178903824,
+      "n_contact_steps": 324,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 46.599885907425296,
+      "err_mean_mm": 45.03262855945542,
+      "geodesic_map_mm": 52.745953018318524,
+      "force_angle_deg": 14.627245817854416,
+      "force_mag_ratio": 1.619745660166945,
+      "coverage_90": 0.3765432098765432,
+      "nll": -8.31611020532867
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.4406201550387597,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.5591397849462365,
+      "precision": 0.9873417721518988,
+      "recall": 0.39,
+      "false_alarm_rate": 0.0016494845360824743,
+      "n_contact_steps": 800,
+      "latency_ms": [
+       300.0,
+       324.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 312.0,
+      "err_map_mm": 17.767668200598163,
+      "err_mean_mm": 20.75481629816832,
+      "geodesic_map_mm": 30.27714833958243,
+      "force_angle_deg": 3.06895640701765,
+      "force_mag_ratio": 1.0748589665373245,
+      "coverage_90": 0.8557692307692307,
+      "nll": -10.078414870521442
+     },
+     "_gated": 129
+    },
+    "103": {
+     "left_jaw": {
+      "f1": 0.27137176938369784,
+      "precision": 0.19090909090909092,
+      "recall": 0.4690721649484536,
+      "false_alarm_rate": 0.4377601210745365,
+      "n_contact_steps": 582,
+      "latency_ms": [
+       0.0,
+       140.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 70.0,
+      "err_map_mm": 20.549087727239968,
+      "err_mean_mm": 21.794824089486177,
+      "geodesic_map_mm": 25.173922069543984,
+      "force_angle_deg": 70.02496521942327,
+      "force_mag_ratio": 20.573391020408444,
+      "coverage_90": 0.08058608058608059,
+      "nll": -5.307544124401329
+     },
+     "right_jaw": {
+      "f1": 0.17863720073664824,
+      "precision": 0.12034739454094293,
+      "recall": 0.3464285714285714,
+      "false_alarm_rate": 0.5320825515947467,
+      "n_contact_steps": 560,
+      "latency_ms": [
+       16.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 16.0,
+      "err_map_mm": 32.38099861177025,
+      "err_mean_mm": 36.613088398650866,
+      "geodesic_map_mm": 42.228745741279354,
+      "force_angle_deg": 16.827162021092715,
+      "force_mag_ratio": 0.7179437539221241,
+      "coverage_90": 0.9381443298969072,
+      "nll": -9.285024935947048
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.03192584963954686,
+      "n_contact_steps": 312,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 43
+    },
+    "106": {
+     "left_jaw": {
+      "f1": 0.1511500547645126,
+      "precision": 0.08175355450236967,
+      "recall": 1.0,
+      "false_alarm_rate": 0.7703777335984096,
+      "n_contact_steps": 207,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 41.65722293535555,
+      "err_mean_mm": 39.41431379354658,
+      "geodesic_map_mm": 45.8082385978835,
+      "force_angle_deg": 71.77963534481466,
+      "force_mag_ratio": 13.178683655208097,
+      "coverage_90": 0.0821256038647343,
+      "nll": 30.588843446429916
+     },
+     "right_jaw": {
+      "f1": 0.17565698478561548,
+      "precision": 0.09628506444275967,
+      "recall": 1.0,
+      "false_alarm_rate": 0.8024234264557388,
+      "n_contact_steps": 254,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 20.969799555217968,
+      "err_mean_mm": 16.626129869462027,
+      "geodesic_map_mm": 24.541076778522598,
+      "force_angle_deg": 20.529950306894456,
+      "force_mag_ratio": 4.178044619936835,
+      "coverage_90": 1.0,
+      "nll": -10.482090916203012
+     },
+     "palm": {
+      "f1": 0.45742092457420924,
+      "precision": 0.37524950099800397,
+      "recall": 0.5856697819314641,
+      "false_alarm_rate": 0.10778236914600552,
+      "n_contact_steps": 321,
+      "latency_ms": [
+       516.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 516.0,
+      "err_map_mm": 29.898048501373736,
+      "err_mean_mm": 59.216896501206016,
+      "geodesic_map_mm": 32.86341828963137,
+      "force_angle_deg": 45.7653191979479,
+      "force_mag_ratio": 0.8273486624461237,
+      "coverage_90": 0.5,
+      "nll": 208.69953650605726
+     },
+     "_gated": 10
+    },
+    "107": {
+     "left_jaw": {
+      "f1": 0.7172774869109948,
+      "precision": 0.5591836734693878,
+      "recall": 1.0,
+      "false_alarm_rate": 0.11513859275053305,
+      "n_contact_steps": 411,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 45.37186851702903,
+      "err_mean_mm": 44.81211576152829,
+      "geodesic_map_mm": 53.37058034667478,
+      "force_angle_deg": 17.549305667843377,
+      "force_mag_ratio": 1.2125699635898914,
+      "coverage_90": 0.0681265206812652,
+      "nll": -5.096737797878946
+     },
+     "right_jaw": {
+      "f1": 0.6474622770919067,
+      "precision": 0.5539906103286385,
+      "recall": 0.7788778877887789,
+      "false_alarm_rate": 0.0650239561943874,
+      "n_contact_steps": 303,
+      "latency_ms": [
+       48.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 48.0,
+      "err_map_mm": 57.57972243140685,
+      "err_mean_mm": 54.34986171173638,
+      "geodesic_map_mm": 59.902701077040206,
+      "force_angle_deg": 11.733130738957918,
+      "force_mag_ratio": 1.1392353417987082,
+      "coverage_90": 0.09745762711864407,
+      "nll": 10.305544012428587
+     },
+     "palm": {
+      "f1": 0.9009118541033435,
+      "precision": 0.946360153256705,
+      "recall": 0.8596287703016241,
+      "false_alarm_rate": 0.017774016081252644,
+      "n_contact_steps": 862,
+      "latency_ms": [
+       432.0,
+       20.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 226.0,
+      "err_map_mm": 18.241086086782808,
+      "err_mean_mm": 17.657232715622804,
+      "geodesic_map_mm": 17.28898320662575,
+      "force_angle_deg": 3.768055143606834,
+      "force_mag_ratio": 1.1667619962461375,
+      "coverage_90": 0.7948717948717948,
+      "nll": 6.953380054645173
+     },
+     "_gated": 75
+    },
+    "108": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.3355038759689922,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.3283720930232558,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.5467440361057382,
+      "precision": 0.5333333333333333,
+      "recall": 0.5608465608465608,
+      "false_alarm_rate": 0.15026326447954638,
+      "n_contact_steps": 756,
+      "latency_ms": [
+       16.0,
+       null,
+       40.0,
+       null
+      ],
+      "n_onsets": 4,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 28.0,
+      "err_map_mm": 6.6304396107088674,
+      "err_mean_mm": 7.388956351077074,
+      "geodesic_map_mm": 8.196105928309256,
+      "force_angle_deg": 1.2380258519523828,
+      "force_mag_ratio": 0.9490118793847888,
+      "coverage_90": 1.0,
+      "nll": -11.609123872249691
+     },
+     "_gated": 20
+    },
+    "110": {
+     "left_jaw": {
+      "f1": 0.6931268151016456,
+      "precision": 0.9701897018970189,
+      "recall": 0.5391566265060241,
+      "false_alarm_rate": 0.004295197188598204,
+      "n_contact_steps": 664,
+      "latency_ms": [
+       64.0,
+       52.00000000000001
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 58.0,
+      "err_map_mm": 30.28119285712608,
+      "err_mean_mm": 28.807150567337573,
+      "geodesic_map_mm": 35.66962451726481,
+      "force_angle_deg": 35.543475802947356,
+      "force_mag_ratio": 1.7562227610885315,
+      "coverage_90": 0.5279329608938548,
+      "nll": -1.4208551573922705
+     },
+     "right_jaw": {
+      "f1": 0.7156177156177156,
+      "precision": 0.9219219219219219,
+      "recall": 0.5847619047619048,
+      "false_alarm_rate": 0.00962962962962963,
+      "n_contact_steps": 525,
+      "latency_ms": [
+       816.0000000000001,
+       68.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 442.00000000000006,
+      "err_map_mm": 46.37822861394947,
+      "err_mean_mm": 41.923225480493805,
+      "geodesic_map_mm": 49.402715910522694,
+      "force_angle_deg": 48.11960615515414,
+      "force_mag_ratio": 1.0151693746821315,
+      "coverage_90": 0.9283387622149837,
+      "nll": -8.744408285920299
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.012093023255813953,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 7
+    },
+    "109": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.5689922480620155,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.006105834464043419,
+      "precision": 0.003977021652673442,
+      "recall": 0.013138686131386862,
+      "false_alarm_rate": 0.8874015748031496,
+      "n_contact_steps": 685,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 23.330489942345086,
+      "err_mean_mm": 25.173186659724724,
+      "geodesic_map_mm": 33.73221992061215,
+      "force_angle_deg": 141.7660896495267,
+      "force_mag_ratio": 0.4124979695474108,
+      "coverage_90": 0.6666666666666666,
+      "nll": -8.862672203068904
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.3668046928916494,
+      "n_contact_steps": 327,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 6
+    },
+    "112": {
+     "left_jaw": {
+      "f1": 0.7309473684210527,
+      "precision": 0.5775116433799069,
+      "recall": 0.9954128440366973,
+      "false_alarm_rate": 0.26986825329366765,
+      "n_contact_steps": 872,
+      "latency_ms": [
+       16.0,
+       0.0,
+       0.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 46.725113646408715,
+      "err_mean_mm": 41.48589164368499,
+      "geodesic_map_mm": 48.544322602742305,
+      "force_angle_deg": 28.21502741222737,
+      "force_mag_ratio": 2.0398328728301642,
+      "coverage_90": 0.7430875576036866,
+      "nll": 4.319765959047967
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.15441860465116278,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "false_alarm_rate": 0.0,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 49
+    },
+    "111": {
+     "left_jaw": {
+      "f1": 0.6301824212271974,
+      "precision": 0.5882352941176471,
+      "recall": 0.6785714285714286,
+      "false_alarm_rate": 0.099812382739212,
+      "n_contact_steps": 560,
+      "latency_ms": [
+       56.0,
+       144.00000000000003
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 100.00000000000001,
+      "err_map_mm": 23.109758311252953,
+      "err_mean_mm": 20.705391690976974,
+      "geodesic_map_mm": 24.83388833841323,
+      "force_angle_deg": 28.080188279771903,
+      "force_mag_ratio": 1.2779047671187012,
+      "coverage_90": 0.5263157894736842,
+      "nll": -6.352171931844388
+     },
+     "right_jaw": {
+      "f1": 0.02197802197802198,
+      "precision": 0.011428571428571429,
+      "recall": 0.2857142857142857,
+      "false_alarm_rate": 0.053760099440646365,
+      "n_contact_steps": 7,
+      "latency_ms": [
+       20.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 20.0,
+      "err_map_mm": 49.389405328143305,
+      "err_mean_mm": 37.65042611197446,
+      "geodesic_map_mm": 61.4371095947434,
+      "force_angle_deg": 90.0,
+      "force_mag_ratio": 1320995564.419325,
+      "coverage_90": 1.0,
+      "nll": -7.042863359309498
+     },
+     "palm": {
+      "f1": 0.7150837988826816,
+      "precision": 0.9696969696969697,
+      "recall": 0.5663716814159292,
+      "false_alarm_rate": 0.00288496213487198,
+      "n_contact_steps": 452,
+      "latency_ms": [
+       104.00000000000001
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 104.00000000000001,
+      "err_map_mm": 11.791062902359378,
+      "err_mean_mm": 17.89191990569064,
+      "geodesic_map_mm": 18.497822377303816,
+      "force_angle_deg": 12.479350806507503,
+      "force_mag_ratio": 0.9539181614113095,
+      "coverage_90": 1.0,
+      "nll": -10.468931314999326
+     },
+     "_gated": 48
+    },
+    "113": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.19224806201550387,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.598139534883721,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.8768768768768769,
+      "precision": 0.926984126984127,
+      "recall": 0.8319088319088319,
+      "false_alarm_rate": 0.031767955801104975,
+      "n_contact_steps": 1053,
+      "latency_ms": [
+       40.0,
+       160.0,
+       68.0,
+       12.0
+      ],
+      "n_onsets": 4,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 54.0,
+      "err_map_mm": 66.84193642758058,
+      "err_mean_mm": 62.7261583539582,
+      "geodesic_map_mm": 84.8866424710529,
+      "force_angle_deg": 14.127392646557382,
+      "force_mag_ratio": 1.0210191281522891,
+      "coverage_90": 0.2408675799086758,
+      "nll": 111.59870751642825
+     },
+     "_gated": 70
+    },
+    "114": {
+     "left_jaw": {
+      "f1": 0.30051223676721683,
+      "precision": 0.2216624685138539,
+      "recall": 0.4664310954063604,
+      "false_alarm_rate": 0.3486273034975555,
+      "n_contact_steps": 566,
+      "latency_ms": [
+       24.0,
+       696.0000000000001
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 360.00000000000006,
+      "err_map_mm": 56.78793809841572,
+      "err_mean_mm": 49.69219951302707,
+      "geodesic_map_mm": 63.85575661596402,
+      "force_angle_deg": 31.04051357707548,
+      "force_mag_ratio": 1.0504597135870557,
+      "coverage_90": 0.7234848484848485,
+      "nll": 29.31891929973522
+     },
+     "right_jaw": {
+      "f1": 0.15676141257536608,
+      "precision": 0.11304347826086956,
+      "recall": 0.2556179775280899,
+      "false_alarm_rate": 0.24886720111537122,
+      "n_contact_steps": 356,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 59.18990713630993,
+      "err_mean_mm": 54.274870652428184,
+      "geodesic_map_mm": 64.4486330390869,
+      "force_angle_deg": 32.71580068772176,
+      "force_mag_ratio": 1.044434278456407,
+      "coverage_90": 0.8021978021978022,
+      "nll": 14.281847491029596
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.029728846782097355,
+      "n_contact_steps": 164,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 55
+    },
+    "115": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.5243410852713178,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.4323540079796881,
+      "precision": 0.2761816496756256,
+      "recall": 0.994991652754591,
+      "false_alarm_rate": 0.5948210205635949,
+      "n_contact_steps": 599,
+      "latency_ms": [
+       4.0,
+       8.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 6.0,
+      "err_map_mm": 64.32712498544885,
+      "err_mean_mm": 59.88166991982973,
+      "geodesic_map_mm": 68.83314568168329,
+      "force_angle_deg": 17.079910767605174,
+      "force_mag_ratio": 1.6488766617793995,
+      "coverage_90": 0.8959731543624161,
+      "nll": -8.264968524009971
+     },
+     "palm": {
+      "f1": 0.5221932114882507,
+      "precision": 0.3712871287128713,
+      "recall": 0.8797653958944281,
+      "false_alarm_rate": 0.17614424410540916,
+      "n_contact_steps": 341,
+      "latency_ms": [
+       48.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 48.0,
+      "err_map_mm": 7.471824022665158,
+      "err_mean_mm": 6.527780032712193,
+      "geodesic_map_mm": 3.20364156720321,
+      "force_angle_deg": 6.719117611368663,
+      "force_mag_ratio": 1.087081957982265,
+      "coverage_90": 0.78,
+      "nll": 12.984074895924405
+     },
+     "_gated": 14
+    },
+    "117": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.00124031007751938,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.9260355029585798,
+      "precision": 0.9072463768115943,
+      "recall": 0.945619335347432,
+      "false_alarm_rate": 0.0110573600552868,
+      "n_contact_steps": 331,
+      "latency_ms": [
+       56.0,
+       8.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 32.0,
+      "err_map_mm": 32.49486012831341,
+      "err_mean_mm": 34.581032618569566,
+      "geodesic_map_mm": 37.85860275112632,
+      "force_angle_deg": 24.96438971984156,
+      "force_mag_ratio": 0.69753510084878,
+      "coverage_90": 0.9265175718849841,
+      "nll": -8.839054511823958
+     },
+     "palm": {
+      "f1": 0.9386503067484663,
+      "precision": 0.9683544303797469,
+      "recall": 0.9107142857142857,
+      "false_alarm_rate": 0.003461405330564209,
+      "n_contact_steps": 336,
+      "latency_ms": [
+       null,
+       32.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 32.0,
+      "err_map_mm": 32.13176377016026,
+      "err_mean_mm": 25.416435631424893,
+      "geodesic_map_mm": 36.560030565614866,
+      "force_angle_deg": 12.895910991147147,
+      "force_mag_ratio": 0.8332108274736785,
+      "coverage_90": 0.9836601307189542,
+      "nll": -9.348263648188619
+     },
+     "_gated": 19
+    },
+    "116": {
+     "left_jaw": {
+      "f1": 0.00436817472698908,
+      "precision": 0.0021929824561403508,
+      "recall": 0.5384615384615384,
+      "false_alarm_rate": 0.9915940224159402,
+      "n_contact_steps": 13,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 37.49204215568012,
+      "err_mean_mm": 36.486177164267396,
+      "geodesic_map_mm": 41.18938313398389,
+      "force_angle_deg": 47.35270788044521,
+      "force_mag_ratio": 0.13643387227861237,
+      "coverage_90": 0.7142857142857143,
+      "nll": -8.299466928646673
+     },
+     "right_jaw": {
+      "f1": 0.4556596971881759,
+      "precision": 0.2950513538748833,
+      "recall": 1.0,
+      "false_alarm_rate": 0.994729907773386,
+      "n_contact_steps": 948,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 51.091778255785066,
+      "err_mean_mm": 49.26225515466122,
+      "geodesic_map_mm": 58.69691656250513,
+      "force_angle_deg": 17.501770395684794,
+      "force_mag_ratio": 0.8262818155205696,
+      "coverage_90": 0.3860759493670886,
+      "nll": 6.088444319332765
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.21979131605520028,
+      "n_contact_steps": 254,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 7
+    },
+    "118": {
+     "left_jaw": {
+      "f1": 0.2760989010989011,
+      "precision": 0.1811626858945471,
+      "recall": 0.5800865800865801,
+      "false_alarm_rate": 0.7176145339652449,
+      "n_contact_steps": 693,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 53.71223772740258,
+      "err_mean_mm": 47.74776627019327,
+      "geodesic_map_mm": 59.45103707532008,
+      "force_angle_deg": 102.14943256074133,
+      "force_mag_ratio": 0.0981764546026592,
+      "coverage_90": 0.917910447761194,
+      "nll": -7.641494721881558
+     },
+     "right_jaw": {
+      "f1": 0.0019342359767891683,
+      "precision": 0.0010619469026548673,
+      "recall": 0.010830324909747292,
+      "false_alarm_rate": 0.9572591587516961,
+      "n_contact_steps": 277,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 29.471713863870452,
+      "err_mean_mm": 34.657825358607624,
+      "geodesic_map_mm": 39.96684708224162,
+      "force_angle_deg": 56.26562373078755,
+      "force_mag_ratio": 1.444666167546663,
+      "coverage_90": 1.0,
+      "nll": -6.483081692055013
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.12589147286821706,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 6
+    },
+    "120": {
+     "left_jaw": {
+      "f1": 0.2734746862829944,
+      "precision": 0.15839598997493734,
+      "recall": 1.0,
+      "false_alarm_rate": 0.5771742866964593,
+      "n_contact_steps": 316,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 37.06912689860967,
+      "err_mean_mm": 33.94339704705587,
+      "geodesic_map_mm": 41.4120437204249,
+      "force_angle_deg": 15.0616333041325,
+      "force_mag_ratio": 2.0203269241815116,
+      "coverage_90": 1.0,
+      "nll": -10.186007402345789
+     },
+     "right_jaw": {
+      "f1": 0.3825136612021858,
+      "precision": 0.23648648648648649,
+      "recall": 1.0,
+      "false_alarm_rate": 0.26543624161073825,
+      "n_contact_steps": 245,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 10.181388082299902,
+      "err_mean_mm": 10.610891306906979,
+      "geodesic_map_mm": 11.777233308490676,
+      "force_angle_deg": 23.138852706885977,
+      "force_mag_ratio": 10.370824637403816,
+      "coverage_90": 0.31020408163265306,
+      "nll": -6.322168050490551
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.022354173943415996,
+      "n_contact_steps": 362,
+      "latency_ms": [
+       null,
+       null,
+       null
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 38
+    },
+    "121": {
+     "left_jaw": {
+      "f1": 0.5424430641821946,
+      "precision": 0.4667458432304038,
+      "recall": 0.6474464579901154,
+      "false_alarm_rate": 0.1715049656226127,
+      "n_contact_steps": 607,
+      "latency_ms": [
+       48.0,
+       16.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 32.0,
+      "err_map_mm": 36.691088562715834,
+      "err_mean_mm": 29.30631995468657,
+      "geodesic_map_mm": 40.10261577963772,
+      "force_angle_deg": 19.266770925830155,
+      "force_mag_ratio": 1.0355149562166732,
+      "coverage_90": 0.7633587786259542,
+      "nll": 13.183919961999454
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.20465116279069767,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.6685082872928176,
+      "precision": 0.502770083102493,
+      "recall": 0.9972527472527473,
+      "false_alarm_rate": 0.12548060118839566,
+      "n_contact_steps": 364,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 13.093546418665355,
+      "err_mean_mm": 18.560033154020104,
+      "geodesic_map_mm": 15.533864950031894,
+      "force_angle_deg": 3.610811491334103,
+      "force_mag_ratio": 0.9489189521988027,
+      "coverage_90": 0.6721763085399449,
+      "nll": 23.324113318420416
+     },
+     "_gated": 28
+    },
+    "119": {
+     "left_jaw": {
+      "f1": 0.17411095305832147,
+      "precision": 0.0953568089747585,
+      "recall": 1.0,
+      "false_alarm_rate": 0.9945186707776635,
+      "n_contact_steps": 306,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 39.44186588294812,
+      "err_mean_mm": 30.58797470652639,
+      "geodesic_map_mm": 45.091807975177005,
+      "force_angle_deg": 156.930010406999,
+      "force_mag_ratio": 1.7306024098431667,
+      "coverage_90": 1.0,
+      "nll": -9.731079587933113
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.9314728682170542,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.15476190476190477,
+      "precision": 0.3869047619047619,
+      "recall": 0.09672619047619048,
+      "false_alarm_rate": 0.04034469251860556,
+      "n_contact_steps": 672,
+      "latency_ms": [
+       328.0,
+       null,
+       260.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 0.6666666666666666,
+      "ttd_ms": 294.0,
+      "err_map_mm": 48.43225719663854,
+      "err_mean_mm": 46.24637537102696,
+      "geodesic_map_mm": 49.214019516073385,
+      "force_angle_deg": 31.659592869055874,
+      "force_mag_ratio": 3.8525936287382887,
+      "coverage_90": 0.046153846153846156,
+      "nll": 54.34695234128961
+     },
+     "_gated": 8
+    },
+    "122": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.18511627906976744,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.07547169811320754,
+      "precision": 0.07913669064748201,
+      "recall": 0.07213114754098361,
+      "false_alarm_rate": 0.08767123287671233,
+      "n_contact_steps": 305,
+      "latency_ms": [
+       988.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 988.0,
+      "err_map_mm": 37.54877350949665,
+      "err_mean_mm": 20.44300652129295,
+      "geodesic_map_mm": 41.83098275843523,
+      "force_angle_deg": 37.78828544232206,
+      "force_mag_ratio": 1.5183558967919546,
+      "coverage_90": 0.5909090909090909,
+      "nll": -6.065502541064314
+     },
+     "palm": {
+      "f1": 0.8357771260997068,
+      "precision": 0.8934169278996865,
+      "recall": 0.7851239669421488,
+      "false_alarm_rate": 0.027210884353741496,
+      "n_contact_steps": 726,
+      "latency_ms": [
+       84.0,
+       76.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 80.0,
+      "err_map_mm": 26.07203345735053,
+      "err_mean_mm": 25.276316749592528,
+      "geodesic_map_mm": 32.62509785462194,
+      "force_angle_deg": 4.7040781717023235,
+      "force_mag_ratio": 0.8585431220747037,
+      "coverage_90": 0.6543859649122807,
+      "nll": -7.087172575109219
+     },
+     "_gated": 160
+    },
+    "123": {
+     "left_jaw": {
+      "f1": 0.21495327102803738,
+      "precision": 0.12257327750285497,
+      "recall": 0.8726287262872628,
+      "false_alarm_rate": 0.8070728291316527,
+      "n_contact_steps": 369,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 12.307159893282478,
+      "err_mean_mm": 13.109444315338003,
+      "geodesic_map_mm": 14.487917578618113,
+      "force_angle_deg": 19.994574678935134,
+      "force_mag_ratio": 1.104599666966234,
+      "coverage_90": 0.7888198757763976,
+      "nll": -10.457523039874072
+     },
+     "right_jaw": {
+      "f1": 0.04186046511627907,
+      "precision": 0.028081123244929798,
+      "recall": 0.0821917808219178,
+      "false_alarm_rate": 0.727803738317757,
+      "n_contact_steps": 657,
+      "latency_ms": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 54.29911137684047,
+      "err_mean_mm": 51.10901000771124,
+      "geodesic_map_mm": 59.82257068125224,
+      "force_angle_deg": 148.04128058074465,
+      "force_mag_ratio": 4.700379322975115,
+      "coverage_90": 0.3333333333333333,
+      "nll": 99.82660163019406
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.11968992248062016,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 8
+    },
+    "124": {
+     "left_jaw": {
+      "f1": 0.19742765273311896,
+      "precision": 0.10952550838387443,
+      "recall": 1.0,
+      "false_alarm_rate": 0.8553803975325566,
+      "n_contact_steps": 307,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 17.174056047278157,
+      "err_mean_mm": 17.130636045239765,
+      "geodesic_map_mm": 20.227744472406858,
+      "force_angle_deg": 29.423052938159827,
+      "force_mag_ratio": 2.049870711520145,
+      "coverage_90": 0.990228013029316,
+      "nll": -10.196672596906545
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.8514728682170543,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.013725490196078431,
+      "precision": 0.01856763925729443,
+      "recall": 0.01088646967340591,
+      "false_alarm_rate": 0.14329976762199845,
+      "n_contact_steps": 643,
+      "latency_ms": [
+       120.0,
+       28.0,
+       null
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 0.6666666666666666,
+      "ttd_ms": 74.0,
+      "err_map_mm": 113.29710920732893,
+      "err_mean_mm": 77.86776217756092,
+      "geodesic_map_mm": 141.25821298349678,
+      "force_angle_deg": 136.15283635025295,
+      "force_mag_ratio": 0.7590387319848084,
+      "coverage_90": 1.0,
+      "nll": -5.607055352781255
+     },
+     "_gated": 7
+    },
+    "127": {
+     "left_jaw": {
+      "f1": 0.7282051282051282,
+      "precision": 0.9141630901287554,
+      "recall": 0.6051136363636364,
+      "false_alarm_rate": 0.01586671955573185,
+      "n_contact_steps": 704,
+      "latency_ms": [
+       32.0,
+       12.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 22.0,
+      "err_map_mm": 46.010381126534575,
+      "err_mean_mm": 43.230983007868524,
+      "geodesic_map_mm": 50.52388219251863,
+      "force_angle_deg": 27.989865950393423,
+      "force_mag_ratio": 1.744948957997276,
+      "coverage_90": 0.22300469483568075,
+      "nll": 42.175473790985926
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.02188679245283019,
+      "n_contact_steps": 575,
+      "latency_ms": [
+       null,
+       null
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.07534883720930233,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 30
+    },
+    "128": {
+     "left_jaw": {
+      "f1": 0.7492103600758054,
+      "precision": 0.8695014662756598,
+      "recall": 0.658157602663707,
+      "false_alarm_rate": 0.0382960413080895,
+      "n_contact_steps": 901,
+      "latency_ms": [
+       20.0,
+       12.0,
+       48.0,
+       4.0,
+       76.0
+      ],
+      "n_onsets": 5,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 20.0,
+      "err_map_mm": 34.42550060217329,
+      "err_mean_mm": 36.255580355953306,
+      "geodesic_map_mm": 42.688634374098626,
+      "force_angle_deg": 40.25654948773143,
+      "force_mag_ratio": 1.679340146922475,
+      "coverage_90": 0.5109612141652614,
+      "nll": 7.036696989251548
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.0027906976744186047,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.08310077519379845,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 56
+    },
+    "125": {
+     "left_jaw": {
+      "f1": 0.43057247259439707,
+      "precision": 0.2808899483512118,
+      "recall": 0.9217731421121251,
+      "false_alarm_rate": 0.7363710333604556,
+      "n_contact_steps": 767,
+      "latency_ms": [
+       0.0,
+       16.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 8.0,
+      "err_map_mm": 43.45765363238788,
+      "err_mean_mm": 40.01202671583698,
+      "geodesic_map_mm": 45.547338384470606,
+      "force_angle_deg": 4.733635076121094,
+      "force_mag_ratio": 1.003601148561843,
+      "coverage_90": 0.5869872701555869,
+      "nll": 18.00582019385615
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.6551937984496125,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.03386454183266932,
+      "precision": 0.025110782865583457,
+      "recall": 0.05198776758409786,
+      "false_alarm_rate": 0.2277432712215321,
+      "n_contact_steps": 327,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null,
+      "err_map_mm": 94.95796091865874,
+      "err_mean_mm": 93.1029072339888,
+      "geodesic_map_mm": 98.99766398255996,
+      "force_angle_deg": 64.99614501014213,
+      "force_mag_ratio": 0.8144452191639575,
+      "coverage_90": 0.0,
+      "nll": 201.49308711770684
+     },
+     "_gated": 7
+    },
+    "126": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.0018604651162790699,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.9489539748953975,
+      "precision": 0.9759036144578314,
+      "recall": 0.9234527687296417,
+      "false_alarm_rate": 0.005361930294906166,
+      "n_contact_steps": 614,
+      "latency_ms": [
+       36.00000000000001,
+       48.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 42.0,
+      "err_map_mm": 47.363164792340456,
+      "err_mean_mm": 42.50855295421888,
+      "geodesic_map_mm": 53.36128173829274,
+      "force_angle_deg": 17.48677260852953,
+      "force_mag_ratio": 1.325292482225709,
+      "coverage_90": 0.9717813051146384,
+      "nll": -9.226674458822915
+     },
+     "palm": {
+      "f1": 0.9748322147651006,
+      "precision": 0.9683333333333334,
+      "recall": 0.981418918918919,
+      "false_alarm_rate": 0.0072161033042157235,
+      "n_contact_steps": 592,
+      "latency_ms": [
+       24.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 24.0,
+      "err_map_mm": 9.999207609718622,
+      "err_mean_mm": 12.114493582782314,
+      "geodesic_map_mm": 11.484570914311847,
+      "force_angle_deg": 9.235682074978905,
+      "force_mag_ratio": 1.021653240858548,
+      "coverage_90": 0.9879518072289156,
+      "nll": -10.155650928805983
+     },
+     "_gated": 99
+    },
+    "129": {
+     "left_jaw": {
+      "f1": 0.8720588235294118,
+      "precision": 0.8057065217391305,
+      "recall": 0.9503205128205128,
+      "false_alarm_rate": 0.05497885428681276,
+      "n_contact_steps": 624,
+      "latency_ms": [
+       72.00000000000001,
+       600.0,
+       16.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 72.00000000000001,
+      "err_map_mm": 45.95932020245207,
+      "err_mean_mm": 42.80219997022614,
+      "geodesic_map_mm": 52.3061504476302,
+      "force_angle_deg": 42.13638156176048,
+      "force_mag_ratio": 1.0743156982010225,
+      "coverage_90": 0.715008431703204,
+      "nll": -6.883844553668217
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.28348369188063843,
+      "n_contact_steps": 343,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.5892857142857143,
+      "precision": 0.9103448275862069,
+      "recall": 0.43564356435643564,
+      "false_alarm_rate": 0.004449007529089665,
+      "n_contact_steps": 303,
+      "latency_ms": [
+       424.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 424.0,
+      "err_map_mm": 10.590279611616797,
+      "err_mean_mm": 17.288636765528533,
+      "geodesic_map_mm": 15.887414049280082,
+      "force_angle_deg": 11.702372408168404,
+      "force_mag_ratio": 0.9125931943149949,
+      "coverage_90": 1.0,
+      "nll": -9.808385727216011
+     },
+     "_gated": 111
+    },
+    "131": {
+     "left_jaw": {
+      "f1": 0.6678155967255494,
+      "precision": 0.6420878210439105,
+      "recall": 0.6956912028725314,
+      "false_alarm_rate": 0.20464234959734723,
+      "n_contact_steps": 1114,
+      "latency_ms": [
+       12.0,
+       null,
+       null,
+       0.0
+      ],
+      "n_onsets": 4,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 6.0,
+      "err_map_mm": 38.55937223940142,
+      "err_mean_mm": 38.31215240607643,
+      "geodesic_map_mm": 42.28241496133324,
+      "force_angle_deg": 8.200559295893852,
+      "force_mag_ratio": 1.3600168299723132,
+      "coverage_90": 0.23741935483870968,
+      "nll": 51.45561545046923
+     },
+     "right_jaw": {
+      "f1": 0.09202453987730061,
+      "precision": 0.06042296072507553,
+      "recall": 0.19292604501607716,
+      "false_alarm_rate": 0.32017844886753605,
+      "n_contact_steps": 311,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null,
+      "err_map_mm": 41.94972211757829,
+      "err_mean_mm": 40.219572461408326,
+      "geodesic_map_mm": 45.55364710725797,
+      "force_angle_deg": 7.766393890757399,
+      "force_mag_ratio": 0.84991641217587,
+      "coverage_90": 0.13333333333333333,
+      "nll": 52.716793133828624
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.12818791946308725,
+      "n_contact_steps": 245,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 32
+    },
+    "130": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.9733333333333334,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.397170837867247,
+      "precision": 0.24779361846571624,
+      "recall": 1.0,
+      "false_alarm_rate": 0.8881763527054108,
+      "n_contact_steps": 730,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 40.5262335969196,
+      "err_mean_mm": 40.46141123970492,
+      "geodesic_map_mm": 46.200783451909224,
+      "force_angle_deg": 6.340157150603587,
+      "force_mag_ratio": 1.235304150117612,
+      "coverage_90": 0.03424657534246575,
+      "nll": 38.850982690122045
+     },
+     "palm": {
+      "f1": 0.06952965235173825,
+      "precision": 0.1,
+      "recall": 0.05329153605015674,
+      "false_alarm_rate": 0.05264969029593944,
+      "n_contact_steps": 319,
+      "latency_ms": [
+       80.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 80.0,
+      "err_map_mm": 89.92912739898728,
+      "err_mean_mm": 98.37213607468298,
+      "geodesic_map_mm": 107.46994751767555,
+      "force_angle_deg": 100.74700786556845,
+      "force_mag_ratio": 0.34522990588383623,
+      "coverage_90": 0.0,
+      "nll": 4.436951879456994
+     },
+     "_gated": 5
+    },
+    "132": {
+     "left_jaw": {
+      "f1": 0.565772669220945,
+      "precision": 0.39730941704035877,
+      "recall": 0.9822616407982262,
+      "false_alarm_rate": 0.24224945926459984,
+      "n_contact_steps": 451,
+      "latency_ms": [
+       16.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 16.0,
+      "err_map_mm": 40.28522889729313,
+      "err_mean_mm": 40.28424163382891,
+      "geodesic_map_mm": 44.181508850187136,
+      "force_angle_deg": 100.32261323939932,
+      "force_mag_ratio": 1.1853486789585188,
+      "coverage_90": 0.18510158013544017,
+      "nll": 24.856450866060445
+     },
+     "right_jaw": {
+      "f1": 0.7416879795396419,
+      "precision": 0.5979381443298969,
+      "recall": 0.9764309764309764,
+      "false_alarm_rate": 0.06659836065573771,
+      "n_contact_steps": 297,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 6.402143242014772,
+      "err_mean_mm": 5.999839695654768,
+      "geodesic_map_mm": 7.6220578993847505,
+      "force_angle_deg": 24.98067324030852,
+      "force_mag_ratio": 1.6141690721799566,
+      "coverage_90": 0.9103448275862069,
+      "nll": -9.721568611908106
+     },
+     "palm": {
+      "f1": 0.04415584415584416,
+      "precision": 0.30357142857142855,
+      "recall": 0.023809523809523808,
+      "false_alarm_rate": 0.015531660692951015,
+      "n_contact_steps": 714,
+      "latency_ms": [
+       20.0,
+       null,
+       984.0,
+       116.0
+      ],
+      "n_onsets": 4,
+      "onset_detect_rate": 0.75,
+      "ttd_ms": 116.0,
+      "err_map_mm": 12.068791808411724,
+      "err_mean_mm": 23.511872723026425,
+      "geodesic_map_mm": 12.132281526664672,
+      "force_angle_deg": 7.317206539270948,
+      "force_mag_ratio": 0.9169281218677512,
+      "coverage_90": 0.8823529411764706,
+      "nll": -5.073497825933382
+     },
+     "_gated": 73
+    },
+    "134": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.696969696969697,
+      "n_contact_steps": 288,
+      "latency_ms": [
+       null,
+       688.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 688.0
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.6347203274215553,
+      "n_contact_steps": 293,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.14852840520191649,
+      "n_contact_steps": 303,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 6
+    },
+    "133": {
+     "left_jaw": {
+      "f1": 0.003246753246753247,
+      "precision": 0.0021344717182497333,
+      "recall": 0.006779661016949152,
+      "false_alarm_rate": 0.3191126279863481,
+      "n_contact_steps": 295,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 28.07623893232684,
+      "err_mean_mm": 17.300884225666188,
+      "geodesic_map_mm": 24.789592680914964,
+      "force_angle_deg": 63.91174042556051,
+      "force_mag_ratio": 0.24597496972784977,
+      "coverage_90": 1.0,
+      "nll": -8.301110407429313
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.34294573643410853,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.6730769230769231,
+      "precision": 0.9319526627218935,
+      "recall": 0.5267558528428093,
+      "false_alarm_rate": 0.008755234107346783,
+      "n_contact_steps": 598,
+      "latency_ms": [
+       36.00000000000001,
+       28.0,
+       null
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 0.6666666666666666,
+      "ttd_ms": 32.0,
+      "err_map_mm": 9.493699714980135,
+      "err_mean_mm": 10.907058099525445,
+      "geodesic_map_mm": 13.036915754314284,
+      "force_angle_deg": 10.228827932959017,
+      "force_mag_ratio": 1.0340526349940333,
+      "coverage_90": 0.8380952380952381,
+      "nll": -5.542709655034649
+     },
+     "_gated": 93
+    },
+    "135": {
+     "left_jaw": {
+      "f1": 0.004548900682335102,
+      "precision": 0.002544529262086514,
+      "recall": 0.02142857142857143,
+      "false_alarm_rate": 0.798641765704584,
+      "n_contact_steps": 280,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 56.6277944563501,
+      "err_mean_mm": 37.04665371169214,
+      "geodesic_map_mm": 40.23072621279261,
+      "force_angle_deg": 138.79770399124428,
+      "force_mag_ratio": 0.7417009659593219,
+      "coverage_90": 0.6666666666666666,
+      "nll": 10.329878621103227
+     },
+     "right_jaw": {
+      "f1": 0.16002723867892407,
+      "precision": 0.09795748228428512,
+      "recall": 0.4368029739776952,
+      "false_alarm_rate": 0.8053591365835504,
+      "n_contact_steps": 538,
+      "latency_ms": [
+       48.0,
+       0.0,
+       0.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 51.07384508969454,
+      "err_mean_mm": 50.04115370303979,
+      "geodesic_map_mm": 60.123583682413056,
+      "force_angle_deg": 119.25771360131587,
+      "force_mag_ratio": 7.158829831148295,
+      "coverage_90": 0.5276595744680851,
+      "nll": 38.49148844294092
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.15193798449612403,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 4
+    },
+    "136": {
+     "left_jaw": {
+      "f1": 0.24058647117627457,
+      "precision": 0.1773955773955774,
+      "recall": 0.37370600414078675,
+      "false_alarm_rate": 0.7410358565737052,
+      "n_contact_steps": 966,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 27.69121548535625,
+      "err_mean_mm": 25.107150577684163,
+      "geodesic_map_mm": 32.15615586409385,
+      "force_angle_deg": 41.68499796024881,
+      "force_mag_ratio": 0.5304750264544554,
+      "coverage_90": 0.2880886426592798,
+      "nll": 7.225623103001829
+     },
+     "right_jaw": {
+      "f1": 0.2579730687455705,
+      "precision": 0.14826883910386965,
+      "recall": 0.9918256130790191,
+      "false_alarm_rate": 0.731630510846746,
+      "n_contact_steps": 367,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 47.97517833195577,
+      "err_mean_mm": 46.63619996819676,
+      "geodesic_map_mm": 52.23693362509131,
+      "force_angle_deg": 23.828161100300356,
+      "force_mag_ratio": 0.7977213433078154,
+      "coverage_90": 0.2445054945054945,
+      "nll": 39.258763703264606
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.2862015503875969,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 12
+    },
+    "137": {
+     "left_jaw": {
+      "f1": 0.04427767354596623,
+      "precision": 0.03379152348224513,
+      "recall": 0.06420021762785637,
+      "false_alarm_rate": 0.7315698178664354,
+      "n_contact_steps": 919,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 40.28160848328754,
+      "err_mean_mm": 36.527982098980395,
+      "geodesic_map_mm": 46.307144697264235,
+      "force_angle_deg": 60.88189985770185,
+      "force_mag_ratio": 0.6761609420640878,
+      "coverage_90": 0.3728813559322034,
+      "nll": -5.177398707733232
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.8489922480620155,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.20828667413213886,
+      "precision": 0.1901840490797546,
+      "recall": 0.2301980198019802,
+      "false_alarm_rate": 0.14037575327897908,
+      "n_contact_steps": 404,
+      "latency_ms": [
+       156.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 156.0,
+      "err_map_mm": 61.49887494838653,
+      "err_mean_mm": 56.297299837500134,
+      "geodesic_map_mm": 66.318725867574,
+      "force_angle_deg": 42.89742430792318,
+      "force_mag_ratio": 0.17068556479097224,
+      "coverage_90": 0.46236559139784944,
+      "nll": 52.81537430289782
+     },
+     "_gated": 6
+    },
+    "138": {
+     "left_jaw": {
+      "f1": 0.8735244519392917,
+      "precision": 0.8519736842105263,
+      "recall": 0.8961937716262975,
+      "false_alarm_rate": 0.03400075557234605,
+      "n_contact_steps": 578,
+      "latency_ms": [
+       8.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 8.0,
+      "err_map_mm": 11.304599232502145,
+      "err_mean_mm": 11.426237056560089,
+      "geodesic_map_mm": 12.033970177557483,
+      "force_angle_deg": 10.700006911716553,
+      "force_mag_ratio": 1.0601786977535927,
+      "coverage_90": 1.0,
+      "nll": -10.340636466473441
+     },
+     "right_jaw": {
+      "f1": 0.8062015503875969,
+      "precision": 0.9873417721518988,
+      "recall": 0.6812227074235808,
+      "false_alarm_rate": 0.002364066193853428,
+      "n_contact_steps": 687,
+      "latency_ms": [
+       728.0,
+       76.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 402.0,
+      "err_map_mm": 23.147384272733383,
+      "err_mean_mm": 19.31681695653841,
+      "geodesic_map_mm": 24.91349477665814,
+      "force_angle_deg": 10.421660230282304,
+      "force_mag_ratio": 0.8326489254450106,
+      "coverage_90": 0.7414529914529915,
+      "nll": 4.968607538367959
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.07906976744186046,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 24
+    },
+    "139": {
+     "left_jaw": {
+      "f1": 0.3478810879190386,
+      "precision": 0.21105141980046047,
+      "recall": 0.9892086330935251,
+      "false_alarm_rate": 0.3488293179504581,
+      "n_contact_steps": 278,
+      "latency_ms": [
+       4.0,
+       8.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 6.0,
+      "err_map_mm": 47.75322234741992,
+      "err_mean_mm": 46.16498094389691,
+      "geodesic_map_mm": 53.884881362751536,
+      "force_angle_deg": 14.918030250097434,
+      "force_mag_ratio": 3.0939858825446303,
+      "coverage_90": 0.9454545454545454,
+      "nll": -8.296353835579543
+     },
+     "right_jaw": {
+      "f1": 0.2934624697336562,
+      "precision": 0.17196367763904655,
+      "recall": 1.0,
+      "false_alarm_rate": 0.499315537303217,
+      "n_contact_steps": 303,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 39.85697321095541,
+      "err_mean_mm": 37.940994164491684,
+      "geodesic_map_mm": 46.805474031862126,
+      "force_angle_deg": 13.630282259325496,
+      "force_mag_ratio": 2.24734149312345,
+      "coverage_90": 0.9867986798679867,
+      "nll": -9.679604391057252
+     },
+     "palm": {
+      "f1": 0.42559109874826145,
+      "precision": 0.45671641791044776,
+      "recall": 0.3984375,
+      "false_alarm_rate": 0.06406195001759944,
+      "n_contact_steps": 384,
+      "latency_ms": [
+       184.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 184.0,
+      "err_map_mm": 17.32335652531438,
+      "err_mean_mm": 20.20212370405573,
+      "geodesic_map_mm": 18.10120041218225,
+      "force_angle_deg": 1.1693364773939616,
+      "force_mag_ratio": 1.044413800918467,
+      "coverage_90": 0.42483660130718953,
+      "nll": -6.953714111238253
+     },
+     "_gated": 20
+    }
+   },
+   "v3": {
+    "100": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.5562790697674419,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.0023538642604943117,
+      "precision": 0.001364877161055505,
+      "recall": 0.008547008547008548,
+      "false_alarm_rate": 0.7637439109255393,
+      "n_contact_steps": 351,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 40.5152776149792,
+      "err_mean_mm": 40.186797456162495,
+      "geodesic_map_mm": 44.14883763423188,
+      "force_angle_deg": 74.10880564167259,
+      "force_mag_ratio": 0.6038917795374675,
+      "coverage_90": 0.0,
+      "nll": 58.128716958685054
+     },
+     "palm": {
+      "f1": 0.2643957826439578,
+      "precision": 0.26986754966887416,
+      "recall": 0.2591414944356121,
+      "false_alarm_rate": 0.16987673343605547,
+      "n_contact_steps": 629,
+      "latency_ms": [
+       null,
+       56.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 56.0,
+      "err_map_mm": 24.04186284374917,
+      "err_mean_mm": 25.065312103146937,
+      "geodesic_map_mm": 31.276073962640815,
+      "force_angle_deg": 60.49527228645081,
+      "force_mag_ratio": 0.6525018510391046,
+      "coverage_90": 0.5030674846625767,
+      "nll": 13.892363667233665
+     },
+     "_gated": 0
+    },
+    "103": {
+     "left_jaw": {
+      "f1": 0.26286856571714146,
+      "precision": 0.18534178999295278,
+      "recall": 0.4518900343642612,
+      "false_alarm_rate": 0.437381763147938,
+      "n_contact_steps": 582,
+      "latency_ms": [
+       0.0,
+       140.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 70.0,
+      "err_map_mm": 20.968844061221198,
+      "err_mean_mm": 22.5204752082819,
+      "geodesic_map_mm": 27.337779330006693,
+      "force_angle_deg": 69.91712739492651,
+      "force_mag_ratio": 19.740180762418085,
+      "coverage_90": 0.04182509505703422,
+      "nll": 7.367178448165381
+     },
+     "right_jaw": {
+      "f1": 0.16747465843984133,
+      "precision": 0.11117612638970158,
+      "recall": 0.3392857142857143,
+      "false_alarm_rate": 0.5699812382739212,
+      "n_contact_steps": 560,
+      "latency_ms": [
+       16.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 16.0,
+      "err_map_mm": 37.83068592299103,
+      "err_mean_mm": 36.667825776143374,
+      "geodesic_map_mm": 43.75807186990209,
+      "force_angle_deg": 16.840210178298722,
+      "force_mag_ratio": 0.7086068358746516,
+      "coverage_90": 0.9789473684210527,
+      "nll": -9.978862312844576
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.03535873669756265,
+      "n_contact_steps": 312,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 1
+    },
+    "101": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.706046511627907,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.3310601363918165,
+      "precision": 0.200375234521576,
+      "recall": 0.9518716577540107,
+      "false_alarm_rate": 0.799924924924925,
+      "n_contact_steps": 561,
+      "latency_ms": [
+       96.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 48.0,
+      "err_map_mm": 24.53569680214586,
+      "err_mean_mm": 22.079390177242683,
+      "geodesic_map_mm": 27.71171411080779,
+      "force_angle_deg": 13.720219436014862,
+      "force_mag_ratio": 2.5413206523312883,
+      "coverage_90": 0.3445692883895131,
+      "nll": 3.224873659427122
+     },
+     "palm": {
+      "f1": 0.13257575757575757,
+      "precision": 0.1282051282051282,
+      "recall": 0.13725490196078433,
+      "false_alarm_rate": 0.17532228360957644,
+      "n_contact_steps": 510,
+      "latency_ms": [
+       null,
+       684.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 684.0,
+      "err_map_mm": 55.79140985614557,
+      "err_mean_mm": 49.383004532631645,
+      "geodesic_map_mm": 56.96094602893719,
+      "force_angle_deg": 20.677462006164298,
+      "force_mag_ratio": 0.2453947056489115,
+      "coverage_90": 0.37142857142857144,
+      "nll": -3.663768302187388
+     },
+     "_gated": 0
+    },
+    "105": {
+     "left_jaw": {
+      "f1": 0.8240887480190174,
+      "precision": 0.7303370786516854,
+      "recall": 0.9454545454545454,
+      "false_alarm_rate": 0.03254237288135593,
+      "n_contact_steps": 275,
+      "latency_ms": [
+       24.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 24.0,
+      "err_map_mm": 38.98867190637344,
+      "err_mean_mm": 3.8085918532025644,
+      "geodesic_map_mm": 41.76908944055254,
+      "force_angle_deg": 19.475390598470295,
+      "force_mag_ratio": 1.0699716653994198,
+      "coverage_90": 0.8115384615384615,
+      "nll": -2.7174106208765734
+     },
+     "right_jaw": {
+      "f1": 0.11267605633802817,
+      "precision": 0.9523809523809523,
+      "recall": 0.059880239520958084,
+      "false_alarm_rate": 0.0003459010722933241,
+      "n_contact_steps": 334,
+      "latency_ms": [
+       176.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 176.0,
+      "err_map_mm": 12.035372921894261,
+      "err_mean_mm": 19.041719873106956,
+      "geodesic_map_mm": 12.39620475015175,
+      "force_angle_deg": 49.398389985277106,
+      "force_mag_ratio": 0.4816757967962,
+      "coverage_90": 1.0,
+      "nll": -10.162840389387503
+     },
+     "palm": {
+      "f1": 0.23197492163009403,
+      "precision": 0.5692307692307692,
+      "recall": 0.14566929133858267,
+      "false_alarm_rate": 0.009424436216762033,
+      "n_contact_steps": 254,
+      "latency_ms": [
+       12.0,
+       356.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 184.0,
+      "err_map_mm": 16.043464270227595,
+      "err_mean_mm": 39.632656312477344,
+      "geodesic_map_mm": 19.399013062469294,
+      "force_angle_deg": 18.084276643286792,
+      "force_mag_ratio": 1.016907356552378,
+      "coverage_90": 0.8918918918918919,
+      "nll": -7.714428436666404
+     },
+     "_gated": 4
+    },
+    "102": {
+     "left_jaw": {
+      "f1": 0.1756715967401147,
+      "precision": 0.09629384513567174,
+      "recall": 1.0,
+      "false_alarm_rate": 0.930811179277437,
+      "n_contact_steps": 291,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 17.96121044970482,
+      "err_mean_mm": 18.905438182704145,
+      "geodesic_map_mm": 20.02806013655791,
+      "force_angle_deg": 43.768810671000935,
+      "force_mag_ratio": 2.7588452427559593,
+      "coverage_90": 0.058419243986254296,
+      "nll": -0.952393520392617
+     },
+     "right_jaw": {
+      "f1": 0.18352272727272728,
+      "precision": 0.1010322177040976,
+      "recall": 1.0,
+      "false_alarm_rate": 0.9903514817367333,
+      "n_contact_steps": 323,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 7.608098403467446,
+      "err_mean_mm": 7.180911719066026,
+      "geodesic_map_mm": 8.72828043633497,
+      "force_angle_deg": 80.39594396918713,
+      "force_mag_ratio": 0.39696730419208354,
+      "coverage_90": 0.9814241486068112,
+      "nll": -10.176165942325492
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.241180243745991,
+      "n_contact_steps": 107,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 6
+    },
+    "104": {
+     "left_jaw": {
+      "f1": 0.5851449275362319,
+      "precision": 0.41410256410256413,
+      "recall": 0.9969135802469136,
+      "false_alarm_rate": 0.15753188555670458,
+      "n_contact_steps": 324,
+      "latency_ms": [
+       4.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 4.0,
+      "err_map_mm": 46.40914868105755,
+      "err_mean_mm": 44.9521914671853,
+      "geodesic_map_mm": 51.464661787121855,
+      "force_angle_deg": 10.334758107379248,
+      "force_mag_ratio": 1.5854965751908743,
+      "coverage_90": 0.39009287925696595,
+      "nll": -8.394109165902776
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.44031007751937984,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.7913561847988078,
+      "precision": 0.9797047970479705,
+      "recall": 0.66375,
+      "false_alarm_rate": 0.004536082474226804,
+      "n_contact_steps": 800,
+      "latency_ms": [
+       48.0,
+       308.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 178.0,
+      "err_map_mm": 9.216490862259414,
+      "err_mean_mm": 12.893334114121911,
+      "geodesic_map_mm": 20.94427244168473,
+      "force_angle_deg": 3.0753848233757233,
+      "force_mag_ratio": 0.9180205425166686,
+      "coverage_90": 0.7947269303201506,
+      "nll": 4.167110060211515
+     },
+     "_gated": 4
+    },
+    "106": {
+     "left_jaw": {
+      "f1": 0.1511500547645126,
+      "precision": 0.08175355450236967,
+      "recall": 1.0,
+      "false_alarm_rate": 0.7703777335984096,
+      "n_contact_steps": 207,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 41.65722293535555,
+      "err_mean_mm": 39.41431379354658,
+      "geodesic_map_mm": 45.8082385978835,
+      "force_angle_deg": 71.77963534481466,
+      "force_mag_ratio": 13.178683655208097,
+      "coverage_90": 0.0821256038647343,
+      "nll": 30.588843446429916
+     },
+     "right_jaw": {
+      "f1": 0.17565698478561548,
+      "precision": 0.09628506444275967,
+      "recall": 1.0,
+      "false_alarm_rate": 0.8024234264557388,
+      "n_contact_steps": 254,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 20.969799555217968,
+      "err_mean_mm": 16.626129869462027,
+      "geodesic_map_mm": 24.541076778522598,
+      "force_angle_deg": 20.529950306894456,
+      "force_mag_ratio": 4.178044619936835,
+      "coverage_90": 1.0,
+      "nll": -10.482090916203012
+     },
+     "palm": {
+      "f1": 0.45742092457420924,
+      "precision": 0.37524950099800397,
+      "recall": 0.5856697819314641,
+      "false_alarm_rate": 0.10778236914600552,
+      "n_contact_steps": 321,
+      "latency_ms": [
+       516.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 516.0,
+      "err_map_mm": 29.898048501373736,
+      "err_mean_mm": 59.216896501206016,
+      "geodesic_map_mm": 32.86341828963137,
+      "force_angle_deg": 45.7653191979479,
+      "force_mag_ratio": 0.8273486624461237,
+      "coverage_90": 0.5,
+      "nll": 208.69953650605726
+     },
+     "_gated": 0
+    },
+    "107": {
+     "left_jaw": {
+      "f1": 0.7696629213483146,
+      "precision": 0.6255707762557078,
+      "recall": 1.0,
+      "false_alarm_rate": 0.08742004264392324,
+      "n_contact_steps": 411,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 45.13035911763875,
+      "err_mean_mm": 44.54562277934615,
+      "geodesic_map_mm": 53.37058034667478,
+      "force_angle_deg": 17.159648452558642,
+      "force_mag_ratio": 1.2061077377411424,
+      "coverage_90": 0.0948905109489051,
+      "nll": -5.339377173397065
+     },
+     "right_jaw": {
+      "f1": 0.6746987951807228,
+      "precision": 0.5675675675675675,
+      "recall": 0.8316831683168316,
+      "false_alarm_rate": 0.06570841889117043,
+      "n_contact_steps": 303,
+      "latency_ms": [
+       32.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 32.0,
+      "err_map_mm": 55.95961707641156,
+      "err_mean_mm": 54.504956305542876,
+      "geodesic_map_mm": 59.902701077040206,
+      "force_angle_deg": 10.096482314316088,
+      "force_mag_ratio": 1.1363689090237061,
+      "coverage_90": 0.09126984126984126,
+      "nll": 12.04884414453532
+     },
+     "palm": {
+      "f1": 0.8995037220843672,
+      "precision": 0.9666666666666667,
+      "recall": 0.8410672853828306,
+      "false_alarm_rate": 0.010579771476936098,
+      "n_contact_steps": 862,
+      "latency_ms": [
+       524.0,
+       20.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 272.0,
+      "err_map_mm": 12.531265963170584,
+      "err_mean_mm": 14.697569932157908,
+      "geodesic_map_mm": 11.787524514902072,
+      "force_angle_deg": 2.615129458640776,
+      "force_mag_ratio": 1.0646735433745966,
+      "coverage_90": 0.92,
+      "nll": -3.8664171748751888
+     },
+     "_gated": 10
+    },
+    "108": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.2682170542635659,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.35472868217054265,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.5472186287192755,
+      "precision": 0.5354430379746835,
+      "recall": 0.5595238095238095,
+      "false_alarm_rate": 0.1486431753746456,
+      "n_contact_steps": 756,
+      "latency_ms": [
+       20.0,
+       null,
+       44.0,
+       null
+      ],
+      "n_onsets": 4,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 32.0,
+      "err_map_mm": 6.618287215652241,
+      "err_mean_mm": 6.6275124512939785,
+      "geodesic_map_mm": 8.196105928309256,
+      "force_angle_deg": 0.9084084929611694,
+      "force_mag_ratio": 0.9391503108530007,
+      "coverage_90": 0.9952718676122931,
+      "nll": -11.639964434632365
+     },
+     "_gated": 1
+    },
+    "109": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.5575193798449612,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.006775067750677507,
+      "precision": 0.004411116012351125,
+      "recall": 0.014598540145985401,
+      "false_alarm_rate": 0.8885826771653543,
+      "n_contact_steps": 685,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 45.849571187924134,
+      "err_mean_mm": 39.91939479311454,
+      "geodesic_map_mm": 49.880533737963795,
+      "force_angle_deg": 146.92450342800942,
+      "force_mag_ratio": 0.5132933494497991,
+      "coverage_90": 0.7,
+      "nll": -8.880627885480719
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.36266390614216704,
+      "n_contact_steps": 327,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 4
+    },
+    "111": {
+     "left_jaw": {
+      "f1": 0.6627118644067796,
+      "precision": 0.6306451612903226,
+      "recall": 0.6982142857142857,
+      "false_alarm_rate": 0.08592870544090056,
+      "n_contact_steps": 560,
+      "latency_ms": [
+       52.00000000000001,
+       144.00000000000003
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 98.00000000000001,
+      "err_map_mm": 23.21372475889863,
+      "err_mean_mm": 20.266105820124245,
+      "geodesic_map_mm": 24.83388833841323,
+      "force_angle_deg": 28.510219455837994,
+      "force_mag_ratio": 1.2513410188178786,
+      "coverage_90": 0.5626598465473146,
+      "nll": -6.3956997682782415
+     },
+     "right_jaw": {
+      "f1": 0.018604651162790697,
+      "precision": 0.009615384615384616,
+      "recall": 0.2857142857142857,
+      "false_alarm_rate": 0.06401491609695463,
+      "n_contact_steps": 7,
+      "latency_ms": [
+       20.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 20.0,
+      "err_map_mm": 49.28072842218882,
+      "err_mean_mm": 30.372920407368166,
+      "geodesic_map_mm": 52.748841963081894,
+      "force_angle_deg": 90.0,
+      "force_mag_ratio": 1468543208.211705,
+      "coverage_90": 1.0,
+      "nll": -7.336558677421987
+     },
+     "palm": {
+      "f1": 0.7303370786516854,
+      "precision": 1.0,
+      "recall": 0.5752212389380531,
+      "false_alarm_rate": 0.0,
+      "n_contact_steps": 452,
+      "latency_ms": [
+       108.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 108.0,
+      "err_map_mm": 17.08252786078264,
+      "err_mean_mm": 17.086077036912755,
+      "geodesic_map_mm": 25.9410877378119,
+      "force_angle_deg": 9.142821302951969,
+      "force_mag_ratio": 1.0128909486289057,
+      "coverage_90": 0.9961538461538462,
+      "nll": -10.65022183997094
+     },
+     "_gated": 4
+    },
+    "110": {
+     "left_jaw": {
+      "f1": 0.925255704169945,
+      "precision": 0.9686985172981878,
+      "recall": 0.8855421686746988,
+      "false_alarm_rate": 0.00741897696212417,
+      "n_contact_steps": 664,
+      "latency_ms": [
+       44.0,
+       56.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 50.0,
+      "err_map_mm": 28.419823742531214,
+      "err_mean_mm": 16.54156237582143,
+      "geodesic_map_mm": 23.327651041353093,
+      "force_angle_deg": 28.870809687846783,
+      "force_mag_ratio": 1.1348640234199758,
+      "coverage_90": 0.6887755102040817,
+      "nll": 14.19724381287048
+     },
+     "right_jaw": {
+      "f1": 0.3369734789391576,
+      "precision": 0.9310344827586207,
+      "recall": 0.2057142857142857,
+      "false_alarm_rate": 0.002962962962962963,
+      "n_contact_steps": 525,
+      "latency_ms": [
+       996.0,
+       408.00000000000006
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 702.0,
+      "err_map_mm": 22.281541076452736,
+      "err_mean_mm": 21.18652986084774,
+      "geodesic_map_mm": 24.33844982328827,
+      "force_angle_deg": 111.10153791408456,
+      "force_mag_ratio": 1.4767988696104788,
+      "coverage_90": 0.46296296296296297,
+      "nll": -5.4228904845915435
+     },
+     "palm": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "false_alarm_rate": 0.0,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 2
+    },
+    "112": {
+     "left_jaw": {
+      "f1": 0.7579868708971553,
+      "precision": 0.6128803963198868,
+      "recall": 0.9931192660550459,
+      "false_alarm_rate": 0.23246918827029325,
+      "n_contact_steps": 872,
+      "latency_ms": [
+       16.0,
+       0.0,
+       8.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 8.0,
+      "err_map_mm": 47.89617349836167,
+      "err_mean_mm": 43.336783409110325,
+      "geodesic_map_mm": 51.97686395430517,
+      "force_angle_deg": 21.70272830384331,
+      "force_mag_ratio": 1.5855537215699416,
+      "coverage_90": 0.9295612009237876,
+      "nll": -7.528409022899334
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.14325581395348838,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "false_alarm_rate": 0.0,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 9
+    },
+    "114": {
+     "left_jaw": {
+      "f1": 0.2952158693115519,
+      "precision": 0.22038327526132404,
+      "recall": 0.4469964664310954,
+      "false_alarm_rate": 0.3365927040240692,
+      "n_contact_steps": 566,
+      "latency_ms": [
+       164.0,
+       804.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 484.0,
+      "err_map_mm": 61.055090189453836,
+      "err_mean_mm": 55.11331794038228,
+      "geodesic_map_mm": 64.80608285437077,
+      "force_angle_deg": 32.42777922163088,
+      "force_mag_ratio": 1.0371536281462779,
+      "coverage_90": 0.766798418972332,
+      "nll": 6.416753726579918
+     },
+     "right_jaw": {
+      "f1": 0.20344827586206896,
+      "precision": 0.14676616915422885,
+      "recall": 0.33146067415730335,
+      "false_alarm_rate": 0.23910770303241546,
+      "n_contact_steps": 356,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 57.49377400241877,
+      "err_mean_mm": 53.72718473842879,
+      "geodesic_map_mm": 62.91011183177371,
+      "force_angle_deg": 31.866433636577387,
+      "force_mag_ratio": 1.0460568736810159,
+      "coverage_90": 0.5677966101694916,
+      "nll": 27.21825740947067
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.007187193727540019,
+      "n_contact_steps": 164,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 2
+    },
+    "113": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.25736434108527134,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.5658914728682171,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.8645677161419291,
+      "precision": 0.9124472573839663,
+      "recall": 0.8214624881291548,
+      "false_alarm_rate": 0.03821362799263352,
+      "n_contact_steps": 1053,
+      "latency_ms": [
+       40.0,
+       120.0,
+       64.0,
+       4.0
+      ],
+      "n_onsets": 4,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 52.0,
+      "err_map_mm": 64.30114323701186,
+      "err_mean_mm": 59.39055588245226,
+      "geodesic_map_mm": 78.90689573272176,
+      "force_angle_deg": 10.672529968976038,
+      "force_mag_ratio": 0.9816977148394807,
+      "coverage_90": 0.26705202312138726,
+      "nll": 88.42980862561114
+     },
+     "_gated": 2
+    },
+    "115": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.5522480620155039,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.43208955223880596,
+      "precision": 0.2782316194137434,
+      "recall": 0.9666110183639399,
+      "false_alarm_rate": 0.571972581873572,
+      "n_contact_steps": 599,
+      "latency_ms": [
+       4.0,
+       20.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 12.0,
+      "err_map_mm": 64.54879407846899,
+      "err_mean_mm": 59.99723882410905,
+      "geodesic_map_mm": 68.83504039536908,
+      "force_angle_deg": 16.723706704996395,
+      "force_mag_ratio": 1.626962681169199,
+      "coverage_90": 0.924006908462867,
+      "nll": -8.295675220185752
+     },
+     "palm": {
+      "f1": 0.5314437555358724,
+      "precision": 0.38071065989847713,
+      "recall": 0.8797653958944281,
+      "false_alarm_rate": 0.16920943134535368,
+      "n_contact_steps": 341,
+      "latency_ms": [
+       48.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 48.0,
+      "err_map_mm": 7.471824022665158,
+      "err_mean_mm": 6.527780032712193,
+      "geodesic_map_mm": 3.20364156720321,
+      "force_angle_deg": 6.719117611368663,
+      "force_mag_ratio": 1.087081957982265,
+      "coverage_90": 0.78,
+      "nll": 12.984074895924405
+     },
+     "_gated": 0
+    },
+    "117": {
+     "left_jaw": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "false_alarm_rate": 0.0,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.9178885630498533,
+      "precision": 0.8917378917378918,
+      "recall": 0.945619335347432,
+      "false_alarm_rate": 0.013130615065653075,
+      "n_contact_steps": 331,
+      "latency_ms": [
+       56.0,
+       8.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 32.0,
+      "err_map_mm": 7.678700399124523,
+      "err_mean_mm": 11.332094719244537,
+      "geodesic_map_mm": 11.202794614201542,
+      "force_angle_deg": 21.650625581711115,
+      "force_mag_ratio": 1.2103920698263075,
+      "coverage_90": 1.0,
+      "nll": -10.040644892156902
+     },
+     "palm": {
+      "f1": 0.9429892141756548,
+      "precision": 0.9776357827476039,
+      "recall": 0.9107142857142857,
+      "false_alarm_rate": 0.0024229837313949464,
+      "n_contact_steps": 336,
+      "latency_ms": [
+       null,
+       32.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 32.0,
+      "err_map_mm": 30.809951901462405,
+      "err_mean_mm": 25.2463513434706,
+      "geodesic_map_mm": 34.69684107479816,
+      "force_angle_deg": 13.226747108078822,
+      "force_mag_ratio": 0.8916093234604292,
+      "coverage_90": 0.9248366013071896,
+      "nll": -8.677698613193026
+     },
+     "_gated": 16
+    },
+    "119": {
+     "left_jaw": {
+      "f1": 0.17411095305832147,
+      "precision": 0.0953568089747585,
+      "recall": 1.0,
+      "false_alarm_rate": 0.9945186707776635,
+      "n_contact_steps": 306,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 39.44186588294812,
+      "err_mean_mm": 30.58797470652639,
+      "geodesic_map_mm": 45.091807975177005,
+      "force_angle_deg": 156.930010406999,
+      "force_mag_ratio": 1.7306024098431667,
+      "coverage_90": 1.0,
+      "nll": -9.731079587933113
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.9314728682170542,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.15476190476190477,
+      "precision": 0.3869047619047619,
+      "recall": 0.09672619047619048,
+      "false_alarm_rate": 0.04034469251860556,
+      "n_contact_steps": 672,
+      "latency_ms": [
+       328.0,
+       null,
+       260.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 0.6666666666666666,
+      "ttd_ms": 294.0,
+      "err_map_mm": 48.43225719663854,
+      "err_mean_mm": 46.24637537102696,
+      "geodesic_map_mm": 49.214019516073385,
+      "force_angle_deg": 31.659592869055874,
+      "force_mag_ratio": 3.8525936287382887,
+      "coverage_90": 0.046153846153846156,
+      "nll": 54.34695234128961
+     },
+     "_gated": 4
+    },
+    "116": {
+     "left_jaw": {
+      "f1": 0.00436817472698908,
+      "precision": 0.0021929824561403508,
+      "recall": 0.5384615384615384,
+      "false_alarm_rate": 0.9915940224159402,
+      "n_contact_steps": 13,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 37.49204215568012,
+      "err_mean_mm": 36.486177164267396,
+      "geodesic_map_mm": 41.18938313398389,
+      "force_angle_deg": 47.35270788044521,
+      "force_mag_ratio": 0.13643387227861237,
+      "coverage_90": 0.7142857142857143,
+      "nll": -8.299466928646673
+     },
+     "right_jaw": {
+      "f1": 0.4556596971881759,
+      "precision": 0.2950513538748833,
+      "recall": 1.0,
+      "false_alarm_rate": 0.994729907773386,
+      "n_contact_steps": 948,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 51.091778255785066,
+      "err_mean_mm": 49.26225515466122,
+      "geodesic_map_mm": 58.69691656250513,
+      "force_angle_deg": 17.501770395684794,
+      "force_mag_ratio": 0.8262818155205696,
+      "coverage_90": 0.3860759493670886,
+      "nll": 6.088444319332765
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.21979131605520028,
+      "n_contact_steps": 254,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 3
+    },
+    "120": {
+     "left_jaw": {
+      "f1": 0.27792436235708,
+      "precision": 0.16138917262512767,
+      "recall": 1.0,
+      "false_alarm_rate": 0.5644551392231008,
+      "n_contact_steps": 316,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 35.51250125121131,
+      "err_mean_mm": 33.219067735584915,
+      "geodesic_map_mm": 40.555560337500665,
+      "force_angle_deg": 12.782499773998254,
+      "force_mag_ratio": 1.9592759397462174,
+      "coverage_90": 1.0,
+      "nll": -10.164987887208175
+     },
+     "right_jaw": {
+      "f1": 0.36731634182908546,
+      "precision": 0.22497704315886133,
+      "recall": 1.0,
+      "false_alarm_rate": 0.2832214765100671,
+      "n_contact_steps": 245,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 10.181388082299902,
+      "err_mean_mm": 10.361491124350504,
+      "geodesic_map_mm": 11.777233308490676,
+      "force_angle_deg": 22.3888016401038,
+      "force_mag_ratio": 10.36001578929319,
+      "coverage_90": 0.34285714285714286,
+      "nll": -5.948617168969294
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.022354173943415996,
+      "n_contact_steps": 362,
+      "latency_ms": [
+       null,
+       null,
+       null
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 1
+    },
+    "118": {
+     "left_jaw": {
+      "f1": 0.2760989010989011,
+      "precision": 0.1811626858945471,
+      "recall": 0.5800865800865801,
+      "false_alarm_rate": 0.7176145339652449,
+      "n_contact_steps": 693,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 53.71223772740258,
+      "err_mean_mm": 47.74776627019327,
+      "geodesic_map_mm": 59.45103707532008,
+      "force_angle_deg": 102.14943256074133,
+      "force_mag_ratio": 0.0981764546026592,
+      "coverage_90": 0.917910447761194,
+      "nll": -7.641494721881558
+     },
+     "right_jaw": {
+      "f1": 0.0019342359767891683,
+      "precision": 0.0010619469026548673,
+      "recall": 0.010830324909747292,
+      "false_alarm_rate": 0.9572591587516961,
+      "n_contact_steps": 277,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 29.471713863870452,
+      "err_mean_mm": 34.657825358607624,
+      "geodesic_map_mm": 39.96684708224162,
+      "force_angle_deg": 56.26562373078755,
+      "force_mag_ratio": 1.444666167546663,
+      "coverage_90": 1.0,
+      "nll": -6.483081692055013
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.12589147286821706,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "121": {
+     "left_jaw": {
+      "f1": 0.5775022143489814,
+      "precision": 0.6245210727969349,
+      "recall": 0.5370675453047776,
+      "false_alarm_rate": 0.0748663101604278,
+      "n_contact_steps": 607,
+      "latency_ms": [
+       56.0,
+       28.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 42.0,
+      "err_map_mm": 26.06616746603741,
+      "err_mean_mm": 26.9419842637545,
+      "geodesic_map_mm": 28.169912610538407,
+      "force_angle_deg": 16.906218182017685,
+      "force_mag_ratio": 1.4730553618639555,
+      "coverage_90": 0.8496932515337423,
+      "nll": 0.23446864343584659
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.20093023255813955,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.8285385500575374,
+      "precision": 0.7128712871287128,
+      "recall": 0.989010989010989,
+      "false_alarm_rate": 0.050681579867179305,
+      "n_contact_steps": 364,
+      "latency_ms": [
+       16.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 16.0,
+      "err_map_mm": 8.184428967987305,
+      "err_mean_mm": 9.018622349015724,
+      "geodesic_map_mm": 10.574165304743468,
+      "force_angle_deg": 2.9419362182986966,
+      "force_mag_ratio": 1.0560356432762459,
+      "coverage_90": 0.8944444444444445,
+      "nll": -0.7352401735375566
+     },
+     "_gated": 7
+    },
+    "122": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.13147286821705426,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.07126948775055679,
+      "precision": 0.05396290050590219,
+      "recall": 0.10491803278688525,
+      "false_alarm_rate": 0.19212328767123288,
+      "n_contact_steps": 305,
+      "latency_ms": [
+       972.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 972.0,
+      "err_map_mm": 41.932261237705994,
+      "err_mean_mm": 33.192412852603624,
+      "geodesic_map_mm": 48.05360440104644,
+      "force_angle_deg": 33.30928798382111,
+      "force_mag_ratio": 1.1624589645822656,
+      "coverage_90": 0.5,
+      "nll": -4.184769667662338
+     },
+     "palm": {
+      "f1": 0.917963224893918,
+      "precision": 0.9433139534883721,
+      "recall": 0.8939393939393939,
+      "false_alarm_rate": 0.015606242496998799,
+      "n_contact_steps": 726,
+      "latency_ms": [
+       88.0,
+       68.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 78.0,
+      "err_map_mm": 25.848719404629655,
+      "err_mean_mm": 23.158426658081304,
+      "geodesic_map_mm": 31.1399692938826,
+      "force_angle_deg": 5.225947244244791,
+      "force_mag_ratio": 0.8792928016255892,
+      "coverage_90": 0.7134052388289677,
+      "nll": -7.291695205401008
+     },
+     "_gated": 6
+    },
+    "123": {
+     "left_jaw": {
+      "f1": 0.21495327102803738,
+      "precision": 0.12257327750285497,
+      "recall": 0.8726287262872628,
+      "false_alarm_rate": 0.8070728291316527,
+      "n_contact_steps": 369,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 12.307159893282478,
+      "err_mean_mm": 13.109444315338003,
+      "geodesic_map_mm": 14.487917578618113,
+      "force_angle_deg": 19.994574678935134,
+      "force_mag_ratio": 1.104599666966234,
+      "coverage_90": 0.7888198757763976,
+      "nll": -10.457523039874072
+     },
+     "right_jaw": {
+      "f1": 0.04186046511627907,
+      "precision": 0.028081123244929798,
+      "recall": 0.0821917808219178,
+      "false_alarm_rate": 0.727803738317757,
+      "n_contact_steps": 657,
+      "latency_ms": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 54.29911137684047,
+      "err_mean_mm": 51.10901000771124,
+      "geodesic_map_mm": 59.82257068125224,
+      "force_angle_deg": 148.04128058074465,
+      "force_mag_ratio": 4.700379322975115,
+      "coverage_90": 0.3333333333333333,
+      "nll": 99.82660163019406
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.11968992248062016,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 5
+    },
+    "127": {
+     "left_jaw": {
+      "f1": 0.7131647776809067,
+      "precision": 0.9232505643340858,
+      "recall": 0.5809659090909091,
+      "false_alarm_rate": 0.013486711622372074,
+      "n_contact_steps": 704,
+      "latency_ms": [
+       960.0,
+       48.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 504.0,
+      "err_map_mm": 45.95682874362768,
+      "err_mean_mm": 42.32149190277069,
+      "geodesic_map_mm": 50.52388219251863,
+      "force_angle_deg": 33.56495721822599,
+      "force_mag_ratio": 2.025599686663749,
+      "coverage_90": 0.1100244498777506,
+      "nll": 42.14889616551604
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.22264150943396227,
+      "n_contact_steps": 575,
+      "latency_ms": [
+       null,
+       null
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.1413953488372093,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 0
+    },
+    "124": {
+     "left_jaw": {
+      "f1": 0.19967479674796748,
+      "precision": 0.11091040462427745,
+      "recall": 1.0,
+      "false_alarm_rate": 0.843385880740233,
+      "n_contact_steps": 307,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 18.689959753134918,
+      "err_mean_mm": 17.50002985696856,
+      "geodesic_map_mm": 21.80863200706254,
+      "force_angle_deg": 28.25774933302304,
+      "force_mag_ratio": 2.167994718100779,
+      "coverage_90": 1.0,
+      "nll": -10.622781685527505
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.8362790697674418,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.011639185257032008,
+      "precision": 0.015463917525773196,
+      "recall": 0.00933125972006221,
+      "false_alarm_rate": 0.14794732765298219,
+      "n_contact_steps": 643,
+      "latency_ms": [
+       116.0,
+       28.0,
+       null
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 0.6666666666666666,
+      "ttd_ms": 72.0,
+      "err_map_mm": 113.29676981534337,
+      "err_mean_mm": 61.29037921768042,
+      "geodesic_map_mm": 141.25821298349678,
+      "force_angle_deg": 140.96996511396068,
+      "force_mag_ratio": 0.9783960147437848,
+      "coverage_90": 0.8333333333333334,
+      "nll": -5.878824572857698
+     },
+     "_gated": 7
+    },
+    "126": {
+     "left_jaw": {
+      "f1": null,
+      "precision": null,
+      "recall": null,
+      "false_alarm_rate": 0.0,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.9559434746467166,
+      "precision": 0.9762308998302207,
+      "recall": 0.9364820846905537,
+      "false_alarm_rate": 0.005361930294906166,
+      "n_contact_steps": 614,
+      "latency_ms": [
+       36.00000000000001,
+       44.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 40.0,
+      "err_map_mm": 38.182528555267346,
+      "err_mean_mm": 33.975142471313475,
+      "geodesic_map_mm": 43.24487292630485,
+      "force_angle_deg": 11.572915286816404,
+      "force_mag_ratio": 1.2813980192575263,
+      "coverage_90": 1.0,
+      "nll": -9.877353015032707
+     },
+     "palm": {
+      "f1": 0.9798994974874372,
+      "precision": 0.9717607973421927,
+      "recall": 0.9881756756756757,
+      "false_alarm_rate": 0.006456513482719331,
+      "n_contact_steps": 592,
+      "latency_ms": [
+       24.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 24.0,
+      "err_map_mm": 17.95437408468695,
+      "err_mean_mm": 20.23733548264424,
+      "geodesic_map_mm": 21.606108180975216,
+      "force_angle_deg": 4.323637232432563,
+      "force_mag_ratio": 1.1097410871501208,
+      "coverage_90": 0.9948717948717949,
+      "nll": -10.472610352875009
+     },
+     "_gated": 3
+    },
+    "125": {
+     "left_jaw": {
+      "f1": 0.43057247259439707,
+      "precision": 0.2808899483512118,
+      "recall": 0.9217731421121251,
+      "false_alarm_rate": 0.7363710333604556,
+      "n_contact_steps": 767,
+      "latency_ms": [
+       0.0,
+       16.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 8.0,
+      "err_map_mm": 43.45765363238788,
+      "err_mean_mm": 40.01202671583698,
+      "geodesic_map_mm": 45.547338384470606,
+      "force_angle_deg": 4.733635076121094,
+      "force_mag_ratio": 1.003601148561843,
+      "coverage_90": 0.5869872701555869,
+      "nll": 18.00582019385615
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.6551937984496125,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.03386454183266932,
+      "precision": 0.025110782865583457,
+      "recall": 0.05198776758409786,
+      "false_alarm_rate": 0.2277432712215321,
+      "n_contact_steps": 327,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null,
+      "err_map_mm": 94.95796091865874,
+      "err_mean_mm": 93.1029072339888,
+      "geodesic_map_mm": 98.99766398255996,
+      "force_angle_deg": 64.99614501014213,
+      "force_mag_ratio": 0.8144452191639575,
+      "coverage_90": 0.0,
+      "nll": 201.49308711770684
+     },
+     "_gated": 7
+    },
+    "128": {
+     "left_jaw": {
+      "f1": 0.7596702599873177,
+      "precision": 0.886094674556213,
+      "recall": 0.6648168701442841,
+      "false_alarm_rate": 0.03313253012048193,
+      "n_contact_steps": 901,
+      "latency_ms": [
+       24.0,
+       12.0,
+       264.0,
+       4.0,
+       60.0
+      ],
+      "n_onsets": 5,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 24.0,
+      "err_map_mm": 33.438554927808816,
+      "err_mean_mm": 41.140478952151014,
+      "geodesic_map_mm": 46.861889662441435,
+      "force_angle_deg": 24.946117685034988,
+      "force_mag_ratio": 1.4097043532119777,
+      "coverage_90": 0.5091819699499165,
+      "nll": 18.643108759383832
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.00062015503875969,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.06604651162790698,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 18
+    },
+    "129": {
+     "left_jaw": {
+      "f1": 0.9215229215229215,
+      "precision": 0.8944193061840121,
+      "recall": 0.9503205128205128,
+      "false_alarm_rate": 0.02691272587466359,
+      "n_contact_steps": 624,
+      "latency_ms": [
+       68.0,
+       null,
+       12.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 0.6666666666666666,
+      "ttd_ms": 40.0,
+      "err_map_mm": 46.15776575683162,
+      "err_mean_mm": 43.05388679813591,
+      "geodesic_map_mm": 54.01965236794693,
+      "force_angle_deg": 38.442716098081505,
+      "force_mag_ratio": 1.1836611245173367,
+      "coverage_90": 0.7453625632377741,
+      "nll": -7.5781913716802585
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.14920194309507287,
+      "n_contact_steps": 343,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.7703984819734345,
+      "precision": 0.90625,
+      "recall": 0.66996699669967,
+      "false_alarm_rate": 0.007186858316221766,
+      "n_contact_steps": 303,
+      "latency_ms": [
+       260.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 260.0,
+      "err_map_mm": 10.155081927562897,
+      "err_mean_mm": 13.59926678140037,
+      "geodesic_map_mm": 13.032084709091317,
+      "force_angle_deg": 6.5317481581892185,
+      "force_mag_ratio": 0.979701603893432,
+      "coverage_90": 1.0,
+      "nll": -9.325252946916331
+     },
+     "_gated": 0
+    },
+    "130": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.9727131782945736,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "right_jaw": {
+      "f1": 0.39663135017658246,
+      "precision": 0.2473737716028465,
+      "recall": 1.0,
+      "false_alarm_rate": 0.8901803607214429,
+      "n_contact_steps": 730,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 40.80991621548237,
+      "err_mean_mm": 40.88614914233603,
+      "geodesic_map_mm": 46.200783451909224,
+      "force_angle_deg": 6.70981874923565,
+      "force_mag_ratio": 1.2487059613997253,
+      "coverage_90": 0.028767123287671233,
+      "nll": 27.9261914146554
+     },
+     "palm": {
+      "f1": 0.049079754601226995,
+      "precision": 0.07058823529411765,
+      "recall": 0.03761755485893417,
+      "false_alarm_rate": 0.05437026841018582,
+      "n_contact_steps": 319,
+      "latency_ms": [
+       100.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 100.0,
+      "err_map_mm": 88.61346899709824,
+      "err_mean_mm": 110.26370944836158,
+      "geodesic_map_mm": 101.8280355297833,
+      "force_angle_deg": 98.74501064372859,
+      "force_mag_ratio": 0.34279070975923764,
+      "coverage_90": 0.0,
+      "nll": 0.9279341409659767
+     },
+     "_gated": 5
+    },
+    "131": {
+     "left_jaw": {
+      "f1": 0.5884586180713743,
+      "precision": 0.5098684210526315,
+      "recall": 0.6956912028725314,
+      "false_alarm_rate": 0.35291331122690667,
+      "n_contact_steps": 1114,
+      "latency_ms": [
+       12.0,
+       null,
+       816.0000000000001,
+       0.0
+      ],
+      "n_onsets": 4,
+      "onset_detect_rate": 0.75,
+      "ttd_ms": 12.0,
+      "err_map_mm": 40.14843741892468,
+      "err_mean_mm": 38.331943844615786,
+      "geodesic_map_mm": 42.614979285560274,
+      "force_angle_deg": 8.200559295893852,
+      "force_mag_ratio": 1.360061781056754,
+      "coverage_90": 0.2064516129032258,
+      "nll": 51.512344381716375
+     },
+     "right_jaw": {
+      "f1": 0.1275239107332625,
+      "precision": 0.09523809523809523,
+      "recall": 0.19292604501607716,
+      "false_alarm_rate": 0.19560741249142072,
+      "n_contact_steps": 311,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null,
+      "err_map_mm": 43.01618269977468,
+      "err_mean_mm": 42.46312396952373,
+      "geodesic_map_mm": 48.59324034495821,
+      "force_angle_deg": 7.496038946243498,
+      "force_mag_ratio": 0.9147451747698905,
+      "coverage_90": 0.0,
+      "nll": 62.28697197244542
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.12885906040268458,
+      "n_contact_steps": 245,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 1
+    },
+    "133": {
+     "left_jaw": {
+      "f1": 0.003427592116538132,
+      "precision": 0.0022935779816513763,
+      "recall": 0.006779661016949152,
+      "false_alarm_rate": 0.29692832764505117,
+      "n_contact_steps": 295,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 22.110080403241717,
+      "err_mean_mm": 21.40522055481402,
+      "geodesic_map_mm": 23.03589308627087,
+      "force_angle_deg": 65.26621027340751,
+      "force_mag_ratio": 0.21959787522507657,
+      "coverage_90": 0.0,
+      "nll": 1.8382359175593823
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.3674418604651163,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.6307692307692307,
+      "precision": 0.9198717948717948,
+      "recall": 0.479933110367893,
+      "false_alarm_rate": 0.00951655881233346,
+      "n_contact_steps": 598,
+      "latency_ms": [
+       40.0,
+       28.0,
+       null
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 0.6666666666666666,
+      "ttd_ms": 34.0,
+      "err_map_mm": 12.250556722535181,
+      "err_mean_mm": 12.126190344415303,
+      "geodesic_map_mm": 15.815272915176738,
+      "force_angle_deg": 5.990276312634905,
+      "force_mag_ratio": 0.9998980743848942,
+      "coverage_90": 0.7421602787456446,
+      "nll": -2.7736619520000914
+     },
+     "_gated": 4
+    },
+    "132": {
+     "left_jaw": {
+      "f1": 0.6072652501713502,
+      "precision": 0.439484126984127,
+      "recall": 0.9822616407982262,
+      "false_alarm_rate": 0.20367700072098052,
+      "n_contact_steps": 451,
+      "latency_ms": [
+       16.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 16.0,
+      "err_map_mm": 32.76611156721194,
+      "err_mean_mm": 24.228361086895948,
+      "geodesic_map_mm": 32.72935027932075,
+      "force_angle_deg": 54.14152769598539,
+      "force_mag_ratio": 0.9078762376830642,
+      "coverage_90": 0.5891647855530474,
+      "nll": 11.286097572871991
+     },
+     "right_jaw": {
+      "f1": 0.7552083333333334,
+      "precision": 0.6157112526539278,
+      "recall": 0.9764309764309764,
+      "false_alarm_rate": 0.06181693989071038,
+      "n_contact_steps": 297,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 6.810074537990379,
+      "err_mean_mm": 5.106467958632687,
+      "geodesic_map_mm": 7.140472484112952,
+      "force_angle_deg": 22.734758645177457,
+      "force_mag_ratio": 1.3703593324181655,
+      "coverage_90": 0.9172413793103448,
+      "nll": -9.938809422226633
+     },
+     "palm": {
+      "f1": 0.24447031431897556,
+      "precision": 0.7241379310344828,
+      "recall": 0.14705882352941177,
+      "false_alarm_rate": 0.01592990840302668,
+      "n_contact_steps": 714,
+      "latency_ms": [
+       20.0,
+       null,
+       980.0,
+       116.0
+      ],
+      "n_onsets": 4,
+      "onset_detect_rate": 0.75,
+      "ttd_ms": 116.0,
+      "err_map_mm": 18.58847119116545,
+      "err_mean_mm": 19.05967994656456,
+      "geodesic_map_mm": 23.742312415544426,
+      "force_angle_deg": 3.266713270381303,
+      "force_mag_ratio": 0.9544122314387717,
+      "coverage_90": 0.780952380952381,
+      "nll": -4.897513718274563
+     },
+     "_gated": 7
+    },
+    "134": {
+     "left_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.7126319373510385,
+      "n_contact_steps": 288,
+      "latency_ms": [
+       null,
+       628.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 0.5,
+      "ttd_ms": 628.0
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.628581173260573,
+      "n_contact_steps": 293,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_alarm_rate": 0.15879534565366188,
+      "n_contact_steps": 303,
+      "latency_ms": [
+       null
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 0.0,
+      "ttd_ms": null
+     },
+     "_gated": 4
+    },
+    "135": {
+     "left_jaw": {
+      "f1": 0.00452147701582517,
+      "precision": 0.002527379949452401,
+      "recall": 0.02142857142857143,
+      "false_alarm_rate": 0.8040747028862478,
+      "n_contact_steps": 280,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 52.144339869904165,
+      "err_mean_mm": 34.8851678981386,
+      "geodesic_map_mm": 36.80446824531002,
+      "force_angle_deg": 138.49561747907794,
+      "force_mag_ratio": 0.7383212073225955,
+      "coverage_90": 0.6666666666666666,
+      "nll": 9.74034224258694
+     },
+     "right_jaw": {
+      "f1": 0.1501542680836476,
+      "precision": 0.09205548549810845,
+      "recall": 0.4070631970260223,
+      "false_alarm_rate": 0.8038704875325642,
+      "n_contact_steps": 538,
+      "latency_ms": [
+       48.0,
+       0.0,
+       0.0
+      ],
+      "n_onsets": 3,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 50.528063216836244,
+      "err_mean_mm": 32.881912671542935,
+      "geodesic_map_mm": 57.86424184820297,
+      "force_angle_deg": 117.6256408191982,
+      "force_mag_ratio": 2.7084071088338773,
+      "coverage_90": 0.6438356164383562,
+      "nll": 20.792745355158484
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.1516279069767442,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 1
+    },
+    "137": {
+     "left_jaw": {
+      "f1": 0.04427767354596623,
+      "precision": 0.03379152348224513,
+      "recall": 0.06420021762785637,
+      "false_alarm_rate": 0.7315698178664354,
+      "n_contact_steps": 919,
+      "latency_ms": [
+       0.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 40.28160848328754,
+      "err_mean_mm": 36.527982098980395,
+      "geodesic_map_mm": 46.307144697264235,
+      "force_angle_deg": 60.88189985770185,
+      "force_mag_ratio": 0.6761609420640878,
+      "coverage_90": 0.3728813559322034,
+      "nll": -5.177398707733232
+     },
+     "right_jaw": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.8489922480620155,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "palm": {
+      "f1": 0.20828667413213886,
+      "precision": 0.1901840490797546,
+      "recall": 0.2301980198019802,
+      "false_alarm_rate": 0.14037575327897908,
+      "n_contact_steps": 404,
+      "latency_ms": [
+       156.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 156.0,
+      "err_map_mm": 61.49887494838653,
+      "err_mean_mm": 56.297299837500134,
+      "geodesic_map_mm": 66.318725867574,
+      "force_angle_deg": 42.89742430792318,
+      "force_mag_ratio": 0.17068556479097224,
+      "coverage_90": 0.46236559139784944,
+      "nll": 52.81537430289782
+     },
+     "_gated": 5
+    },
+    "136": {
+     "left_jaw": {
+      "f1": 0.2968849332485696,
+      "precision": 0.21422018348623853,
+      "recall": 0.4834368530020704,
+      "false_alarm_rate": 0.7583001328021248,
+      "n_contact_steps": 966,
+      "latency_ms": [
+       44.0,
+       0.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 22.0,
+      "err_map_mm": 27.691659956428552,
+      "err_mean_mm": 26.141515842914032,
+      "geodesic_map_mm": 32.15615586409385,
+      "force_angle_deg": 42.717913678136235,
+      "force_mag_ratio": 0.5790915642266693,
+      "coverage_90": 0.18843683083511778,
+      "nll": 15.390521277345986
+     },
+     "right_jaw": {
+      "f1": 0.2508759635599159,
+      "precision": 0.14394853236831523,
+      "recall": 0.9754768392370572,
+      "false_alarm_rate": 0.7449265220433869,
+      "n_contact_steps": 367,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 48.00742139259122,
+      "err_mean_mm": 46.68428495270594,
+      "geodesic_map_mm": 52.23693362509131,
+      "force_angle_deg": 22.078399818094056,
+      "force_mag_ratio": 0.8227875442966094,
+      "coverage_90": 0.14804469273743018,
+      "nll": 42.77615858760965
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.29767441860465116,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 1
+    },
+    "138": {
+     "left_jaw": {
+      "f1": 0.9405684754521964,
+      "precision": 0.9365351629502573,
+      "recall": 0.9446366782006921,
+      "false_alarm_rate": 0.013978088401964487,
+      "n_contact_steps": 578,
+      "latency_ms": [
+       8.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 8.0,
+      "err_map_mm": 11.162037792518083,
+      "err_mean_mm": 11.390455659337483,
+      "geodesic_map_mm": 11.800756890355611,
+      "force_angle_deg": 10.269687862552242,
+      "force_mag_ratio": 1.0811481428232481,
+      "coverage_90": 1.0,
+      "nll": -10.387537403206863
+     },
+     "right_jaw": {
+      "f1": 0.9229583975346687,
+      "precision": 0.9803600654664485,
+      "recall": 0.8719068413391557,
+      "false_alarm_rate": 0.004728132387706856,
+      "n_contact_steps": 687,
+      "latency_ms": [
+       88.0,
+       68.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 78.0,
+      "err_map_mm": 23.325139251516646,
+      "err_mean_mm": 19.408286188169985,
+      "geodesic_map_mm": 25.867928137089788,
+      "force_angle_deg": 7.135919336131173,
+      "force_mag_ratio": 0.8164009177874352,
+      "coverage_90": 0.5909849749582637,
+      "nll": 15.514494567518671
+     },
+     "palm": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": null,
+      "false_alarm_rate": 0.024806201550387597,
+      "n_contact_steps": 0,
+      "latency_ms": [],
+      "n_onsets": 0,
+      "onset_detect_rate": null,
+      "ttd_ms": null
+     },
+     "_gated": 12
+    },
+    "139": {
+     "left_jaw": {
+      "f1": 0.3485424588086185,
+      "precision": 0.21153846153846154,
+      "recall": 0.9892086330935251,
+      "false_alarm_rate": 0.34781133355955207,
+      "n_contact_steps": 278,
+      "latency_ms": [
+       4.0,
+       8.0
+      ],
+      "n_onsets": 2,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 6.0,
+      "err_map_mm": 47.75322234741992,
+      "err_mean_mm": 46.16498094389691,
+      "geodesic_map_mm": 53.884881362751536,
+      "force_angle_deg": 14.918030250097434,
+      "force_mag_ratio": 3.0939858825446303,
+      "coverage_90": 0.9454545454545454,
+      "nll": -8.296353835579543
+     },
+     "right_jaw": {
+      "f1": 0.293036750483559,
+      "precision": 0.171671388101983,
+      "recall": 1.0,
+      "false_alarm_rate": 0.5003422313483915,
+      "n_contact_steps": 303,
+      "latency_ms": [
+       0.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 0.0,
+      "err_map_mm": 39.85697321095541,
+      "err_mean_mm": 37.940994164491684,
+      "geodesic_map_mm": 46.805474031862126,
+      "force_angle_deg": 13.630282259325496,
+      "force_mag_ratio": 2.24734149312345,
+      "coverage_90": 0.9867986798679867,
+      "nll": -9.679604391057252
+     },
+     "palm": {
+      "f1": 0.3442879499217527,
+      "precision": 0.43137254901960786,
+      "recall": 0.2864583333333333,
+      "false_alarm_rate": 0.05103836677226329,
+      "n_contact_steps": 384,
+      "latency_ms": [
+       196.0
+      ],
+      "n_onsets": 1,
+      "onset_detect_rate": 1.0,
+      "ttd_ms": 196.0,
+      "err_map_mm": 17.298178856807137,
+      "err_mean_mm": 17.99110597525214,
+      "geodesic_map_mm": 18.10120041218225,
+      "force_angle_deg": 2.04814361953414,
+      "force_mag_ratio": 0.9422529285231253,
+      "coverage_90": 0.39090909090909093,
+      "nll": -7.876438328294012
+     },
+     "_gated": 2
+    }
+   }
+  }
+ },
+ "table": {
+  "vx300s": {
+   "v1": {
+    "left_jaw": {
+     "f1": 0.4073025140295183,
+     "false_alarm_rate": 0.4347364518895337,
+     "err_map_mm": 37.75126720543182,
+     "ttd_ms": 50.733333333333334,
+     "onset_detect_rate": 0.9666666666666667,
+     "coverage_90": 0.5639210957988862,
+     "force_angle_deg": 45.20317070948979,
+     "n_eps": 30
+    },
+    "palm": {
+     "f1": 0.34958249846674494,
+     "false_alarm_rate": 0.09587905820492701,
+     "err_map_mm": 34.10523053740018,
+     "ttd_ms": 157.8181818181818,
+     "onset_detect_rate": 0.6048387096774194,
+     "coverage_90": 0.6843003178160459,
+     "force_angle_deg": 27.2066824416512,
+     "n_eps": 31
+    },
+    "right_jaw": {
+     "f1": 0.2963535361698377,
+     "false_alarm_rate": 0.4611545991520785,
+     "err_map_mm": 36.463844358470766,
+     "ttd_ms": 88.4,
+     "onset_detect_rate": 0.8620689655172413,
+     "coverage_90": 0.6354131975357414,
+     "force_angle_deg": 42.84518036996823,
+     "n_eps": 29
+    },
+    "_gated_per_ep": 0.0
+   },
+   "v2": {
+    "left_jaw": {
+     "f1": 0.406401653383739,
+     "false_alarm_rate": 0.4350665623905977,
+     "err_map_mm": 37.0865753748498,
+     "ttd_ms": 49.666666666666664,
+     "onset_detect_rate": 0.9666666666666667,
+     "coverage_90": 0.5569751019096363,
+     "force_angle_deg": 45.10405161772052,
+     "n_eps": 30
+    },
+    "palm": {
+     "f1": 0.3492008692817926,
+     "false_alarm_rate": 0.09605334756127346,
+     "err_map_mm": 34.85920158244601,
+     "ttd_ms": 171.9090909090909,
+     "onset_detect_rate": 0.6048387096774194,
+     "coverage_90": 0.6489048851940967,
+     "force_angle_deg": 26.7400940933565,
+     "n_eps": 31
+    },
+    "right_jaw": {
+     "f1": 0.2962699228543192,
+     "false_alarm_rate": 0.4602619560122543,
+     "err_map_mm": 36.496876481446684,
+     "ttd_ms": 88.48,
+     "onset_detect_rate": 0.8620689655172413,
+     "coverage_90": 0.6443051764712345,
+     "force_angle_deg": 43.01074982236214,
+     "n_eps": 29
+    },
+    "_gated_per_ep": 36.175
+   },
+   "v3": {
+    "left_jaw": {
+     "f1": 0.42644222354976746,
+     "false_alarm_rate": 0.4276407514192993,
+     "err_map_mm": 35.79277601275469,
+     "ttd_ms": 68.26666666666667,
+     "onset_detect_rate": 0.9638888888888888,
+     "coverage_90": 0.573034762455957,
+     "force_angle_deg": 42.23789560430293,
+     "n_eps": 30
+    },
+    "palm": {
+     "f1": 0.3731529998883506,
+     "false_alarm_rate": 0.09266324988376443,
+     "err_map_mm": 34.38632258982611,
+     "ttd_ms": 159.45454545454547,
+     "onset_detect_rate": 0.6048387096774194,
+     "coverage_90": 0.6436097920058809,
+     "force_angle_deg": 26.12952212611865,
+     "n_eps": 31
+    },
+    "right_jaw": {
+     "f1": 0.2880550168305232,
+     "false_alarm_rate": 0.46199408122678187,
+     "err_map_mm": 35.542315744638515,
+     "ttd_ms": 85.12,
+     "onset_detect_rate": 0.8620689655172413,
+     "coverage_90": 0.6126506161707753,
+     "force_angle_deg": 44.99412874186167,
+     "n_eps": 29
+    },
+    "_gated_per_ep": 4.2
+   }
+  }
+ }
+}

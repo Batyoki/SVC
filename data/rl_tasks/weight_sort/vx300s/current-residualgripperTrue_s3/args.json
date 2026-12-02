@@ -1,0 +1,22 @@
+{
+ "task": "weight_sort",
+ "reward": "shaped",
+ "algo": "ppo",
+ "robot": "vx300s",
+ "obs": "current",
+ "seed": 3,
+ "env": [
+  "residual_gripper=True"
+ ],
+ "steps": 8000000.0,
+ "envs": 16,
+ "n_steps": 256,
+ "batch": 4096,
+ "ckpt": 1000000,
+ "hours": 10.5,
+ "eval_only": false,
+ "eval_n": 300,
+ "resume": true,
+ "skip_done": true,
+ "eval_on_stop": false
+}

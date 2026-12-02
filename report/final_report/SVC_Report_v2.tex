@@ -1,0 +1,559 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\graphicspath{{fig/}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\captionsetup{font=small,labelfont=bf}
+
+\title{\textbf{Feeling Touch Through Motor Current}\\[4pt]
+\large Sensorless Visible Contact (SVC): contact estimation from servo current\\ for imitation and reinforcement learning}
+\author{B.Tech Project Report\\ Indian Institute of Technology Dharwad\\[6pt] Yash Halbhavi\\ CS23BT069}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A robot's motors already feel every push: the current a servo draws is proportional to the torque it produces, so any contact changes it. This project turns that signal into a sense of touch. \emph{SVC (Sensorless Visible Contact)} estimates from motor current and joint angles alone whether the robot is touching something, where, how hard and how sure it is, using a purely physical estimator with no neural network. We test whether learning robots can use this estimate instead of force/torque (F/T) and touch sensors, on three simulated robots in MuJoCo with a deliberately realistic motor model. Current alone detects contact (detection score F1 up to 0.96, at most 2.6\,\% false alarms) and weighs a held object within 17--38\,g. Drawn into the camera image, it raises imitation-learning success on 10 LIBERO tasks from 0.72 to 0.91 ($p=0.004$), matching a perfect contact sensor on the same parts. In reinforcement learning it is the only current-based input that learns both weight sorting and tight peg insertion on every training run. All results are in simulation, measured on test episodes never used for tuning or training.
+\end{abstract}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth,height=3.4cm,keepaspectratio]{vx300s.jpg}\caption{ViperX 300 S arm and gripper}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth,height=3.4cm,keepaspectratio]{leap.jpg}\caption{LEAP four-fingered hand on a UR5e}\end{subfigure}
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth,height=3.4cm,keepaspectratio]{panda.jpg}\caption{Franka Panda in LIBERO}\end{subfigure}
+\caption{The three simulated robots used in this work.}
+\end{figure}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Problem statement}
+Robots succeed or fail at the moment of contact, and most robots cannot feel it. Whether a grasp holds, how heavy an object is, or whether a peg has jammed is decided by contact. Three facts make this hard:
+\begin{enumerate}
+\item \textbf{Hidden.} Contact happens under a fingertip or behind the object. In the camera image it is almost invisible, and weight is not visible at all.
+\item \textbf{Costly to sense.} Wrist force/torque sensors and touch skins are expensive, fragile and need extra wiring. Low-cost arms and hands have neither.
+\item \textbf{Already measured.} Every motor reports its current, and current means force. The robot already feels the contact; nobody reads it.
+\end{enumerate}
+\noindent\textbf{Question:} can motor current act as a robot's sense of touch, and can learning robots use it instead of real force and touch sensors?
+
+\subsection{A push on the robot shows up in its motor current}
+A contact force $F$ produces a torque at every joint through the robot's Jacobian, $\tau_\text{ext}=J^\top F$. The position-controlled motor pushes back to hold its position, so its current rises according to $i=\tau/k_t$, and the servo reports that current every 4\,ms in steps of 2.69\,mA.
+
+The catch is that contact is only a small part of the current:
+\[
+k_t\, i \;=\; \underbrace{\text{gravity}}_{\text{holding the arm up}} + \underbrace{\text{inertia}}_{\text{speeding up / slowing down}} + \underbrace{\text{friction}}_{\text{changes with wear and heat}} + \underbrace{\textbf{contact}}_{\text{what we want}} + \underbrace{\text{noise, offset}}_{\text{sensor errors}} .
+\]
+Raw current cannot tell a light touch from a fast swing or a sticky joint. The estimator must peel away gravity, motion, friction and noise and keep only the touch, using a model of the robot's own physics.
+
+%=====================================================================
+\section{Why this matters}
+Touch decides whether many everyday tasks succeed, and reading it from current costs nothing.
+
+\subsection{Without touch, the robot cannot tell what it is holding}
+In the weight-sorting task the robot must sort objects that look identical into two trays by their weight. No camera can solve it; only a sense of force can. With only the camera and joint angles the robot picks the right tray 0.56 of the time, a coin flip. With SVC, from motor current alone, it feels the weight and picks the right tray 0.97 of the time (Figure~\ref{fig:ws}).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{ws_blind.png}\caption{No touch (camera + joint angles): right tray 0.56}\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{ws_svc.png}\caption{With SVC (motor current only): right tray 0.97}\end{subfigure}
+\caption{Weight sorting with look-alike objects on the ViperX.}
+\label{fig:ws}
+\end{figure}
+
+\subsection{Wherever force matters, feeling it changes the outcome}
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lllY@{}}
+\toprule
+Task & Method & Robot & Result\\
+\midrule
+Sort look-alike objects by weight & RL & ViperX & right tray: no touch 0.56 $\rightarrow$ SVC 0.97\\
+Insert a peg into a tight hole & RL & ViperX & no touch jams 54\,\%; SVC inserts 0.97+ on every run\\
+Weigh what it holds, no scale & software force sensor & ViperX & $\pm$17--38\,g error on a 500\,g steel weight\\
+Grasp and place with four fingers & software force sensor & LEAP hand & 34/40 placed; grip and release decided from current\\
+Learn tasks from demonstrations & imitation & Panda, 10 tasks & success: camera only 0.72 $\rightarrow$ camera + felt contact 0.91\\
+Keep working when a sensor drifts & imitation & ViperX & right tray: real F/T with 1\,N drift 0.73 vs SVC 0.99\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Why read touch from current instead of adding a sensor}
+\begin{itemize}
+\item \textbf{\$0 extra hardware.} Dynamixel-class servos already report their current on the data bus. No sensor, no wiring, nothing to break or recalibrate.
+\item \textbf{Three uses from one signal.} Drawn into the camera image for imitation learning, used as a software force sensor, and given to reinforcement learning.
+\item \textbf{Three different robots, one method.} A gripper, a four-fingered hand and an industrial arm; only one detection threshold changes per robot.
+\end{itemize}
+This gives touch to robots that cannot afford a force sensor, and a backup for those that have one.
+
+%=====================================================================
+\section{Related work}
+Others either add a sensor, or learn a mapping that is tied to one robot and one task. Table~\ref{tab:related} compares the main approaches.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.3cm}p{2.3cm}YYlp{2.6cm}@{}}
+\toprule
+Approach & Extra hardware & Where is the contact? & How hard? & How sure? & Main limitation\\
+\midrule
+Wrist F/T sensor & F/T sensor & no: one total force at the wrist & yes & no & expensive, drifts\\
+Touch skin (e.g.\ Visible Touch) & tactile pads + wiring & only on the pads & yes & no & sensor needed in training and use\\
+Collision observers (Haddadin, De Luca) \cite{haddadin} & torque sensing / precise drives & only which link & yes & no & industrial arms\\
+Contact particle filter (Manuelli \& Tedrake) \cite{manuelli} & joint torque sensors & yes & yes & yes & needs torque sensors\\
+Current as Touch (Ma et al.) \cite{cat} & none & no & only implicitly & no & raw current learned per hand and task\\
+\textbf{SVC (this work)} & \textbf{none} & \textbf{yes, 19--28\,mm} & \textbf{force, grip, mass} & \textbf{yes} & simulation only, so far\\
+\bottomrule
+\end{tabularx}
+\caption{Ways to give a robot a sense of touch.}
+\label{tab:related}
+\end{table}
+SVC combines the physics of contact observers with the cheap signal of Current as Touch, in a form any policy can use. Current as Touch is also one of our baselines, so it is compared directly.
+
+%=====================================================================
+\section{Approach}
+The work has four steps; between experiments only the touch input changes, while robot, controller and test episodes stay the same.
+\begin{enumerate}
+\item \textbf{Simulate the motor honestly.} MuJoCo \cite{mujoco} physics, plus the current a real Dynamixel servo would report: 2.69\,mA steps, noise, a wrong torque constant, friction.
+\item \textbf{Estimate contact with physics.} Turn current into the outside torque on each joint, then into where the robot is touched and how hard, with a confidence. No neural network.
+\item \textbf{Use it three ways.} Draw it into the camera image (imitation learning), weigh objects (software force sensor), give it to reinforcement learning.
+\item \textbf{Compare fairly.} Same robot, task and test episodes for every input: no force, raw current, Current as Touch, SVC, and a perfect sensor.
+\end{enumerate}
+
+\subsection{The estimator: five questions, five physics blocks}
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}p{3.6cm}Y@{}}
+\toprule
+Question & Block & Why it is needed\\
+\midrule
+How much outside push is on each joint? & 1. Momentum observer & Current mixes contact with the effort to move the arm. The observer subtracts the robot's own dynamics without measuring acceleration.\\
+Is it only friction? & 2. Online friction learning & Joint friction is large and changes. It is learned only while nothing touches the robot, so contact is never learned away.\\
+Which push, and where? & 3. Friction-cone fit & Torque tells how hard, not where. Contact can only push, inside a friction cone; that rules out most places.\\
+Where exactly, and how sure? & 4. Particle filter & One reading is ambiguous. 300 candidate points slide over the surface and keep the ones that fit over time.\\
+Is it real contact or noise? & 5. Detection & A single threshold gave false alarms on one robot and misses on another, so each robot has its own.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+An optional camera may \emph{confirm} a contact the current nearly supports, but never \emph{create} one; this lowers the location error by 35--43\,\%. Each block exists because the estimator without it failed a test.
+
+\subsection{Block 1: momentum observer}
+The robot's equation of motion is
+\begin{equation}
+\tau_m = M(q)\ddot q + C(q,\dot q)\dot q + g(q) + \tau_\text{fric} - \tau_\text{ext},
+\end{equation}
+where $\tau_m = k_t\, i$ is the motor torque, $M(q)\ddot q$ the torque to accelerate the arm ($M$ the mass matrix), $C(q,\dot q)\dot q$ the Coriolis and centrifugal torques, $g(q)$ gravity, $\tau_\text{fric}(\dot q)$ gear friction and $\tau_\text{ext}$ the outside torque from contact. Only $\tau_\text{ext}$ is wanted. With momentum $p=M\dot q$, the observer is
+\begin{equation}
+r(t) = K\Big[\,p(t)-p(0) - \int_0^t \big(\tau_m + C^\top\dot q - g - \tau_\text{fric} + r\big)\,ds\Big],
+\qquad\text{so}\qquad \dot r = K(\tau_\text{ext}-r).
+\end{equation}
+$r$ is the estimated outside torque per joint. With gain $K=40\,\text{s}^{-1}$ it follows $\tau_\text{ext}$ like a first-order filter with a 25\,ms lag. In words: momentum actually changed minus momentum expected equals the outside push; no acceleration is computed.
+
+\subsection{Block 2: online friction learning}
+For each joint $j$, the leftover torque while nothing touches is explained as a friction correction
+\begin{equation}
+r_j \approx \phi_j^\top\theta_j,\qquad \phi_j=\big[-\tanh(\dot q_j/\varepsilon),\ -\dot q_j\big],\qquad \theta_j=[\Delta F_c,\ \Delta F_v],
+\end{equation}
+with $\Delta F_c$ a Coulomb (constant drag) correction, $\tanh(\dot q/\varepsilon)$ a smooth sign of the speed, and $\Delta F_v$ a viscous correction. $\theta$ is fitted by recursive least squares with about 8\,s of memory, only when there is no contact, so friction stops looking like contact.
+
+\subsection{Block 3: friction-cone fit}
+For each candidate surface point $x$:
+\begin{equation}
+e(x) = \min_{\lambda\ge 0}\ \big\|\Sigma^{-1/2}\big(r - J_x^\top D_x\lambda\big)\big\|^2 ,
+\end{equation}
+where $D_x$ holds the 6 edges of the friction cone at $x$ ($\mu=0.6$), $\lambda\ge0$ means the contact can only push, $J_x^\top$ maps a force at $x$ to joint torques, and $\Sigma^{-1/2}$ divides by each joint's noise. A small $e(x)$ means a push at $x$ explains the measured $r$.
+
+\subsection{Block 4: particle filter}
+\begin{equation}
+w(x)\propto \exp\!\Big(-\frac{e(x)}{2\sigma^2}\Big),
+\end{equation}
+with $\sigma$ the noise level calibrated on contact-free episodes 0--49. There are 300 particles per contact part; at each step they hop to neighbouring points because contacts slide. Points that explain the data survive; the rest fade out.
+
+\subsection{Block 5: detection}
+\begin{equation}
+\Delta = e_\text{null} - \min_x e(x),\qquad e_\text{null}=\|\Sigma^{-1/2}r\|^2,\qquad
+P(\text{contact}) = \frac{\Delta^k}{\Delta^k+\theta^k},\qquad k=\max(\theta/4,\,4),
+\end{equation}
+where $\Delta$ is how much better the best contact explanation is than ``no contact'', and $\theta$ is a per-robot threshold (16 ViperX, 4 LEAP, 64 Panda); at $\Delta=\theta$, $P=0.5$, and $k$ sets the steepness. Contact is reported only when it explains the data much better than no contact.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{pipeline.png}
+\caption{From motor current to a contact the policy can see. Left: elbow current. Middle: estimated vs true outside torque. Right: the estimate drawn into the camera image.}
+\end{figure}
+
+%=====================================================================
+\section{What did not work}
+These dead ends shaped the final design.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{4.6cm}Yp{4cm}@{}}
+\toprule
+We tried & Result & So the final design uses\\
+\midrule
+A learned contact model instead of physics & overfit the training data; a learned force guard doubled the weighing error & physics only, no neural network\\
+Letting the camera decide contact alone & it invented contacts that were not there & camera may confirm, never create\\
+One detection threshold for every robot & false alarms on one robot, misses on another & one threshold per robot\\
+Extra refinements: friction gate, freezing points during contact, learning the current offset online & same score (0.811 vs 0.811); offset learning only +0.02 & the simpler estimator\\
+Choosing special probing poses to sharpen location & only 0--16\,\% better than random poses & dropped\\
+\bottomrule
+\end{tabularx}
+\caption{Dead ends in the estimator. Every extra learned or clever part failed to beat the simple physical estimator.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{4.6cm}Yp{4cm}@{}}
+\toprule
+We tried & Result & So the final design uses\\
+\midrule
+Drawing the full uncertainty cloud into the image & confused the imitation policy: 0.819 vs 0.914 & a single contact marker\\
+RL steering every joint from zero & learned nothing on 0 of 15 runs & RL learns the contact decisions on a base motion (residual RL \cite{residual})\\
+Force tasks too hard for RL with any input (hand weight sorting, wiping) & 0 success even with a perfect sensor & tasks where a perfect sensor can learn\\
+A peg task that could be solved without force & no touch did as well as touch & a tight peg task where force matters\\
+Plain grasping as a test of touch & no touch 0.55 ties every sensor & tasks whose outcome depends on force\\
+\bottomrule
+\end{tabularx}
+\caption{Dead ends in how the robot learns. Touch only shows its value on tasks whose outcome depends on force.}
+\end{table}
+
+%=====================================================================
+\section{Architecture}
+The final system takes current in, produces a contact estimate, and uses it three ways.
+\begin{itemize}
+\item \textbf{Simulated robot (truth hidden).} MuJoCo physics every 2\,ms; a motor model $i=\tau/k_t+\text{offset}+\text{noise}$, rounded to 2.69\,mA steps.
+\item \textbf{Estimator (physics, no learning, every 4\,ms).} Momentum observer (current $\rightarrow$ joint torque) $\rightarrow$ friction learning (online, contact-free only) $\rightarrow$ friction-cone fit (which push explains it) $\rightarrow$ particle filter and detection (where, how hard, how sure).
+\item \textbf{Contact estimate.} Chance of contact, location, force, held mass and uncertainty.
+\item \textbf{Three uses.} (i) Drawn into the camera image for imitation learning (LIBERO \cite{libero}, 10 tasks); (ii) a software force sensor: weight, grip force, when to release; (iii) an 11-number touch summary for RL: wrist force and torque, grip, held mass, onset, $P(\text{contact})$, uncertainty.
+\end{itemize}
+The policy acts every 40\,ms and moves the robot through inverse kinematics. The true force is used only to score results and for the perfect-sensor baseline.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{trace.png}
+\caption{Inside the estimator on one episode. (a) Motor current as the servo reports it, rounded and noisy. (b) Estimated outside torque (thin) vs truth (thick). (c) Chance of contact per jaw and palm; grey bands are true contact. (d) Distance from the estimated to the true contact point.}
+\end{figure}
+
+%=====================================================================
+\section{Results}
+\subsection{Evaluation protocol}
+Every touch input gets exactly the same test: same robot, task, controller and reward; one touch input at a time; 3--5 training runs with different random seeds; the same 150 unseen test episodes; and a Mann--Whitney U rank test across runs. The five inputs are:
+\begin{itemize}
+\item \textbf{No force:} camera and joint angles only.
+\item \textbf{Raw current:} the motor currents as numbers.
+\item \textbf{Current as Touch:} the published method \cite{cat}, raw current learned end to end.
+\item \textbf{SVC (ours):} the physics contact estimate.
+\item \textbf{Perfect F/T + touch:} a simulated ideal sensor, the best case.
+\end{itemize}
+Detection score (F1) ranges from 0 (useless) to 1 (perfect); a false alarm is a contact reported when there is none. Success rates are shares of the 150 test episodes averaged over training runs. With 5 runs each, $p=0.004$ means every SVC run beat every run of the other input; with 3 runs each, the smallest possible $p$ is 0.05.
+
+\subsection{Current alone detects and locates contact}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}llc@{}}
+\toprule
+Robot & Part & Detection score (F1)\\
+\midrule
+ViperX gripper & left jaw / right jaw / palm & 0.69 / 0.62 / 0.76\\
+LEAP hand & index / middle / ring / thumb & 0.96 / 0.95 / 0.94 / 0.95\\
+Panda (LIBERO) & left finger / right finger / hand body & 0.94 / 0.91 / 0.35\\
+\bottomrule
+\end{tabular}
+\caption{Contact detection per robot part, on test episodes never used for tuning.}
+\end{table}
+False alarms stay at or below 2.6\,\% on every robot. Contact location on the ViperX is within 19--28\,mm, and 13\,mm with the camera confirming. The weak spots, the ViperX jaws and the Panda hand body, are thin or rarely touched parts where a touch barely changes the current.
+
+\subsection{Software force sensor: weighing a held object}
+The ViperX lifts a 500\,g steel weight; its weight and the grip force come from motor current only. The weighing error is 17--38\,g, the grip-force error $\pm$0.06\,N, and jaw contact detection while holding scores F1 0.98--0.995 (Figure~\ref{fig:weigh}).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{weigh.png}
+\caption{ViperX weighing a 500\,g steel weight from motor current alone.}
+\label{fig:weigh}
+\end{figure}
+
+\subsection{Imitation learning: drawing the felt contact into the image}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.75\textwidth, height=4.8cm, xmin=0, xmax=1,
+  symbolic y coords={camera only,{+ perfect contact, all parts},{+ perfect contact, fingers},{+ SVC (ours)}},
+  ytick=data, y dir=reverse, nodes near coords, nodes near coords align={horizontal},
+  xlabel={task success}, bar width=10pt, enlarge y limits=0.2,
+  every node near coord/.append style={font=\small}]
+\addplot[fill=gray!60, draw=black] coordinates {(0.719,camera only) (0.804,{+ perfect contact, all parts}) (0.898,{+ perfect contact, fingers}) (0.914,{+ SVC (ours)})};
+\end{axis}
+\end{tikzpicture}
+\caption{Task success on LIBERO, 10 tasks $\times$ 5 training runs (BC-Transformer).}
+\end{figure}
+Success rises from 0.72 to 0.91 ($p=0.004$: every SVC run above every camera-only run). This equals perfect contact drawn on the same parts (0.914 vs 0.898, $p=0.69$): SVC matches perfect contact, it does not beat it.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{libero_overlay.png}
+\caption{Left: camera only. Middle: contact from motor current. Right: perfect contact.}
+\end{figure}
+
+\paragraph{A second policy network.} The gain is not tied to one network. On ViLT \cite{vilt} (5 runs), camera only scores 0.59 (per run 0.45--0.84), SVC 0.82 (0.75--0.86) and perfect contact on all parts 0.95 (0.94--0.96). SVC helps both networks by about +0.2, but on ViLT perfect contact is still ahead of SVC.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Network & camera only & + SVC (ours) & + perfect contact, all parts\\
+\midrule
+BC-Transformer (5 runs) & 0.719 & 0.914 & 0.804\\
+ViLT (5 runs) & 0.59 & 0.82 & 0.95\\
+\bottomrule
+\end{tabular}
+\caption{LIBERO success on two different imitation networks.}
+\end{table}
+
+\subsection{Reinforcement learning: weight sorting}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Input & placed on the right tray & right tray, when put down\\
+\midrule
+No force & 0.11 & 0.56\\
+Raw current & 0.08 & 0.43\\
+Current as Touch & 0.10 & 0.57\\
+Perfect F/T + touch & 0.09 & 0.39\\
+\textbf{SVC (ours)} & \textbf{0.40} & \textbf{0.97}\\
+True force + mass (ceiling) & 0.41 & 0.97\\
+\bottomrule
+\end{tabular}
+\caption{ViperX weight sorting, 5 training runs $\times$ 150 test episodes.}
+\end{table}
+Every SVC run beats every run of every other input ($p=0.004$), and SVC ties the ceiling given the true force and mass. Figure~\ref{fig:wsforce} shows what the SVC policy feels.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{ws_force.png}
+\caption{Estimated force (solid) vs true force (dashed) during weight sorting.}
+\label{fig:wsforce}
+\end{figure}
+
+\subsection{Comparison with a real F/T sensor (imitation, weight sorting)}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Demonstrations & SVC (ours) & real F/T + touch & no force\\
+\midrule
+25 & 0.96 & 0.71 & 0.52\\
+50 & 0.98 & 0.89 & 0.46\\
+100 & 0.95 & 0.97 & 0.59\\
+400 & 0.99 & 0.99 & 0.72\\
+\bottomrule
+\end{tabular}
+\caption{Right-tray rate vs number of demonstrations (3 training runs).}
+\end{table}
+With only 25 demonstrations SVC reaches 0.96 vs 0.71 for a real F/T sensor ($p=0.05$). If the real sensor's zero drifts by 1\,N after taring, it falls to 0.73 while SVC stays at 0.99. With clean data and many demonstrations it is a tie (0.41 vs 0.42 placed). SVC wins when data is scarce or the real sensor drifts, and ties it otherwise.
+
+\subsection{Reinforcement learning: tight peg insertion}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Input & run 1 & run 2 & run 3\\
+\midrule
+No force & 0.45 & 0.41 & 0.00\\
+Raw current & 0.00 & 0.98 & 0.00\\
+Current as Touch & 0.97 & 0.00 & 0.43\\
+Perfect F/T + touch & 0.99 & 0.99 & 0.00\\
+\textbf{SVC (ours)} & \textbf{0.98} & \textbf{0.97} & \textbf{0.97}\\
+\bottomrule
+\end{tabular}
+\caption{ViperX tight peg-in-hole: share of episodes with the peg inserted, per training run.}
+\end{table}
+SVC inserts the peg in 0.97--0.98 of episodes on all three runs. Every other input fails completely on at least one run, even the perfect sensor. Without force the policy jams the peg in about half of the episodes. This is a second task where force matters, and SVC is the only input that is reliable across training runs.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}Ycc@{}}
+\toprule
+Input & What the policy gets during contact & Inserted & Jammed\\
+\midrule
+No force & nothing: joint positions and peg/hole geometry only & 0.45 & 0.54\\
+SVC (ours) & estimate of contact force and location from motor currents & 0.98 & 0.00\\
+Perfect F/T + touch & true contact force from the simulator (upper bound) & 0.99 & 0.01\\
+Current as Touch & raw motor currents + joint positions over the last 10 steps, learned end to end & 0.97 & 0.03\\
+\bottomrule
+\end{tabularx}
+\caption{Peg insertion, run 1, final test on 150 episodes.}
+\end{table}
+Without touch the policy cannot feel the peg hit the edge of the hole, so it jams in more than half of the episodes.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{peg_svc.png}\caption{SVC feels the edge and inserts the peg (0.98)}\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{peg_blind.png}\caption{No touch cannot feel the edge and jams (0.54)}\end{subfigure}
+\caption{Peg insertion: same robot, task and controller; the only difference is whether the policy can feel the contact.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{curve_svc.png}\caption{SVC (ours)}\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{curve_oracle.png}\caption{Perfect F/T + touch}\end{subfigure}\\[4pt]
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{curve_cat.png}\caption{Current as Touch}\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}\includegraphics[width=\linewidth]{curve_blind.png}\caption{No force}\end{subfigure}
+\caption{Peg-insertion training curves, run 1: share of training episodes inserted (green), jammed (orange), lost or timed out, over 8M steps. In plot titles, cat = Current as Touch, oracle = perfect sensor, blind = no force.}
+\end{figure}
+
+\subsection{What the results show, and what they do not}
+\noindent\textbf{Shown.}
+\begin{itemize}
+\item Current alone detects contact (F1 up to 0.96, $\le$2.6\,\% false alarms) and weighs a held object within 17--38\,g.
+\item Imitation: 0.72 $\rightarrow$ 0.91 ($p=0.004$), equal to perfect contact on the same parts; it helps a second network too.
+\item RL: the only input that learns weight sorting ($p=0.004$) and peg insertion on every run.
+\item Beats a real F/T sensor with few demonstrations (0.96 vs 0.71) or when it drifts (0.99 vs 0.73).
+\end{itemize}
+\noindent\textbf{Not shown.}
+\begin{itemize}
+\item Beating perfect contact: SVC matches it (0.914 vs 0.898, $p=0.69$); on the second network perfect contact is ahead.
+\item Beating a real F/T sensor with plenty of clean data: a tie (0.99 vs 0.99).
+\item Many RL tasks: the RL claim rests on two tasks on one robot.
+\item Any result on real hardware.
+\end{itemize}
+\noindent\textbf{Claim:} current-based contact estimation can stand in for F/T + touch sensing on force-dependent tasks.
+
+\subsection{Is it overfit? Five checks}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{4.3cm}Yp{3.2cm}@{}}
+\toprule
+The worry & What we checked & Verdict\\
+\midrule
+Were the settings tuned on the test data? & no: calibrate on episodes 0--49, tune on 50--99, test on 100--199 & test data never touched\\
+If hand-picked numbers change a little, does it break? & no: F1 changes by at most 0.02 (arm) and 0.03 (hand) & not a lucky choice\\
+Does it only work on training objects? & lighter and heavier objects never seen in training: right tray 0.94--1.00 & generalises to new weights\\
+Does the policy score higher in training than testing? & peg insertion: SVC 0.97 in training, 0.98 on 150 fresh test episodes & no train--test gap\\
+Did the policy learn a shortcut instead of touch? & hide the overlay at test time: success falls by 0.52--0.59 & it really reads the contact\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Only a learned contact model overfit (AUC 0.49 vs 0.96 for physics), so the estimator stayed pure physics.
+
+\subsection{Low scores come from the task, not from weak training}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{4.3cm}Yp{3.6cm}@{}}
+\toprule
+The low number & What explains it & What it means\\
+\midrule
+SVC puts only 0.40 of objects on the right tray & given the true force and mass: 0.41; the expert teacher itself: 0.43 & 0.40 is this task's ceiling\\
+Other inputs average only about 0.1 & they learn on some runs and give up on others (Current as Touch: 3 of 5 runs at 0) & a hard-to-read input makes RL unreliable\\
+A perfect force sensor gets only 0.09 in RL & the same sensor picks the right tray 0.98 of the time in imitation & the information is there; RL fails to use it\\
+Learning the whole task from zero: 0 for every input & even the perfect sensor places nothing after 30M steps & an RL problem, not a sensing one\\
+Hand weight sorting and wiping: 0 for every input & a perfect sensor also scores 0 & left out of the comparison\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Rule used: if even a perfect sensor fails, the task cannot measure touch, so it counts neither for nor against SVC.
+
+\subsection{Why SVC wins: one easy number}
+\begin{itemize}
+\item \textbf{Weight as one number (0.40 $\rightarrow$ 0.06).} SVC turns current into the held mass, so the policy learns one threshold: light or heavy. Remove that number and SVC drops from 0.40 to 0.06.
+\item \textbf{Same information, easier form (0.96 vs 0.71).} A real force sensor holds the same information spread over six mixed numbers. With 25 demonstrations it reaches 0.71 right tray; SVC reaches 0.96.
+\item \textbf{More input is not better (0.40 $\rightarrow$ 0.25).} Adding 10 steps of history lowers SVC from 0.40 to 0.25. Raw current with history (Current as Touch) gets only 0.10.
+\end{itemize}
+SVC does the physics, so the policy does not have to learn it from data. That is why it needs fewer demonstrations and fewer lucky runs.
+
+%=====================================================================
+\section{Realism}
+Every error a real motor makes is switched on, and pushed past real levels.
+
+\subsection{What the simulated motor gets wrong on purpose}
+\noindent\textbf{Always on, in every result:} current rounded to 2.69\,mA steps (the real register); 5\,mA noise, $\times$0.5--2 per episode; torque constant off by $\pm$10\,\%; joint friction $\times$0.5--2, damping $\pm$30\,\%, link mass $\pm$10\,\%. The estimator uses the nominal model and never knows the truth.
+
+\noindent\textbf{Stress tests, at and beyond real levels:} current lag and stale data-bus reads; a current offset with a slow random walk; torque constant drifting as the motor heats; encoder zero offset; friction that grows with load; gear backlash; the servo's own PID oscillating; gearbox warm-up.
+
+The policy never sees the true torque: only rounded, noisy current read through a deliberately wrong model.
+
+\subsection{Which motor errors hurt the contact estimate}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.7\textwidth, height=7.2cm, xmin=0, xmax=30,
+  symbolic y coords={everything at once,friction growing with load,current offset 5 mA,servo PID oscillation 15 mA,gearbox warm-up,encoder offset 0.5 deg,stale bus reads 2\%,gear backlash 30 ms,current lag 5 ms,torque-constant drift 5\%},
+  ytick=data, y dir=reverse, nodes near coords, nodes near coords align={horizontal},
+  xlabel={drop in palm detection score (points out of 100)}, bar width=7pt, enlarge y limits=0.07,
+  every node near coord/.append style={font=\footnotesize}, yticklabel style={font=\small}]
+\addplot[fill=gray!60, draw=black] coordinates {(24.8,everything at once) (10.8,friction growing with load) (9.9,current offset 5 mA) (5.1,servo PID oscillation 15 mA) (1.6,gearbox warm-up) (0.5,encoder offset 0.5 deg) (0.2,stale bus reads 2\%) (0.1,gear backlash 30 ms) (0.1,current lag 5 ms) (0.0,torque-constant drift 5\%)};
+\end{axis}
+\end{tikzpicture}
+\caption{Drop in ViperX palm detection score per motor error, 60 test episodes.}
+\end{figure}
+Lag, stale reads, torque-constant drift, encoder offset, backlash and warm-up are harmless. A constant current offset and friction that grows with load are harmful. With everything at once, palm detection drops from 0.79 to 0.54 with 14.9\,\% false alarms, deliberately beyond a real servo.
+
+\subsection{Trained policies under motor errors they never saw}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Condition & SVC (ours) & Current as Touch & raw current\\
+\midrule
+No added error & 0.40 & 0.10 & 0.08\\
+Gear backlash 30\,ms & 0.40 & 0.10 & 0.09\\
+PID oscillation 15\,mA & 0.40 & 0.10 & 0.08\\
+Current offset 20\,mA & 0.29 & 0.07 & 0.07\\
+All errors together & 0.35 & 0.07 & 0.07\\
+\bottomrule
+\end{tabular}
+\caption{RL weight sorting under unseen motor errors: placed on the right tray (5 runs $\times$ 150 episodes).}
+\end{table}
+In imitation with all errors on, SVC still picks the right tray 0.93--0.98 of the time, against 0.76 for raw current and 0.69 for Current as Touch. In peg insertion, the Current as Touch policy falls from 0.97 with no error to 0.06 with all errors on. A 20\,mA current offset costs SVC about a quarter of its RL successes, yet it stays well ahead.
+
+\subsection{The same estimator on a four-fingered hand}
+On a LEAP hand \cite{leap} mounted on a UR5e, with only the detection threshold changed, per-finger contact detection scores F1 0.94--0.96, the hand grasped and placed 34 of 40 objects with grip and release decided from current, and the weighing error is 20--70\,g. The force on each individual finger is not accurate, so per-finger force is not claimed.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{leap_bottle.png}
+\caption{LEAP hand on a UR5e lifting a water bottle; contact and weight come from current only.}
+\end{figure}
+
+%=====================================================================
+\section{Limitations and future work}
+\begin{enumerate}
+\item \textbf{Hardware testing.} Every number is simulated. Run the same probing motions on a real ViperX, fit its motor model, and compare with the simulation.
+\item \textbf{Modelling friction that grows with load.} It was the most harmful single error in the stress tests; it should be modelled in the estimator, not only tested against.
+\item \textbf{Current offset.} The estimator's weak spot. Calibrate it with the robot at rest before each task, and add a temperature model.
+\end{enumerate}
+
+%=====================================================================
+\section{Conclusion}
+\begin{enumerate}
+\item Motor current alone detects, locates and weighs contact.
+\item Drawn into the image, it raises imitation success from 0.72 to 0.91, matching perfect contact.
+\item In reinforcement learning it is the only current-based input that learns weight sorting and peg insertion on every run.
+\end{enumerate}
+All of this is in simulation; the next step is a real ViperX.
+
+\begin{thebibliography}{99}\small
+\bibitem{mujoco} E.~Todorov, T.~Erez, Y.~Tassa. MuJoCo: A physics engine for model-based control. IROS 2012.
+\bibitem{haddadin} S.~Haddadin, A.~De~Luca, A.~Albu-Schäffer. Robot collisions: a survey on detection, isolation, and identification. IEEE T-RO 2017.
+\bibitem{manuelli} L.~Manuelli, R.~Tedrake. Localizing external contact using proprioceptive sensors: the contact particle filter. IROS 2016.
+\bibitem{liang} J.~Liang, O.~Kroemer. Contact localization for robot arms in motion without torque sensing. ICRA 2021.
+\bibitem{cat} C.~Ma, Y.~Yao, Z.~Wei, R.~Li, D.~Szafir, M.~Ding. Current as Touch: proprioceptive contact feedback for compliant dexterous manipulation. 2026.
+\bibitem{libero} B.~Liu et al. LIBERO: benchmarking knowledge transfer for lifelong robot learning. NeurIPS Datasets and Benchmarks 2023.
+\bibitem{vilt} W.~Kim, B.~Son, I.~Kim. ViLT: Vision-and-language transformer without convolution or region supervision. ICML 2021.
+\bibitem{leap} K.~Shaw, A.~Agarwal, D.~Pathak. LEAP Hand: low-cost, efficient, and anthropomorphic hand for robot learning. RSS 2023.
+\bibitem{aloha} T.~Z.~Zhao, V.~Kumar, S.~Levine, C.~Finn. Learning fine-grained bimanual manipulation with low-cost hardware (ALOHA). RSS 2023.
+\bibitem{ppo} J.~Schulman et al. Proximal policy optimization algorithms. arXiv 2017.
+\bibitem{sb3} A.~Raffin et al. Stable-Baselines3: reliable reinforcement learning implementations. JMLR 2021.
+\bibitem{residual} T.~Johannink et al. Residual reinforcement learning for robot control. ICRA 2019.
+\end{thebibliography}
+
+\end{document}

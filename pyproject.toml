@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "svc"
+version = "0.1.0"
+description = "Sensorless Visible Contact: proprioceptive contact posteriors rendered for visuomotor policies"
+requires-python = ">=3.10"
+dependencies = [
+  "mujoco>=3.2", "numpy", "scipy", "trimesh", "h5py", "opencv-python", "matplotlib",
+  "hydra-core>=1.3", "omegaconf", "torch", "pytest",
+]
+
+[tool.setuptools.packages.find]
+include = ["svc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

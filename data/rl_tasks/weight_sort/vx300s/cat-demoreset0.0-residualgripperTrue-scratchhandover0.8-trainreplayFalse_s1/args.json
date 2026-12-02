@@ -1,0 +1,28 @@
+{
+ "task": "weight_sort",
+ "reward": "shaped",
+ "algo": "ppo",
+ "robot": "vx300s",
+ "obs": "cat",
+ "seed": 1,
+ "env": [
+  "residual_gripper=True",
+  "train_replay=False",
+  "demo_reset=0.0",
+  "scratch_handover=0.8"
+ ],
+ "steps": 20000000.0,
+ "envs": 16,
+ "anneal": [
+  "scratch_handover=0.8:0.0:12e6"
+ ],
+ "n_steps": 256,
+ "batch": 4096,
+ "ckpt": 1000000,
+ "hours": 10.5,
+ "eval_only": false,
+ "eval_n": 300,
+ "resume": true,
+ "skip_done": true,
+ "eval_on_stop": false
+}

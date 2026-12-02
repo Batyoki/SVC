@@ -1,0 +1,81 @@
+\section{Idea and ideology}
+\label{sec:intro}
+
+\subsection{The problem}
+Imitation-learned visuomotor policies (BC-Transformer~\citep{liu2023libero}, ACT~\citep{zhao2023aloha},
+Diffusion Policy~\citep{chi2023diffusion}) map camera images and joint state to actions. Contact is the moment
+manipulation succeeds or fails, but in an image it is nearly invisible: it happens behind the object, under a
+fingertip, or at millimetre scale. Tactile sensors and wrist F/T sensors measure it, but they are expensive and
+fragile, and most low-cost arms (Interbotix ViperX, ALOHA, LEAP hand) have neither.
+
+\subsection{The idea}
+Every Dynamixel servo reports its present current $i$, and current is torque ($\tau_m = k_t i$). After the
+torque explained by the robot's own dynamics and friction is subtracted, the remainder is the \emph{external}
+torque caused by contact. \svc{} turns it into a contact estimate and then \textbf{draws that estimate into the
+camera image}: a probability-weighted Gaussian blob at the estimated contact point, shaped by the estimated
+uncertainty, with a force arrow (Figure~\ref{fig:concept}). The policy is not modified at all; only its images
+change.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_concept.pdf}
+\caption{The \svc{} pipeline (top) and real data from it (bottom): servo current, estimated vs.\ true external
+torque, and the camera image before and after the overlay (ViperX~300s, held-out probe episode).}
+\label{fig:concept}
+\end{figure}
+
+\subsection{Design principles}
+\begin{enumerate}
+\item \textbf{Sensorless.} Use only what a commodity servo bus reports (current, position, velocity). No tactile
+skin, no F/T sensor, no joint torque sensors.
+\item \textbf{Physics first, learning second.} The estimator is a model-based observer plus Bayesian inference;
+it generalises across embodiments by changing a YAML file and a model. A learned term is optional and is kept off
+until it beats the physics on a clean split (it does not yet, \S\ref{sec:method:learned}).
+\item \textbf{Honest uncertainty.} Contact is not always identifiable from joint torque. The Cram\'er--Rao bound
+(CRLB) says where, and the overlay shows the uncertainty rather than a false point.
+\item \textbf{The image as the interface.} Drawing contact into pixels lets any image policy use it without
+architectural change, and makes the signal inspectable by humans.
+\item \textbf{Measure the gap, not just the score.} The main metric is the share of the benefit of perfect contact
+information (oracle) that the sensorless overlay recovers.
+\item \textbf{Simulation with real-servo realism.} Everything is trained and tested in simulation (MuJoCo), with
+the sensor model and domain randomisation chosen so that the gap to real Dynamixel hardware is measured, not
+assumed away (\S\ref{sec:dev:wavea}).
+\end{enumerate}
+
+\subsection{Research questions}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lXXl@{}}
+\toprule
+id & question & test & status \\
+\midrule
+H1 & Can contact location be estimated from servo current alone, across embodiments? &
+held-out probe episodes with simulator ground truth & done \\
+C2 & Where on a robot is contact identifiable at all, and does motion help? &
+CRLB maps over the end-effector surface & done \\
+G0 & Does a policy benefit from \emph{visible} contact with perfect information? &
+LIBERO-Object, plain vs.\ oracle overlays, 3 seeds & done (+16 pts) \\
+Main & How much of that benefit does the sensorless overlay recover? Does showing uncertainty help? &
+8 input conditions $\times$ seeds; recovery $R$ & seeds 0--2 done; 3--4 running \\
+Wave A & How robust is the estimator to real-servo effects and new contact situations? &
+CPU study, 14 variants $\times$ 60 episodes & queued \\
+Next & Can the camera's scene geometry and the current be fused into a calibrated contact and F/T sensor? &
+\S\ref{sec:novelty} & proposed; feasibility done \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Related work and positioning}
+\paragraph{Proprioceptive contact estimation.} The momentum observer~\citep{haddadin2017collision} gives external
+joint torque without accelerations. The Contact Particle Filter~\citep{manuelli2016cpf} localises contacts on the
+robot surface from joint torques, extended to multiple contacts in~\citep{mcpep2023}; learned localisation without
+torque sensing has been shown on arms in motion~\citep{liang2021contact}. These use joint torque sensors or
+industrial arms; \svc{} works from hobby-servo current with its friction, quantisation and noise, and adds online
+friction identification, an observability (CRLB) analysis and a calibrated posterior.
+
+\paragraph{Contact for visuomotor policies.} Recent work renders \emph{tactile-sensor} readings into the policy's
+image (\emph{Visible Touch}~\citep{visibletouch2026}) or predicts force from vision~\citep{visualforce2026}; others
+fuse vision and joint torque inside the network~\citep{seefeel2026} or feed a history of raw motor current to an imitation
+policy trained from teleoperation on dexterous hands, without a force model~\citep{currenttouch2026}. \svc{} differs in being \emph{sensorless} (current only), in showing
+the \emph{posterior} (location uncertainty and probability) rather than a reading, and in measuring how much of the
+oracle benefit survives estimation error.\footnote{Several of these are 2026 preprints found by web search on
+2026-11-01; their details must be checked against the full papers before submission.}

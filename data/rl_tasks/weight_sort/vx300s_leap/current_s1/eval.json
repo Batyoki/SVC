@@ -1,0 +1,3132 @@
+{
+ "task": "weight_sort",
+ "robot": "vx300s_leap",
+ "obs": "current",
+ "reward": "shaped",
+ "algo": "ppo",
+ "seed": 1,
+ "n": 150,
+ "placed": 0.0,
+ "wrong_bin": 0.0,
+ "crushed": 0.0,
+ "dropped": 0.0,
+ "lost": 0.22,
+ "timeout": 0.7733333333333333,
+ "unstable": 0.006666666666666667,
+ "per_object": {
+  "foam_box": {
+   "placed": 0.0,
+   "wrong_bin": 0.0,
+   "crushed": 0.0,
+   "dropped": 0.0,
+   "lost": 0.16666666666666666,
+   "timeout": 0.8055555555555556,
+   "unstable": 0.027777777777777776
+  },
+  "soda_can": {
+   "placed": 0.0,
+   "wrong_bin": 0.0,
+   "crushed": 0.0,
+   "dropped": 0.0,
+   "lost": 0.13793103448275862,
+   "timeout": 0.8620689655172413,
+   "unstable": 0.0
+  },
+  "tea_box": {
+   "placed": 0.0,
+   "wrong_bin": 0.0,
+   "crushed": 0.0,
+   "dropped": 0.0,
+   "lost": 0.5161290322580645,
+   "timeout": 0.4838709677419355,
+   "unstable": 0.0
+  },
+  "water_bottle": {
+   "placed": 0.0,
+   "wrong_bin": 0.0,
+   "crushed": 0.0,
+   "dropped": 0.0,
+   "lost": 0.07692307692307693,
+   "timeout": 0.9230769230769231,
+   "unstable": 0.0
+  },
+  "wood_cylinder": {
+   "placed": 0.0,
+   "wrong_bin": 0.0,
+   "crushed": 0.0,
+   "dropped": 0.0,
+   "lost": 0.17857142857142858,
+   "timeout": 0.8214285714285714,
+   "unstable": 0.0
+  }
+ },
+ "grip_ratio": 0.05495351002264296,
+ "metrics": {
+  "heavy": 0.5333333333333333,
+  "sorted": 0.0
+ },
+ "handover": {
+  "n": 150,
+  "placed": 0.013333333333333334,
+  "wrong_bin": 0.02,
+  "crushed": 0.12666666666666668,
+  "dropped": 0.013333333333333334,
+  "lost": 0.5733333333333334,
+  "timeout": 0.25333333333333335,
+  "unstable": 0.0,
+  "per_object": {
+   "foam_box": {
+    "placed": 0.05555555555555555,
+    "wrong_bin": 0.0,
+    "crushed": 0.0,
+    "dropped": 0.05555555555555555,
+    "lost": 0.6666666666666666,
+    "timeout": 0.2222222222222222,
+    "unstable": 0.0
+   },
+   "soda_can": {
+    "placed": 0.0,
+    "wrong_bin": 0.034482758620689655,
+    "crushed": 0.10344827586206896,
+    "dropped": 0.0,
+    "lost": 0.5172413793103449,
+    "timeout": 0.3448275862068966,
+    "unstable": 0.0
+   },
+   "tea_box": {
+    "placed": 0.0,
+    "wrong_bin": 0.06451612903225806,
+    "crushed": 0.03225806451612903,
+    "dropped": 0.0,
+    "lost": 0.7741935483870968,
+    "timeout": 0.12903225806451613,
+    "unstable": 0.0
+   },
+   "water_bottle": {
+    "placed": 0.0,
+    "wrong_bin": 0.0,
+    "crushed": 0.3076923076923077,
+    "dropped": 0.0,
+    "lost": 0.2692307692307692,
+    "timeout": 0.4230769230769231,
+    "unstable": 0.0
+   },
+   "wood_cylinder": {
+    "placed": 0.0,
+    "wrong_bin": 0.0,
+    "crushed": 0.25,
+    "dropped": 0.0,
+    "lost": 0.5714285714285714,
+    "timeout": 0.17857142857142858,
+    "unstable": 0.0
+   }
+  },
+  "grip_ratio": 0.15817962218863624,
+  "metrics": {
+   "heavy": 0.5333333333333333,
+   "sorted": 0.013333333333333334
+  }
+ },
+ "episodes": [
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.8988412940745032,
+   "max_grip": 13.258638884971823,
+   "f_break": 168.89626686822285,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.7154688480324601,
+   "max_grip": 15.010000678313242,
+   "f_break": 229.7653619192788,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.6877274547685557,
+   "max_grip": 6.979686188594099,
+   "f_break": 105.16629544474179,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.16343898372766894,
+   "max_grip": 6.325874945926195,
+   "f_break": 174.5780404396432,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.8240685504890688,
+   "max_grip": 7.163896110235685,
+   "f_break": 168.1897235332802,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.7550612005385512,
+   "max_grip": 6.111406347384325,
+   "f_break": 154.52229616796615,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.8118631702600492,
+   "max_grip": 17.12482702841868,
+   "f_break": 127.0413345401913,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.6848361128184705,
+   "max_grip": 31.14851856944936,
+   "f_break": 146.6379952311925,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.6472234220800754,
+   "max_grip": 6.566599936642155,
+   "f_break": 227.82231883203454,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.14631795379376014,
+   "max_grip": 59.52564087097257,
+   "f_break": 153.5190305342916,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "water_bottle",
+   "mass": 0.7453019357359012,
+   "max_grip": 124.74867891274327,
+   "f_break": 155.78551956743118,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.6648974687756105,
+   "max_grip": 33.73024279162526,
+   "f_break": 218.31674027131402,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.8877537670794223,
+   "max_grip": 6.947938531301651,
+   "f_break": 118.83969350929762,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.6079288547315852,
+   "max_grip": 10.688578025008615,
+   "f_break": 160.87042426646448,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.6483773925131934,
+   "max_grip": 7.810217478627317,
+   "f_break": 218.7543784105741,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.7986871961169412,
+   "max_grip": 6.471666062417187,
+   "f_break": 86.53482483292161,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.6726357491102171,
+   "max_grip": 12.283875782694098,
+   "f_break": 119.41709298880602,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.8500267961480426,
+   "max_grip": 5.715828591287862,
+   "f_break": 110.80367546151794,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.6942630359396078,
+   "max_grip": 13.104433229895124,
+   "f_break": 156.09251482762494,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.6758634275740439,
+   "max_grip": 12.995981974336445,
+   "f_break": 174.40339485398744,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.8964364664267994,
+   "max_grip": 6.712095627283278,
+   "f_break": 132.3192305825387,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.7408776914184507,
+   "max_grip": 9.351689161863403,
+   "f_break": 146.14983194456994,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "unstable",
+   "obj": "foam_box",
+   "mass": 0.7231969772976887,
+   "max_grip": 3.6662909255768827,
+   "f_break": 145.76054224442404,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.6147995612433719,
+   "max_grip": 6.441906819334652,
+   "f_break": 214.09635264029583,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.23614682179153304,
+   "max_grip": 9.10913086336049,
+   "f_break": 147.4069835609938,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.8523167423035551,
+   "max_grip": 8.772885783789583,
+   "f_break": 123.77921654141213,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.23084206979896635,
+   "max_grip": 8.323244606565272,
+   "f_break": 104.86665049111335,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.2283246460965638,
+   "max_grip": 61.02830317202742,
+   "f_break": 165.22932449049117,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.11932503793769936,
+   "max_grip": 6.930022562917238,
+   "f_break": 155.51441978959642,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.8690371949199591,
+   "max_grip": 12.680835192221693,
+   "f_break": 85.1825358868598,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.7343278521314692,
+   "max_grip": 7.111500556605756,
+   "f_break": 232.62682704083946,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.8993406268233434,
+   "max_grip": 15.138786831590814,
+   "f_break": 101.95185672263769,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.7485149998625683,
+   "max_grip": 14.949455563586767,
+   "f_break": 86.45288063916283,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.12307898290855386,
+   "max_grip": 42.28204611396132,
+   "f_break": 153.33478901486728,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.1957776709818837,
+   "max_grip": 15.143923321060203,
+   "f_break": 140.59576953129312,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.163852902994338,
+   "max_grip": 5.729361285120035,
+   "f_break": 148.0180788464313,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.20682128401646288,
+   "max_grip": 11.041826152654409,
+   "f_break": 208.89695714627268,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.18848168192390363,
+   "max_grip": 5.559139310515411,
+   "f_break": 116.45831925090802,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.1364653997340888,
+   "max_grip": 2.271832040976696,
+   "f_break": 107.21073325949621,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.18620835984222478,
+   "max_grip": 7.055681302344302,
+   "f_break": 109.33720718673996,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.12230057423919073,
+   "max_grip": 2.1001839140127667,
+   "f_break": 96.62993320606577,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.611444893933626,
+   "max_grip": 9.515137539254763,
+   "f_break": 134.89836084886747,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.7787987522827213,
+   "max_grip": 8.606524251736468,
+   "f_break": 163.06401276847467,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.19935825330508916,
+   "max_grip": 17.80787852197408,
+   "f_break": 102.54889131430912,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.20330335489625773,
+   "max_grip": 15.867239047824585,
+   "f_break": 109.39003850198911,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.8743352017596668,
+   "max_grip": 8.046267012532132,
+   "f_break": 103.64041296320931,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.22180703173388316,
+   "max_grip": 24.747775089108607,
+   "f_break": 177.62974066968053,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.24423736726095016,
+   "max_grip": 6.191306210891382,
+   "f_break": 110.35394046009492,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.7989452225480601,
+   "max_grip": 43.671239073706246,
+   "f_break": 173.96465376913292,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.13870932692174792,
+   "max_grip": 7.884142879844881,
+   "f_break": 215.960289434913,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.1028339489076555,
+   "max_grip": 0.0,
+   "f_break": 122.9054005802205,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.18736843211964022,
+   "max_grip": 22.74618536466478,
+   "f_break": 141.6419441753175,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.7946454820391882,
+   "max_grip": 13.681675667467962,
+   "f_break": 117.61521439227148,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "water_bottle",
+   "mass": 0.7082496135946571,
+   "max_grip": 9.868853971183134,
+   "f_break": 138.62505051652323,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.7493073294069204,
+   "max_grip": 14.792361342374694,
+   "f_break": 135.54126241655644,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.6392855195106772,
+   "max_grip": 5.031726967121523,
+   "f_break": 181.72078375841744,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.10681785155782231,
+   "max_grip": 5.673652793945615,
+   "f_break": 167.82367453242074,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.7658841300498445,
+   "max_grip": 2.394876215928872,
+   "f_break": 186.8357892582573,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.6538579652546401,
+   "max_grip": 4.499394404769758,
+   "f_break": 166.14200473124566,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.13763143271674452,
+   "max_grip": 5.455178141943964,
+   "f_break": 108.65576314752244,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.11638326228382667,
+   "max_grip": 9.721810796228105,
+   "f_break": 120.70248978261864,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.10111182929387097,
+   "max_grip": 0.0,
+   "f_break": 104.87787701053738,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.1495977220299779,
+   "max_grip": 2.528440568520921,
+   "f_break": 184.4032381230183,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.7434928656802571,
+   "max_grip": 64.37312260724246,
+   "f_break": 166.96905249789103,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.1335520016487804,
+   "max_grip": 7.816622337316821,
+   "f_break": 160.42618036957458,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.8063101925683096,
+   "max_grip": 82.13690294544365,
+   "f_break": 137.8725606864556,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.7949924882436123,
+   "max_grip": 13.36408575008928,
+   "f_break": 106.504859142522,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.6874383465937233,
+   "max_grip": 3.4190816539450846,
+   "f_break": 138.01021504092037,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.6011523513652969,
+   "max_grip": 3.2639345519144802,
+   "f_break": 172.47567646681858,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.24408880418414922,
+   "max_grip": 5.420278870398028,
+   "f_break": 136.08127413329854,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.12054021211010833,
+   "max_grip": 2.4989858488491894,
+   "f_break": 157.88447703234797,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.8213624752748653,
+   "max_grip": 5.994576562733924,
+   "f_break": 151.87440316520758,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.10420721455186635,
+   "max_grip": 7.081988497677533,
+   "f_break": 128.01315732643704,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.8545404529057508,
+   "max_grip": 4.338106352041653,
+   "f_break": 123.19655002955325,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.14863902286790054,
+   "max_grip": 6.663197919312476,
+   "f_break": 126.4411269543138,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.17320630438291967,
+   "max_grip": 46.745941950229806,
+   "f_break": 211.86613538183448,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.16569419399685142,
+   "max_grip": 10.978617325053913,
+   "f_break": 201.13004268684466,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.18439511877384393,
+   "max_grip": 8.241080724071612,
+   "f_break": 92.90885229186703,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.7637110316051998,
+   "max_grip": 27.56277065622959,
+   "f_break": 182.42408600917665,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.10751301184863109,
+   "max_grip": 6.258665263053853,
+   "f_break": 168.06907199584936,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.13793760526719684,
+   "max_grip": 10.751346216858483,
+   "f_break": 228.01163327217336,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.783346549785967,
+   "max_grip": 31.738949430219133,
+   "f_break": 162.80365204026666,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.15471253500058552,
+   "max_grip": 7.870380223040651,
+   "f_break": 163.91594056769773,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.6836882700970817,
+   "max_grip": 19.30541401203309,
+   "f_break": 147.95601548125933,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.8811369797276594,
+   "max_grip": 13.364505316019452,
+   "f_break": 121.3648462110463,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.853480390508097,
+   "max_grip": 8.125649107592768,
+   "f_break": 219.0351293582159,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.7234772225493238,
+   "max_grip": 9.729526474281009,
+   "f_break": 228.4560612365734,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.13999120695177422,
+   "max_grip": 6.229081104932214,
+   "f_break": 212.2669870041141,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.7271665806035953,
+   "max_grip": 4.593621062972443,
+   "f_break": 171.4335753492644,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.17896438106861073,
+   "max_grip": 5.281109012964942,
+   "f_break": 99.61594515706943,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.2228973571184394,
+   "max_grip": 12.109112798707296,
+   "f_break": 160.98656829895114,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.662864845056284,
+   "max_grip": 5.930986065078543,
+   "f_break": 141.30443264669026,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.2382984362313774,
+   "max_grip": 4.149413710207751,
+   "f_break": 153.22499351617836,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.7172952028938839,
+   "max_grip": 41.941443892795846,
+   "f_break": 102.72411019345772,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.19775059767965752,
+   "max_grip": 4.507822352128976,
+   "f_break": 210.9885517645761,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.7211136704422961,
+   "max_grip": 6.836855367317631,
+   "f_break": 208.0195078552722,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.8286171035639888,
+   "max_grip": 13.978161565761091,
+   "f_break": 136.52862346005045,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.6646006415860227,
+   "max_grip": 10.658149482036919,
+   "f_break": 152.7265075581794,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.1101132130956527,
+   "max_grip": 26.09234460651478,
+   "f_break": 131.48144841534454,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.6360794790142406,
+   "max_grip": 6.848341178136903,
+   "f_break": 140.88678655540392,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.17054183525645789,
+   "max_grip": 7.060858847375794,
+   "f_break": 148.9752506875919,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.8643855309491888,
+   "max_grip": 17.304640036841114,
+   "f_break": 137.64867201559048,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.7286733260343577,
+   "max_grip": 7.0316842888918405,
+   "f_break": 137.4244420853319,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.2009347687838714,
+   "max_grip": 11.224389116727256,
+   "f_break": 240.47859951254756,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.18544729296950316,
+   "max_grip": 6.999212722626203,
+   "f_break": 189.9046606430084,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.649637335989459,
+   "max_grip": 13.319584643348561,
+   "f_break": 113.23171100996113,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.1807900859352387,
+   "max_grip": 3.6792629044263343,
+   "f_break": 222.5506659198028,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.7296433261486666,
+   "max_grip": 14.626995172692208,
+   "f_break": 85.36920587602609,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.1970361413266447,
+   "max_grip": 13.009817066055803,
+   "f_break": 221.5382503041839,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.6457458098139024,
+   "max_grip": 7.282591532721813,
+   "f_break": 146.86897540750087,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.17737112389367427,
+   "max_grip": 0.32951396834976526,
+   "f_break": 142.30790841206374,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.16667932781346853,
+   "max_grip": 7.144025283601086,
+   "f_break": 154.89000685373134,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.13332462052750182,
+   "max_grip": 10.262003343002718,
+   "f_break": 185.20852846649618,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.18455831350282043,
+   "max_grip": 6.984425345023875,
+   "f_break": 150.45657282823638,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.187568243602045,
+   "max_grip": 15.010136615571806,
+   "f_break": 136.3975359793257,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.8988830621454662,
+   "max_grip": 31.649714575104184,
+   "f_break": 161.34798978280665,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.6353977744210907,
+   "max_grip": 0.0,
+   "f_break": 141.1560074441184,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.126066854070917,
+   "max_grip": 7.665128503113495,
+   "f_break": 152.14063010154845,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.7948415772733778,
+   "max_grip": 6.183813487115293,
+   "f_break": 177.99260346934594,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.7285058419094419,
+   "max_grip": 10.624662512205582,
+   "f_break": 121.43097693733199,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.22413977262992768,
+   "max_grip": 5.987851336813039,
+   "f_break": 151.07143928521637,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.8963354342922778,
+   "max_grip": 6.051060960624239,
+   "f_break": 113.73791696984546,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.2120423256747181,
+   "max_grip": 31.129024551009593,
+   "f_break": 133.2340770713064,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.896953104604101,
+   "max_grip": 11.040652150135712,
+   "f_break": 90.00069337430611,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.12218720772158036,
+   "max_grip": 3.8546289803391613,
+   "f_break": 159.12633928201683,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.1526250928772977,
+   "max_grip": 17.925900858759707,
+   "f_break": 145.44866059140557,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.206477275846361,
+   "max_grip": 9.469945091867967,
+   "f_break": 138.36186138646838,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.7568326134630048,
+   "max_grip": 25.937254073964173,
+   "f_break": 213.1032897781073,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.13171027495807103,
+   "max_grip": 3.8688151993198563,
+   "f_break": 132.8739620370627,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.1309507801672562,
+   "max_grip": 3.2997371881650004,
+   "f_break": 117.35419793408396,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.16291865876719097,
+   "max_grip": 7.995171268760279,
+   "f_break": 98.26370380178005,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.17662962509476557,
+   "max_grip": 7.018899669527227,
+   "f_break": 129.6027938286392,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.6490029457026553,
+   "max_grip": 11.166478557535115,
+   "f_break": 84.81094191772465,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.609373825861491,
+   "max_grip": 9.328846912512798,
+   "f_break": 103.31915495672135,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.8877272577554993,
+   "max_grip": 24.129807261351935,
+   "f_break": 155.7612066795065,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.7704905293226502,
+   "max_grip": 4.994812654476835,
+   "f_break": 220.7440742053956,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.8791586693768535,
+   "max_grip": 6.604504671374123,
+   "f_break": 240.3877235070764,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.14897610789464302,
+   "max_grip": 14.28075204608145,
+   "f_break": 190.03404540731833,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.6525993399214155,
+   "max_grip": 3.9523537906027917,
+   "f_break": 149.32307978482203,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.19479983373908633,
+   "max_grip": 12.538482700566924,
+   "f_break": 162.15458883964595,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.8266654944877315,
+   "max_grip": 44.39785468184589,
+   "f_break": 105.63724231539912,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.8620052398345546,
+   "max_grip": 9.743183303674337,
+   "f_break": 214.5387706011473,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.24421226842012056,
+   "max_grip": 9.421247079073321,
+   "f_break": 143.86965989324085,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.11239806311169617,
+   "max_grip": 4.07104736158426,
+   "f_break": 159.04320565007293,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.12671862242000373,
+   "max_grip": 8.280831103898656,
+   "f_break": 140.29176435218304,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.19429310980174758,
+   "max_grip": 13.717372927647975,
+   "f_break": 185.94742269224773,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.7094501423331765,
+   "max_grip": 8.870936524168568,
+   "f_break": 231.0981755129,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.80357940835879,
+   "max_grip": 0.0,
+   "f_break": 143.30992787993952,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.2106343223210689,
+   "max_grip": 6.914886571313003,
+   "f_break": 156.3284051121145,
+   "case": "full",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.7547276915122989,
+   "max_grip": 5.9715646058896255,
+   "f_break": 115.61349926115152,
+   "case": "full",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.8988412940745032,
+   "max_grip": 42.453955540533556,
+   "f_break": 168.89626686822285,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.7154688480324601,
+   "max_grip": 1.4910117463305061,
+   "f_break": 229.7653619192788,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "water_bottle",
+   "mass": 0.6877274547685557,
+   "max_grip": 15.614073768521127,
+   "f_break": 105.16629544474179,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.16343898372766894,
+   "max_grip": 60.61567123579789,
+   "f_break": 174.5780404396432,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.8240685504890688,
+   "max_grip": 0.0,
+   "f_break": 168.1897235332802,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.7550612005385512,
+   "max_grip": 6.408049124516057,
+   "f_break": 154.52229616796615,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.8118631702600492,
+   "max_grip": 3.8992478476701002,
+   "f_break": 127.0413345401913,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.6848361128184705,
+   "max_grip": 14.720901719079285,
+   "f_break": 146.6379952311925,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.6472234220800754,
+   "max_grip": 1.85949714697845,
+   "f_break": 227.82231883203454,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.14631795379376014,
+   "max_grip": 0.0,
+   "f_break": 153.5190305342916,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "water_bottle",
+   "mass": 0.7453019357359012,
+   "max_grip": 164.02318937617184,
+   "f_break": 155.78551956743118,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.6648974687756105,
+   "max_grip": 6.926804636979799,
+   "f_break": 218.31674027131402,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.8877537670794223,
+   "max_grip": 7.070762232143151,
+   "f_break": 118.83969350929762,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.6079288547315852,
+   "max_grip": 60.58770131097708,
+   "f_break": 160.87042426646448,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.6483773925131934,
+   "max_grip": 30.665014241874594,
+   "f_break": 218.7543784105741,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "water_bottle",
+   "mass": 0.7986871961169412,
+   "max_grip": 7.820260332664345,
+   "f_break": 86.53482483292161,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "water_bottle",
+   "mass": 0.6726357491102171,
+   "max_grip": 0.3838961192263938,
+   "f_break": 119.41709298880602,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.8500267961480426,
+   "max_grip": 8.839985471390108,
+   "f_break": 110.80367546151794,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.6942630359396078,
+   "max_grip": 28.029161181212686,
+   "f_break": 156.09251482762494,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.6758634275740439,
+   "max_grip": 12.104605304574902,
+   "f_break": 174.40339485398744,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "water_bottle",
+   "mass": 0.8964364664267994,
+   "max_grip": 199.94672356907503,
+   "f_break": 132.3192305825387,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.7408776914184507,
+   "max_grip": 74.46780934621582,
+   "f_break": 146.14983194456994,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.7231969772976887,
+   "max_grip": 0.0,
+   "f_break": 145.76054224442404,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.6147995612433719,
+   "max_grip": 0.0,
+   "f_break": 214.09635264029583,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.23614682179153304,
+   "max_grip": 79.42944216588296,
+   "f_break": 147.4069835609938,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "water_bottle",
+   "mass": 0.8523167423035551,
+   "max_grip": 3.0007013208806663,
+   "f_break": 123.77921654141213,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.23084206979896635,
+   "max_grip": 16.775764076328773,
+   "f_break": 104.86665049111335,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.2283246460965638,
+   "max_grip": 128.7995513156118,
+   "f_break": 165.22932449049117,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.11932503793769936,
+   "max_grip": 105.04073254675139,
+   "f_break": 155.51441978959642,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "tea_box",
+   "mass": 0.8690371949199591,
+   "max_grip": 86.52279927488125,
+   "f_break": 85.1825358868598,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.7343278521314692,
+   "max_grip": 15.906154900134869,
+   "f_break": 232.62682704083946,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "tea_box",
+   "mass": 0.8993406268233434,
+   "max_grip": 18.081471360971594,
+   "f_break": 101.95185672263769,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.7485149998625683,
+   "max_grip": 15.068942702520129,
+   "f_break": 86.45288063916283,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.12307898290855386,
+   "max_grip": 0.5703880173830672,
+   "f_break": 153.33478901486728,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.1957776709818837,
+   "max_grip": 29.68079974807776,
+   "f_break": 140.59576953129312,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "water_bottle",
+   "mass": 0.163852902994338,
+   "max_grip": 179.0987840292507,
+   "f_break": 148.0180788464313,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.20682128401646288,
+   "max_grip": 0.3896311482050506,
+   "f_break": 208.89695714627268,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.18848168192390363,
+   "max_grip": 21.139549007726348,
+   "f_break": 116.45831925090802,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.1364653997340888,
+   "max_grip": 0.8824262732696027,
+   "f_break": 107.21073325949621,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.18620835984222478,
+   "max_grip": 3.4707055394714694,
+   "f_break": 109.33720718673996,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.12230057423919073,
+   "max_grip": 0.20985922403116009,
+   "f_break": 96.62993320606577,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "wood_cylinder",
+   "mass": 0.611444893933626,
+   "max_grip": 155.01207644657433,
+   "f_break": 134.89836084886747,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.7787987522827213,
+   "max_grip": 3.047057142197365,
+   "f_break": 163.06401276847467,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.19935825330508916,
+   "max_grip": 17.710528651475084,
+   "f_break": 102.54889131430912,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.20330335489625773,
+   "max_grip": 0.6810682528479788,
+   "f_break": 109.39003850198911,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "water_bottle",
+   "mass": 0.8743352017596668,
+   "max_grip": 77.7318116907161,
+   "f_break": 103.64041296320931,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.22180703173388316,
+   "max_grip": 0.0,
+   "f_break": 177.62974066968053,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "soda_can",
+   "mass": 0.24423736726095016,
+   "max_grip": 116.09374669637711,
+   "f_break": 110.35394046009492,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.7989452225480601,
+   "max_grip": 0.0,
+   "f_break": 173.96465376913292,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "foam_box",
+   "mass": 0.13870932692174792,
+   "max_grip": 27.881485157864283,
+   "f_break": 215.960289434913,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "soda_can",
+   "mass": 0.1028339489076555,
+   "max_grip": 444.24287273399256,
+   "f_break": 122.9054005802205,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.18736843211964022,
+   "max_grip": 33.52534565045116,
+   "f_break": 141.6419441753175,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.7946454820391882,
+   "max_grip": 28.39327794066671,
+   "f_break": 117.61521439227148,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "water_bottle",
+   "mass": 0.7082496135946571,
+   "max_grip": 0.9320035281608783,
+   "f_break": 138.62505051652323,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "tea_box",
+   "mass": 0.7493073294069204,
+   "max_grip": 31.138946174263168,
+   "f_break": 135.54126241655644,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.6392855195106772,
+   "max_grip": 2.0641342078159925,
+   "f_break": 181.72078375841744,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.10681785155782231,
+   "max_grip": 125.50774692412156,
+   "f_break": 167.82367453242074,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.7658841300498445,
+   "max_grip": 0.0,
+   "f_break": 186.8357892582573,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.6538579652546401,
+   "max_grip": 7.098942307398541,
+   "f_break": 166.14200473124566,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "water_bottle",
+   "mass": 0.13763143271674452,
+   "max_grip": 117.2505620201535,
+   "f_break": 108.65576314752244,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.11638326228382667,
+   "max_grip": 61.016513755524855,
+   "f_break": 120.70248978261864,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.10111182929387097,
+   "max_grip": 7.2318003736914624,
+   "f_break": 104.87787701053738,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "wood_cylinder",
+   "mass": 0.1495977220299779,
+   "max_grip": 197.73329110146324,
+   "f_break": 184.4032381230183,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.7434928656802571,
+   "max_grip": 43.53805977572176,
+   "f_break": 166.96905249789103,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.1335520016487804,
+   "max_grip": 20.441807978854598,
+   "f_break": 160.42618036957458,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.8063101925683096,
+   "max_grip": 2.5066115104150413,
+   "f_break": 137.8725606864556,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.7949924882436123,
+   "max_grip": 30.380855143799174,
+   "f_break": 106.504859142522,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.6874383465937233,
+   "max_grip": 9.608442505408686,
+   "f_break": 138.01021504092037,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.6011523513652969,
+   "max_grip": 1.410500702625338,
+   "f_break": 172.47567646681858,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "water_bottle",
+   "mass": 0.24408880418414922,
+   "max_grip": 157.46101625648552,
+   "f_break": 136.08127413329854,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.12054021211010833,
+   "max_grip": 70.46782195112685,
+   "f_break": 157.88447703234797,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.8213624752748653,
+   "max_grip": 2.615010109951922,
+   "f_break": 151.87440316520758,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.10420721455186635,
+   "max_grip": 13.551776033283057,
+   "f_break": 128.01315732643704,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.8545404529057508,
+   "max_grip": 69.954589877793,
+   "f_break": 123.19655002955325,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.14863902286790054,
+   "max_grip": 41.19156979315419,
+   "f_break": 126.4411269543138,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.17320630438291967,
+   "max_grip": 72.70649958991233,
+   "f_break": 211.86613538183448,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.16569419399685142,
+   "max_grip": 74.60472144515181,
+   "f_break": 201.13004268684466,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.18439511877384393,
+   "max_grip": 63.411713899156496,
+   "f_break": 92.90885229186703,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.7637110316051998,
+   "max_grip": 0.0,
+   "f_break": 182.42408600917665,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.10751301184863109,
+   "max_grip": 108.61136165759687,
+   "f_break": 168.06907199584936,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.13793760526719684,
+   "max_grip": 61.24350954997146,
+   "f_break": 228.01163327217336,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.783346549785967,
+   "max_grip": 28.07015269516372,
+   "f_break": 162.80365204026666,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.15471253500058552,
+   "max_grip": 84.78650405433925,
+   "f_break": 163.91594056769773,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.6836882700970817,
+   "max_grip": 95.9478079291173,
+   "f_break": 147.95601548125933,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.8811369797276594,
+   "max_grip": 3.393180769316531,
+   "f_break": 121.3648462110463,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.853480390508097,
+   "max_grip": 52.163773997891106,
+   "f_break": 219.0351293582159,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.7234772225493238,
+   "max_grip": 4.199070805415977,
+   "f_break": 228.4560612365734,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.13999120695177422,
+   "max_grip": 75.65894773112856,
+   "f_break": 212.2669870041141,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.7271665806035953,
+   "max_grip": 1.5543523023488537,
+   "f_break": 171.4335753492644,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "water_bottle",
+   "mass": 0.17896438106861073,
+   "max_grip": 124.74104513976323,
+   "f_break": 99.61594515706943,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.2228973571184394,
+   "max_grip": 53.33188076024261,
+   "f_break": 160.98656829895114,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.662864845056284,
+   "max_grip": 128.76648892081494,
+   "f_break": 141.30443264669026,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "wood_cylinder",
+   "mass": 0.2382984362313774,
+   "max_grip": 169.61209639037094,
+   "f_break": 153.22499351617836,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "water_bottle",
+   "mass": 0.7172952028938839,
+   "max_grip": 160.4304805946487,
+   "f_break": 102.72411019345772,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.19775059767965752,
+   "max_grip": 4.9579516529718575,
+   "f_break": 210.9885517645761,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.7211136704422961,
+   "max_grip": 0.0,
+   "f_break": 208.0195078552722,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.8286171035639888,
+   "max_grip": 102.04881531331742,
+   "f_break": 136.52862346005045,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.6646006415860227,
+   "max_grip": 135.80357630774594,
+   "f_break": 152.7265075581794,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.1101132130956527,
+   "max_grip": 15.44397624588902,
+   "f_break": 131.48144841534454,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.6360794790142406,
+   "max_grip": 101.05463427266059,
+   "f_break": 140.88678655540392,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.17054183525645789,
+   "max_grip": 8.838657956618189,
+   "f_break": 148.9752506875919,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.8643855309491888,
+   "max_grip": 3.5040376446262744,
+   "f_break": 137.64867201559048,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.7286733260343577,
+   "max_grip": 0.0,
+   "f_break": 137.4244420853319,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "placed",
+   "obj": "foam_box",
+   "mass": 0.2009347687838714,
+   "max_grip": 33.062701938308294,
+   "f_break": 240.47859951254756,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 1.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "wood_cylinder",
+   "mass": 0.18544729296950316,
+   "max_grip": 313.07419725395636,
+   "f_break": 189.9046606430084,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.649637335989459,
+   "max_grip": 0.0,
+   "f_break": 113.23171100996113,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.1807900859352387,
+   "max_grip": 4.832161991811848,
+   "f_break": 222.5506659198028,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.7296433261486666,
+   "max_grip": 13.119842317633157,
+   "f_break": 85.36920587602609,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.1970361413266447,
+   "max_grip": 77.5674040599172,
+   "f_break": 221.5382503041839,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.6457458098139024,
+   "max_grip": 14.706082113580337,
+   "f_break": 146.86897540750087,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.17737112389367427,
+   "max_grip": 84.28128627431376,
+   "f_break": 142.30790841206374,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.16667932781346853,
+   "max_grip": 6.16015730746783,
+   "f_break": 154.89000685373134,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "foam_box",
+   "mass": 0.13332462052750182,
+   "max_grip": 34.370353143383575,
+   "f_break": 185.20852846649618,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "water_bottle",
+   "mass": 0.18455831350282043,
+   "max_grip": 142.5943014833246,
+   "f_break": 150.45657282823638,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.187568243602045,
+   "max_grip": 0.0,
+   "f_break": 136.3975359793257,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.8988830621454662,
+   "max_grip": 58.54685199343399,
+   "f_break": 161.34798978280665,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.6353977744210907,
+   "max_grip": 0.0,
+   "f_break": 141.1560074441184,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.126066854070917,
+   "max_grip": 0.0,
+   "f_break": 152.14063010154845,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.7948415772733778,
+   "max_grip": 17.445121174963575,
+   "f_break": 177.99260346934594,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "wrong_bin",
+   "obj": "soda_can",
+   "mass": 0.7285058419094419,
+   "max_grip": 51.08107474236794,
+   "f_break": 121.43097693733199,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "foam_box",
+   "mass": 0.22413977262992768,
+   "max_grip": 83.3078791676757,
+   "f_break": 151.07143928521637,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "soda_can",
+   "mass": 0.8963354342922778,
+   "max_grip": 224.3837824537303,
+   "f_break": 113.73791696984546,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.2120423256747181,
+   "max_grip": 0.0,
+   "f_break": 133.2340770713064,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "tea_box",
+   "mass": 0.896953104604101,
+   "max_grip": 10.815282716836965,
+   "f_break": 90.00069337430611,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.12218720772158036,
+   "max_grip": 1.6530629872022948,
+   "f_break": 159.12633928201683,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.1526250928772977,
+   "max_grip": 1.2181456836091689,
+   "f_break": 145.44866059140557,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.206477275846361,
+   "max_grip": 3.2802793489631243,
+   "f_break": 138.36186138646838,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.7568326134630048,
+   "max_grip": 2.5684821937241757,
+   "f_break": 213.1032897781073,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.13171027495807103,
+   "max_grip": 59.78113913100778,
+   "f_break": 132.8739620370627,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.1309507801672562,
+   "max_grip": 1.0485392433161755,
+   "f_break": 117.35419793408396,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "water_bottle",
+   "mass": 0.16291865876719097,
+   "max_grip": 101.9987054974415,
+   "f_break": 98.26370380178005,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "wood_cylinder",
+   "mass": 0.17662962509476557,
+   "max_grip": 100.33764617664683,
+   "f_break": 129.6027938286392,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.6490029457026553,
+   "max_grip": 8.85747900615514,
+   "f_break": 84.81094191772465,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.609373825861491,
+   "max_grip": 22.44663750720117,
+   "f_break": 103.31915495672135,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.8877272577554993,
+   "max_grip": 24.359012029662384,
+   "f_break": 155.7612066795065,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "wood_cylinder",
+   "mass": 0.7704905293226502,
+   "max_grip": 345.5643308128284,
+   "f_break": 220.7440742053956,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.8791586693768535,
+   "max_grip": 4.34741179881812,
+   "f_break": 240.3877235070764,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.14897610789464302,
+   "max_grip": 4.452101202444786,
+   "f_break": 190.03404540731833,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.6525993399214155,
+   "max_grip": 1.6077667374057603,
+   "f_break": 149.32307978482203,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.19479983373908633,
+   "max_grip": 59.97652429793348,
+   "f_break": 162.15458883964595,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "timeout",
+   "obj": "soda_can",
+   "mass": 0.8266654944877315,
+   "max_grip": 9.39136024548045,
+   "f_break": 105.63724231539912,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "wood_cylinder",
+   "mass": 0.8620052398345546,
+   "max_grip": 77.33012045103303,
+   "f_break": 214.5387706011473,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "wood_cylinder",
+   "mass": 0.24421226842012056,
+   "max_grip": 154.54476460616394,
+   "f_break": 143.86965989324085,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "dropped",
+   "obj": "foam_box",
+   "mass": 0.11239806311169617,
+   "max_grip": 28.549503732662586,
+   "f_break": 159.04320565007293,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "water_bottle",
+   "mass": 0.12671862242000373,
+   "max_grip": 0.37583568331918593,
+   "f_break": 140.29176435218304,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "soda_can",
+   "mass": 0.19429310980174758,
+   "max_grip": 44.38845847741874,
+   "f_break": 185.94742269224773,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.7094501423331765,
+   "max_grip": 0.2647264407286793,
+   "f_break": 231.0981755129,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "tea_box",
+   "mass": 0.80357940835879,
+   "max_grip": 72.96151404221499,
+   "f_break": 143.30992787993952,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "lost",
+   "obj": "foam_box",
+   "mass": 0.2106343223210689,
+   "max_grip": 60.21634003893491,
+   "f_break": 156.3284051121145,
+   "case": "handover",
+   "heavy": 0.0,
+   "sorted": 0.0
+  },
+  {
+   "outcome": "crushed",
+   "obj": "wood_cylinder",
+   "mass": 0.7547276915122989,
+   "max_grip": 649.1387681086587,
+   "f_break": 115.61349926115152,
+   "case": "handover",
+   "heavy": 1.0,
+   "sorted": 0.0
+  }
+ ]
+}

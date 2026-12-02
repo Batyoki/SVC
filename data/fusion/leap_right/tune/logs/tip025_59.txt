@@ -1,0 +1,87 @@
+/export/home/kote/.conda/envs/svc/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+ep_00059.h5 {"index": {"f1": 0.915, "precision": 0.853, "recall": 0.986, "false_alarm_rate": 0.055, "onset_detect_rate": 1.0, "ttd_ms": 16.0, "err_map_mm": 8.889, "err_mean_mm": 10.919, "geodesic_map_mm": 9.404, "force_angle_deg": 23.89, "force_mag_ratio": 0.96, "coverage_90": 0.954, "nll": -9.401}, "middle": {"false_alarm_rate": 0.0}, "ring": {"false_alarm_rate": 0.0}, "thumb": {"false_alarm_rate": 0.0}, "palm": {"false_alarm_rate": 0.0}}
+{
+ "residual_rmse": [
+  0.022573102772698708,
+  0.004837124014540816,
+  0.029824787145159345,
+  0.016910939709801558,
+  0.0035884553653049303,
+  0.0005245155897609888,
+  0.0011426994068215533,
+  0.0005391099100912911,
+  0.001488991091129708,
+  0.0005373328924915373,
+  0.0006140651769374713,
+  0.0008196364235712291,
+  0.007338083067193462,
+  0.0005791512263172307,
+  0.0005975537961069627,
+  0.0006012329327657596
+ ],
+ "index": {
+  "f1": 0.9149277688603531,
+  "precision": 0.8532934131736527,
+  "recall": 0.986159169550173,
+  "false_alarm_rate": 0.055304740406320545,
+  "n_contact_steps": 289.0,
+  "latency_ms": [
+   16.0
+  ],
+  "n_onsets": 1.0,
+  "onset_detect_rate": 1.0,
+  "ttd_ms": 16.0,
+  "err_map_mm": 8.888580265191877,
+  "err_mean_mm": 10.918562170918028,
+  "geodesic_map_mm": 9.40398822595776,
+  "force_angle_deg": 23.889811188504723,
+  "force_mag_ratio": 0.9600267858310372,
+  "coverage_90": 0.9543859649122807,
+  "nll": -9.400688831323906
+ },
+ "middle": {
+  "f1": null,
+  "precision": null,
+  "recall": null,
+  "false_alarm_rate": 0.0,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ },
+ "ring": {
+  "f1": null,
+  "precision": null,
+  "recall": null,
+  "false_alarm_rate": 0.0,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ },
+ "thumb": {
+  "f1": null,
+  "precision": null,
+  "recall": null,
+  "false_alarm_rate": 0.0,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ },
+ "palm": {
+  "f1": null,
+  "precision": null,
+  "recall": null,
+  "false_alarm_rate": 0.0,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ }
+}

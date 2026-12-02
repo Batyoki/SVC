@@ -1,0 +1,85 @@
+% sec_tasks_v3.tex: sec_tasks_v2.tex plus the hand weight-sorting and wiping RL outcomes and a pointer to the re-evaluation.
+% sec_tasks_v2.tex: sec_tasks.tex with the oracle_plus / svc_h10 / cat results and the tray-accuracy framing (audit 2026-11-16).
+% Force-necessary tasks (block D). Updated as runs finish; table/figure from analysis/rl_results.py.
+\subsection{Tasks where force is necessary}
+\label{sec:rl:tasks}
+Grasp-and-place lets a policy succeed by a cautious default grip. Three further tasks make the force channel the
+only source of the deciding information (\code{svc/rl/tasks.py}): \textbf{weight sorting} --- same-looking objects
+are light (gripper 50--120\,g) or heavy (250--350\,g) and belong on two trays 12\,cm apart, so only the felt weight
+tells the right tray and a blind policy can at best guess; \textbf{peg insertion} --- a held 44\,mm peg over a hole
+with 1.5\,mm clearance whose position is uncertain by $\pm5$\,mm (camera 3\,mm), where jamming above 25\,N fails;
+and \textbf{wiping} --- pressing at a target force of 5--15\,N on a plate of unknown height and tilt while sweeping.
+Hand-written rule policies confirm that force decides each task (Table~\ref{tab:rules}): reading the weight from
+the svc payload estimate sorts 100\,\% of objects correctly vs 62\,\% blind, and a force-regulating wipe covers
+50\,\% (svc) and 98\,\% (true force) of the plate vs 2\,\% blind.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Rule policies on the force-necessary tasks (feasibility check; $n$ episodes per row).}
+\label{tab:rules}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lllll@{}}
+\toprule
+task (robot, $n$) & measure & blind & svc & true force\\
+\midrule
+weight sort (UR5e+LEAP, 12) & right tray called & 0.62 & 1.00 & 1.00\\
+ & placed / wrong tray & 0.33 / 0.25 & 0.42 / 0.08 & 0.42 / 0.08\\
+wipe (ViperX, 8) & wiped / coverage & 0.00 / 0.02 & 0.38 / 0.50 & 1.00 / 0.98\\
+ & force error (rel.) & 3.45 & 0.48 & 0.24\\
+peg (ViperX, 10) & inserted & 0.20 & -- & 0.20$^\dagger$\\
+\bottomrule
+\multicolumn{5}{@{}l}{$^\dagger$ a simple touch-and-slide rule; straight down onto the \emph{true} hole inserts 0.60, so search must be learned.}
+\end{tabular}}
+\end{table}
+
+RL on these tasks uses the same observation sets, residual control for the gripper on weight sorting and free
+fine Cartesian control for peg insertion (the policy starts holding the peg over the hole), 8\,M steps per run.
+Table~\ref{tab:rltasks} gives the weight-sorting results (seeds 0--2; peg insertion is discussed below).
+Here, unlike on grasp-and-place, force decides the outcome. The \code{svc} policies place 0.43 of objects on the
+right tray against 0.17 blind (gain $+0.26$, 95\,\% hierarchical bootstrap interval $[+0.14, +0.37]$), and of the
+objects they release on a tray they choose the right one 0.89--0.99 of the time, blind 0.31--0.66. Masking their
+whole force input on the same episodes drops success from 0.50 / 0.34 / 0.45 to 0.10 / 0.13 / 0.06 (36--65
+successes lost, at most 5 gained; McNemar $p<10^{-6}$) and returns tray accuracy to chance. Masking parts of the
+channel locates the decision: without the four derived features (payload mass $\hat m$, onset, $P$(contact),
+$\sigma_F$) tray accuracy falls to 0.37--0.49, while without the wrench and grip forces it stays at 0.96--0.98 and
+only handling suffers (more timeouts). The policy sorts by $\hat m$, the payload mass estimated from motor
+current. This shows that servo current is enough to sort by weight. The two comparisons this result needed are now in
+(Table~\ref{tab:rltasks}, 3 seeds each): \code{oracle_plus}, the oracle plus the true payload mass, onset and contact
+flag, places 0.43 with tray accuracy 0.93--0.99, the same as \code{svc} (0.43, 0.90--0.99); \code{svc_h10}, the channel
+over the last ten control steps, places 0.34 at 0.96--0.98; and \code{cat}, the input recipe of Current as
+Touch~\cite{currenttouch2026} (raw current and joint positions over ten steps, no force model), places 0.08. The
+estimate therefore matches an ideal sensor given the same feature and does not beat it, and the history did not help.
+Two cautions. The \code{cat}, \code{current} and \code{svc_basic} means are dominated by seeds that never learned the
+full task (two of three each: 100\,\% timeouts after the full 8\,M steps); the seeds that did learn sort at chance (tray
+accuracy 0.50, 0.41 and 0.35--0.42), as do \code{blind} (0.31--0.66) and \code{oracle} (0.30--0.37), each by always
+choosing one tray, while every \code{svc}, \code{svc_h10} and \code{oracle_plus} seed sorts at 0.90--0.99 (exact
+binomial against 0.5, $p<10^{-10}$ per seed). Tray accuracy on decided episodes, not the placed rate, is the measure that
+separates sensing from learning. And \code{blind} is not force-free in principle: it sees the joint positions of
+position-controlled servos, whose sag under load is a weak weight cue; empirically it does not use it.
+
+\textbf{Peg insertion is not force-necessary as configured.} On seed 0 every set inserts 0.96--0.99, blind included:
+starting over the hole with the camera's 3\,mm estimate and compliant residual control, a learned blind search
+suffices. The rule-policy check (0.20--0.60) under-estimated what a trained blind policy finds; a force-necessary
+version needs a larger, unobserved hole offset and a time cost that rules out blind search.
+
+\textbf{The hands learned neither force-necessary task.} Weight sorting on the UR5e + LEAP and ViperX + LEAP places 0
+for every observation set and seed, and wiping with the ViperX + LEAP learned nothing under blind, \code{current} or
+oracle (seeds 0--1 each: 0 wiped, 12.7\,\% pressed too hard, 87.3\,\% timed out, identical across sets); the
+\code{svc} wiping runs still wiped nothing after 6.7 of 8\,M steps and were stopped. On these embodiments the
+grasp itself is the bottleneck, so the force channel never gets to decide. All weight-sorting numbers are confirmed by
+a deterministic re-evaluation (Sec.~\ref{sec:rl:scope}).
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{RL on the force-necessary tasks, deterministic full-task evaluation, mean $\pm$ sd over seeds; force
+failure = wrong tray (sorting) or jammed (peg).}
+\label{tab:rltasks}
+\resizebox{\columnwidth}{!}{\input{../generated/rl_tasks}}
+\end{table}
+
+\paragraph{Out-of-range masses.} The weight-sort policies were re-evaluated on masses outside the training ranges (\code{svc/rl/eval_ood_mass.py}, 100 new episodes per range and seed, 3 seeds):
+\code{svc} keeps a tray accuracy of 0.97 with lighter light objects (0.02--0.05\,kg) and 0.98 with heavier heavy ones
+(0.35--0.40\,kg), against 0.97 in range, and 0.79 when the gap narrows (0.12--0.17 vs 0.20--0.25\,kg); blind, current
+and oracle stay at 0.12--0.47 everywhere. The mass cue is a measurement and extrapolates, which is where a policy
+learned from raw current history is weakest (Current as Touch: 41.7\,\% stable at its out-of-range load~\cite{currenttouch2026}).

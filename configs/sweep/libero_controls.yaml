@@ -1,0 +1,11 @@
+# Oracle control conditions (audit 2026-11-16, flaw F3; svc/render/conditions_v2.py): the perfect-contact overlay
+# drawn the estimator's way, one difference at a time. Datasets rendered by svc/data/render_controls.py into
+# data/xeval_stage/policy_datasets_v2/ (shared disk); trained with svc/train_controls.py (evaluated live on the
+# matched control condition), then svc/cross_eval_v2.py on the current overlay (svc_point).
+# Cells: index = condition * 5 + seed  ->  oracle_fingers 0-4, oracle_a85 5-9, oracle_smooth 10-14.
+backend: libero_bct
+conditions: [oracle_fingers, oracle_a85, oracle_smooth]
+seeds: [0, 1, 2, 3, 4]
+tasks: [libero_object]
+dataset_tag: v2
+arrow_max_frac: 0.15

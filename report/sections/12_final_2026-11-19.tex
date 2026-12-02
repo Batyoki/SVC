@@ -1,0 +1,134 @@
+% 12_final_2026-11-19.tex: results of 2026-11-17..19 (audit sections 9-11) for main_v3.tex. Sources:
+% report/review/audit_2026-11-16.md, report/review/{learned_torque_*,sensitivity_sweep,reeval_v2_table}.json,
+% data/svc_plus/ur5e_leap_v2.json, outputs/slurm/{ctrain,cxeval}_libero_controls_*.log.
+\section{Final results (2026-11-17 to 2026-11-19)}
+\label{sec:final}
+This section was added on 2026-11-19 (\code{report/main_v3.tex}). It reports every experiment proposed in
+\S\ref{sec:audit} that was run, and closes the open questions listed there. Earlier sections are unchanged; the
+corrections they need are in \S\ref{sec:final:corr}. No job is running or queued.
+
+\subsection{Why perfect contact trained worse: the oracle controls}
+\label{sec:final:controls}
+The audit found three differences between the oracle overlay and the estimator's: the oracle draws the Panda hand
+group in 22\,\% of frames (estimator 6\,\%), at opacity 1.0 instead of $0.85\,P$, with arrows from the raw simulator
+force. Three controls each remove one difference (\code{svc/render/conditions_v2.py}, \code{svc/train_controls.py},
+jobs 36428--36433, 5 seeds each, 200 rollouts per seed). ``Own'' is trained and tested on the same overlay; ``on
+\svc{}'' is the same policy tested on the estimator's overlay (\code{svc/cross_eval_v2.py}).
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lccccccc@{}}
+\toprule
+training overlay & s0 & s1 & s2 & s3 & s4 & own mean $\pm$ sd & on \svc{} mean $\pm$ sd\\
+\midrule
+oracle (full) & 0.695 & 0.930 & 0.870 & 0.765 & 0.760 & 0.804 $\pm$ 0.094 & 0.721 $\pm$ 0.103\\
+oracle, fingers only & 0.900 & 0.950 & 0.940 & 0.925 & 0.775 & \textbf{0.898} $\pm$ 0.071 & 0.760 $\pm$ 0.225\\
+oracle, opacity 0.85 & 0.690 & 0.845 & 0.810 & 0.925 & 0.860 & 0.826 $\pm$ 0.087 & 0.458 $\pm$ 0.233\\
+oracle, 0.85 + smoothed arrows & 0.920 & 0.890 & 0.885 & 0.830 & 0.560 & 0.817 $\pm$ 0.147 & 0.589 $\pm$ 0.257\\
+\svc{} point & 0.935 & 0.940 & 0.900 & 0.880 & 0.915 & 0.914 $\pm$ 0.025 & 0.914 $\pm$ 0.025\\
+\bottomrule
+\end{tabular}}
+\end{center}
+\begin{itemize}
+\item \textbf{The hand group explains the level gap.} Drawn on the fingers only, perfect contact reaches 0.898:
+  indistinguishable from \svc{} point (Welch $p=0.69$) and above the full oracle (one-sided exact permutation
+  $p=0.044$, Welch $p=0.11$). At five seeds this is suggestive, not conclusive.
+\item \textbf{Opacity and arrows do not.} Lower opacity (0.826) and lower opacity with smoothed arrows (0.817) stay at
+  the oracle's level.
+\item \textbf{Level and transfer are separate.} Every control still loses when shown the estimate (0.46--0.76, seed
+  sd 0.23--0.26), as the full oracle does; that drop is the error-statistics effect the noise-matched model removed
+  (\S\ref{sec:audit:xsensor}).
+\item \textbf{The claim changes.} The estimate does not beat perfect contact; it matches perfect contact drawn on the
+  same contact groups. A plausible mechanism is occlusion: a blob on the hand covers the gripper in the
+  $128\times128$ wrist view, as the large posterior blobs do (\svc{} posterior 0.819). The practical lesson is to draw
+  only the groups that carry the grasp.
+\end{itemize}
+
+\subsection{Estimator: sensitivity and a learned baseline}
+\label{sec:final:est}
+\textbf{Sensitivity} (\code{report/review/sensitivity_sweep.json}; probe episodes 100--107, one constant at a time,
+mean over contact groups).
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lcccc@{}}
+\toprule
+setting & ViperX F1 & ViperX false al. & LEAP F1 & LEAP false al.\\
+\midrule
+defaults ($K$ 40, filter 25\,ms, $\mu$ 0.6, 300 particles, 6 edges) & 0.598 & 1.60\,\% & 0.945 & 0.31\,\%\\
+$K$ 20 / 80 & 0.581 / 0.585 & 1.72 / 2.43\,\% & 0.928 / 0.952 & 0.48 / 0.26\,\%\\
+filter 0 / 50\,ms & 0.592 / 0.581 & 1.66 / 1.71\,\% & 0.945 / 0.913 & 0.31 / 0.63\,\%\\
+$\mu$ 0.4 / 0.8 & 0.587 / 0.611 & 1.68 / 1.50\,\% & 0.945 / 0.945 & 0.31 / 0.31\,\%\\
+particles 150 / 600; edges 4 / 8; smoothing 0 / 0.8 & 0.592--0.600 & 1.59--1.62\,\% & 0.940--0.947 & 0.30--0.35\,\%\\
+\bottomrule
+\end{tabular}}
+\end{center}
+F1 moves by at most 0.017 on the ViperX and 0.032 on the LEAP hand. Only the observer gain and the output filter
+matter, and they pull in opposite directions on the two robots. The results do not hinge on the hand-set constants.
+
+\textbf{Learned torque model} (\code{report/review/learned_torque_<robot>.json}). An MLP maps an 8-step history of
+$(q,\dot q,i)$ to motor torque, trained on the same 50 contact-free calibration episodes; tested on episodes 100--119.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+robot & residual RMSE, learned vs observer & contact AUC, observer & contact AUC, learned\\
+\midrule
+ViperX 300\,s & 2--4$\times$ worse & 0.958 & 0.486 (chance)\\
+LEAP hand & 2--8$\times$ worse & 0.969 & 0.988\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the arm, where load and posture dominate the torque, 50 episodes do not teach a network what the physics model
+knows. On the light LEAP fingers a learned residual ranks contact slightly better and is a credible addition. One
+architecture and one data size: a baseline, not a ceiling.
+
+\subsection{Guarded force channel on the UR5e hand}
+The improved RL channel failed on the UR5e because its bias fit occasionally diverges. A guarded version (innovation
+gate, bias cap, divergence reset; \code{analysis/svc_channel_report_v2.py}) was tested on the same 12 scripted
+replays: contact AUC stays at 0.955, the payload error doubles (0.147 $\to$ 0.299\,kg) because the gate refuses the
+slow updates that track the payload, and the one diverging replay diverges under every variant. Its cause lies
+upstream of the bias fit, most likely the hand's near-singular Jacobian at that pose (not yet isolated). The v1
+channel is kept; no RL was trained on the guarded one.
+
+\subsection{RL: deterministic re-evaluation and cold start}
+\label{sec:final:rl}
+All 94 trained policies were evaluated again (\code{svc/rl/eval_v2.py}, 150 episodes each; table in
+\code{report/review/reeval_v2_table.json}).
+\begin{itemize}
+\item \textbf{Deterministic reset (audit flaw F4).} The scene now depends on the episode seed alone. No conclusion
+  changes. Weight sorting on the ViperX: \code{svc} 0.43 $\to$ 0.39 placed, tray accuracy 0.96; \code{oracle_plus}
+  0.43 $\to$ 0.38 (0.96); \code{svc_h10} 0.34 $\to$ 0.28 (0.97); blind 0.17 $\to$ 0.18 (0.56). ViperX grasp: 0.46--0.55
+  for every set. UR5e + LEAP grasp: blind 0 of 3 seeds, \code{current} 0.33 $\to$ 0.34, \code{svc_basic} 0.25 $\to$
+  0.27, oracle 0.12 $\to$ 0.12.
+\item \textbf{Cold start.} From the ready pose with no scripted approach and no tare, every policy places 0 on every
+  task: the residual policies time out because the scripted plan is their base controller, and the hand policies lose
+  or never reach the object. The RL results are about the force-dependent part of a task (grip, carry, sort) on top
+  of a scripted reach. This is a scope condition of every RL claim in this report.
+\item \textbf{ViperX + LEAP grasp} (finished after \S\ref{sec:audit}). Blind 0 of 3 seeds learn; 5 of 10 force-channel
+  seeds do (oracle 2 of 3, \code{svc} 1 of 2, \code{svc_basic} 1 of 2, \code{current} 1 of 3), placing 0.45--0.62.
+  Mean placed: oracle 0.36, \code{svc} 0.28, \code{svc_basic} 0.27, \code{current} 0.15. Not force-ablated.
+\item \textbf{Hands on the force-necessary tasks.} Weight sorting with either LEAP embodiment places 0 for every set.
+  Wiping with the ViperX + LEAP learned nothing (blind, \code{current}, oracle, seeds 0--1: 0 wiped, identical rates);
+  the \code{svc} wiping runs were stopped at 6.7 of 8\,M steps with nothing wiped. Checkpoints are kept.
+\item \textbf{Cancelled.} The reward-variant and SAC chains (22 jobs, none started) were cancelled on 11-18: single
+  seeds on cells where even the oracle shows no gain cannot change a conclusion.
+\end{itemize}
+
+\subsection{Corrections to earlier sections}
+\label{sec:final:corr}
+\begin{itemize}
+\item Abstract of \code{main_v2.tex}: the main sweep is 0.914 over five seeds (Welch $p=0.014$, exact permutation
+  $p=0.004$), not 0.925 over three. Updated in the abstract of this version.
+\item \S\ref{sec:audit:xsensor} and \S\ref{sec:audit:corr}: ``the level gap is unexplained'' and ``an untested
+  confound'' are superseded by \S\ref{sec:final:controls}: the hand group explains it, suggestively.
+\item \S\ref{sec:audit:flaws}, evaluation scenes: the fix was applied and every run re-evaluated (\S\ref{sec:final:rl}).
+\item Every RL statement in this report holds on top of a scripted reach only (\S\ref{sec:final:rl}).
+\item \S\ref{sec:audit}, proposed next steps: done except the v2 estimator guards (measured, no gain, not adopted),
+  archiving the LIBERO datasets, more RL seeds, and hardware validation.
+\end{itemize}
+
+\subsection{What is left}
+\begin{itemize}
+\item \textbf{Hardware.} The estimator needs only current, joint positions and a robot model, so the ViperX 300\,s and
+  the LEAP hand are the first targets. Wave~A says the risks are current bias and load-dependent friction. A test
+  would record contact-free calibration motions, fit friction and bias, and check detection, location and weighing
+  against a scale or one F/T sensor. The LIBERO and RL policies would not transfer as they are.
+\item \textbf{Optional experiments, coded but not run:} RL seeds 3--7 on weight sorting, a second imitation
+  architecture, a force-necessary peg task, and the Wave~B severity sweep. None is needed for the claims above.
+\end{itemize}

@@ -1,0 +1,59 @@
+/export/home/kote/.conda/envs/svc/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+ep_00157.h5 {"left_jaw": {"f1": 0.0, "recall": 0.0, "false_alarm_rate": 0.0, "onset_detect_rate": 0.0}, "right_jaw": {"f1": 0.937, "precision": 0.913, "recall": 0.963, "false_alarm_rate": 0.023, "onset_detect_rate": 1.0, "ttd_ms": 64.0, "err_map_mm": 21.151, "err_mean_mm": 20.062, "geodesic_map_mm": 21.711, "force_angle_deg": 4.879, "force_mag_ratio": 0.998, "coverage_90": 0.246, "nll": 0.586}, "palm": {"f1": 0.0, "precision": 0.0, "false_alarm_rate": 0.005}}
+{
+ "residual_rmse": [
+  0.17533217371418044,
+  0.22608397774690142,
+  0.3241534334064532,
+  0.03364605031539798,
+  0.07247698483136665,
+  0.009338379892442085,
+  0.29872231274716093
+ ],
+ "left_jaw": {
+  "f1": 0.0,
+  "precision": null,
+  "recall": 0.0,
+  "false_alarm_rate": 0.0,
+  "n_contact_steps": 180.0,
+  "latency_ms": [
+   null
+  ],
+  "n_onsets": 1.0,
+  "onset_detect_rate": 0.0,
+  "ttd_ms": null
+ },
+ "right_jaw": {
+  "f1": 0.937125748502994,
+  "precision": 0.9125364431486881,
+  "recall": 0.963076923076923,
+  "false_alarm_rate": 0.02330097087378641,
+  "n_contact_steps": 650.0,
+  "latency_ms": [
+   96.0,
+   32.0
+  ],
+  "n_onsets": 2.0,
+  "onset_detect_rate": 1.0,
+  "ttd_ms": 64.0,
+  "err_map_mm": 21.1514544339923,
+  "err_mean_mm": 20.062255352189723,
+  "geodesic_map_mm": 21.711451034621327,
+  "force_angle_deg": 4.879443363327576,
+  "force_mag_ratio": 0.9977197598199479,
+  "coverage_90": 0.24600638977635783,
+  "nll": 0.5864113208561581
+ },
+ "palm": {
+  "f1": 0.0,
+  "precision": 0.0,
+  "recall": null,
+  "false_alarm_rate": 0.00496124031007752,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ }
+}

@@ -1,0 +1,948 @@
+% SVC estimator: architecture, mathematics and implementation.
+% Build: tectonic SVC_Estimator_Architecture.tex   (fig_architecture.tex must sit next to this file)
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds,shapes.geometric,decorations.pathreplacing,3d}
+\usepackage{pdflscape}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+
+\definecolor{codebg}{gray}{0.965}
+\lstset{basicstyle=\ttfamily\footnotesize, backgroundcolor=\color{codebg}, frame=single, rulecolor=\color{gray!40},
+  columns=fullflexible, keepspaces=true, showstringspaces=false, breaklines=true, numbers=left, numberstyle=\tiny\color{gray},
+  language=Python, keywordstyle=\color{blue!60!black}\bfseries, commentstyle=\color{green!40!black}\itshape,
+  literate={σ}{{$\sigma$}}1 {τ}{{$\tau$}}1 {θ}{{$\theta$}}1 {φ}{{$\phi$}}1 {λ}{{$\lambda$}}1 {Δ}{{$\Delta$}}1 {ε}{{$\epsilon$}}1 {μ}{{$\mu$}}1 {β}{{$\beta$}}1 {q̇}{{$\dot q$}}2 {²}{{$^2$}}1 {ᵀ}{{$^\top$}}1 {≈}{{$\approx$}}1 {≥}{{$\ge$}}1 {×}{{$\times$}}1 {·}{{$\cdot$}}1 {∫}{{$\int$}}1 {ṙ}{{$\dot r$}}1 {Ṁ}{{$\dot M$}}1 {Σ}{{$\Sigma$}}1 {—}{{---}}1 {–}{{--}}1 {→}{{$\to$}}1 {∈}{{$\in$}}1 {√}{{$\sqrt{}$}}1 {θ̂}{{$\hat\theta$}}1 {≲}{{$\lesssim$}}1 {±}{{$\pm$}}1}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\file}[1]{\texttt{\small\color{blue!40!black}#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tk}{\tau_{\mathrm{known}}}
+\newcommand{\tx}{\tau_{\mathrm{ext}}}
+\newcommand{\diag}{\operatorname{diag}}
+\newenvironment{inshort}{\begin{center}\begin{tikzpicture}\node[draw=blue!40,fill=blue!4,rounded corners=3pt,inner sep=7pt,text width=0.93\linewidth]\bgroup\small\textbf{In short.}~}{\egroup;\end{tikzpicture}\end{center}}
+\newenvironment{codebox}[1]{\par\noindent\textbf{\small In the code:} \file{#1}\par\smallskip}{\par}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small SVC estimator: architecture, mathematics, implementation}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\textbf{The SVC Contact Estimator}\\[4pt]\large Architecture, mathematics and implementation, from motor current to contact location}
+\author{B.Tech project, IIT Dharwad \quad\textperiodcentered\quad repository \texttt{yash/BTP}}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent This document explains, from the mathematics down to the lines of code, how the SVC (\emph{Sensorless Visible Contact}) estimator turns the three numbers a hobby servo reports (joint position $q$, velocity $\dot q$ and present current $i$) into contact information: whether a part of the robot is being touched, where on its surface, with what force, and how sure the estimator is.
+
+The pipeline has four stages. (1)~A generalised-momentum observer estimates the external joint torque without differentiating noisy encoder data. (2)~Online friction identification, by recursive least squares, removes the largest model error. (3)~A friction-cone likelihood scores every candidate surface point by how well a physically possible push there explains the residual. (4)~A surface particle filter per contact group turns those scores into a posterior over contact location, with a detection test, a Cram\'er--Rao bound and an optional camera prior. The same residual also drives a software force/torque sensor and the 11-number force channel used by the RL policies.
+
+Every equation is matched to the file and function that computes it, every constant to its value in the configuration, and the three estimator versions (v1, v2, v3) are described with what each changed and what it achieved. All results quoted are from the simulation study; nothing here has been run on hardware.
+\end{abstract}
+\newpage
+{\small\tableofcontents}
+\newpage
+
+%=====================================================================================================
+\section{Notation and conventions}
+%=====================================================================================================
+
+\begin{longtable}{@{}p{0.2\linewidth}p{0.55\linewidth}p{0.17\linewidth}@{}}
+\toprule
+Symbol & Meaning & Unit / size\\
+\midrule\endhead
+$n$ & number of \emph{reduced} joints (sensed motors). ViperX 300\,s: 6 arm joints + 1 gripper motor $=7$ & --\\
+$q,\ \dot q$ & reduced joint position and velocity, as the servo reports them (quantised, noisy) & rad, rad/s ($\R^n$)\\
+$i$ & present current reported by each servo & A ($\R^n$)\\
+$k_t$ & torque constant per joint (gripper: force per amp of the rack drive) & N\,m/A (N/A)\\
+$A$ & coupling matrix, $q_{\mathrm{full}} = A\,q$ (mimic joints, e.g.\ the two ViperX jaws) & $\R^{n_f\times n}$\\
+$M(q)$ & reduced joint-space inertia matrix of the \emph{nominal} model & $\R^{n\times n}$\\
+$b(q,\dot q)$ & bias vector $C(q,\dot q)\dot q + g(q)$ (Coriolis, centrifugal, gravity) & N\,m\\
+$\tau_{\mathrm{pass}}$ & passive joint torques of the nominal model (springs, damping), without gravity compensation & N\,m\\
+$\tau_{\mathrm{f,nom}}$ & nominal Coulomb friction, $F_c\tanh(\dot q/\epsilon)$ & N\,m\\
+$\tk$ & torque the estimator can account for: $k_t i + \tau_{\mathrm{pass}} - \tau_{\mathrm{f,nom}}$ (+ friction correction) & N\,m\\
+$\tx$ & true external joint torque caused by contact & N\,m\\
+$r,\ \hat r$ & observer residual (internal state) and its low-passed output, the estimate of $\tx$ & N\,m\\
+$K$ & observer gain (40\,s$^{-1}$) & s$^{-1}$\\
+$\Delta t$ & estimator step = servo read period (4\,ms) & s\\
+$\epsilon$ & velocity scale of the friction $\tanh$ (0.02\,rad/s) & rad/s\\
+$\sigma_j$ & residual noise standard deviation of joint $j$; $\Sigma = \diag(\sigma^2)$ & N\,m\\
+$x,\ n_x$ & candidate contact point on the robot surface and its outward unit normal (world frame) & m, --\\
+$J_p(x),\ J_r$ & translational Jacobian of the point $x$ and rotational Jacobian of its body & $\R^{3\times n}$\\
+$f$ & contact force exerted by the environment \emph{on} the robot (world frame) & N\\
+$D_x$ & matrix of the $m$ friction-cone edge directions at $x$ & $\R^{3\times m}$\\
+$\mu$ & friction coefficient assumed by the cone (0.6) & --\\
+$e(x)$ & cone-fit error: weighted squared residual left after the best admissible force at $x$ & --\\
+$e_{\mathrm{null}}$ & fit error of the ``no contact'' hypothesis, $\|\Sigma^{-1/2} r\|^2$ & --\\
+$\Delta$ & evidence gap $e_{\mathrm{null}} - \min_x e(x)$ & --\\
+$\theta_{\mathrm{det}},\ s$ & detection threshold and scale (ViperX: 16 and 4) & --\\
+$T$ & likelihood temperature (ViperX 1, LEAP and Panda 10) & --\\
+$g$ & contact group: a set of bodies with its own estimate (ViperX: left jaw, right jaw, palm) & --\\
+\bottomrule
+\end{longtable}
+
+\paragraph{Frames and signs.} Everything is expressed in the world frame. Surface normals point \emph{out} of the robot. The force $f$ is the force the environment applies \emph{to} the robot, so an admissible contact force pushes \emph{inward}: $n_x^\top f \le 0$. The external torque is $\tx = J_p(x)^\top f$.
+
+\paragraph{Timing (corrected values).} MuJoCo integrates at 2\,ms. The servo is read every \code{n\_sub}${}=\operatorname{round}(2.5)=2$ physics steps, i.e.\ every 4\,ms (250\,Hz). The estimator runs once per servo read. One RL control period is 10 servo reads, 40\,ms (25\,Hz). Older files say 200\,Hz / 20\,Hz; those labels refer to these same runs.
+
+%=====================================================================================================
+\section{The architecture at a glance}
+%=====================================================================================================
+
+\begin{inshort}
+Figure~\ref{fig:arch} (next page) is the whole estimator. Read it left to right: servo readings $\to$ nominal rigid-body model $\to$ two momentum observers with a friction learner between them $\to$ the external-torque estimate $\hat r$ $\to$ per-group localisation (cone fit, Gibbs sweeps, detection, particle filter) $\to$ per-group estimates. The green row at the bottom shows who uses the estimate: the software F/T sensor and the RL force channel (from $\hat r$ directly) and the LIBERO contact overlay (from the localisation output).
+\end{inshort}
+
+The estimator is a \textbf{pure function of the streams $(q,\dot q, i)$ and of the robot's own model file}. It never sees the simulated scene, the objects, or the true contact. This is enforced in code: \code{NominalDynamics} builds its MuJoCo model from the robot-only MJCF (\code{load\_robot\_model}) with self-contact disabled, so model error and the absence of object knowledge are the same as they would be on hardware.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lX l@{}}
+\toprule
+Stage & What it computes & File\\
+\midrule
+0. Sensors & quantised, noisy $q,\dot q,i$ from the simulated Dynamixel & \file{svc/sim/current.py}\\
+1. Nominal dynamics & $M$, $b$, $\tau_{\mathrm{pass}}$, $\tau_{\mathrm{f,nom}}$, point Jacobians & \file{svc/estimator/dynamics.py}\\
+2. Momentum observer & $\hat r\approx\tx$, no accelerations needed & \file{svc/estimator/observer.py}\\
+3. Friction ID & per-joint RLS of the friction (and in v3 bias) error & \file{svc/estimator/friction.py}\\
+4. Noise model & $\sigma_j$, blended between still and moving & \file{svc\_estimator.py}\\
+5. Surface model & sampled surface, normals, kNN graph, anchors & \file{svc/robots/surface.py}\\
+6. Cone likelihood & $e(x)$, $f(x)$, $\tau(x)$ for all candidates & \file{svc/estimator/likelihood.py}\\
+7. Detection + groups & gap $\Delta$, $P(\text{contact})$, Gibbs sweeps & \file{svc\_estimator.py}\\
+8. Particle filter & posterior over location per group & \file{svc/estimator/particle\_filter.py}\\
+9. CRLB & best achievable location covariance & \file{svc/observability/fisher.py}\\
+10. Consumers & software F/T, RL channel, LIBERO overlay & \file{wrench.py}, \file{svc/rl/svc\_channel.py}\\
+\bottomrule
+\end{tabularx}
+\caption{The stages of Figure~\ref{fig:arch} and where each lives. \file{svc\_estimator.py} is \file{svc/estimator/svc\_estimator.py} (v1); v2 and v3 subclass it in \file{svc\_estimator\_v2.py} and \file{svc\_estimator\_v3.py}.}
+\label{tab:stages}
+\end{table}
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\resizebox{\linewidth}{!}{\input{fig_architecture.tex}}
+\caption{\textbf{Architecture of the SVC estimator.} One pass of this graph runs for every servo read (4\,ms). Teal: what the servo bus delivers. Blue: the nominal rigid-body model. Orange: the momentum observers and the friction learner between them; the \emph{raw} observer exists only to give the learner a residual that is not already corrected by its own output. Red: the external-torque estimate $\hat r$ and the per-group outputs. Violet: localisation, run independently for each contact group but coupled through the Gibbs sweeps. Grey: offline preparation (noise calibration, surface sampling) and optional inputs (depth-camera prior, learned prior; both dashed). Green: consumers. The RL channel uses $\hat r$ directly; it does not need the particle filter, because in a grasp the contact is where the object is held.}
+\label{fig:arch}
+\end{figure}
+\end{landscape}
+
+\subsection{One estimator step in pseudo-code}
+
+\begin{lstlisting}[language=Python, numbers=none]
+def step(q, qd, i):                                   # SVCEstimator.step, every 4 ms
+    dyn.update(q, qd)                                 # M, b, tau_pass, tau_f_nom (nominal MJCF)
+    tau_known = kt*i + dyn.passive - dyn.friction
+    r_raw = raw_observer.step(M, qd, tau_known, b)    # uncorrected residual
+    friction.update(qd, r_raw, free=no_group_in_contact, q=q)   # RLS (v2: gated, v3: + bias)
+    tau_known += friction.correction(qd)              # phi(qd)^T theta_hat
+    sigma = blend(sigma_move, sigma_still, |qd|)
+    r_hat = observer.step(M, qd, tau_known, b)        # K = 40/s, then 25 ms low-pass
+    for pf in filters: pf.predict()                   # random walk on the surface graph
+    cand = {g: particles_g + anchors_g for g in groups}   # points, normals, Jacobians
+    order = groups sorted by best single-group fit to r_hat
+    for sweep in range(2):                            # Gibbs: share r_hat between groups
+        for g in order:
+            r_g = r_hat - sum(contrib[h] for h != g)
+            fit = cone_fit(r_g, cand[g], sigma)        # e(x), f(x), tau(x) for every candidate
+            gap = |r_g/sigma|^2 - min(fit.err);  P_inst = hill(gap)
+            contrib[g] = fit.tau[argmin] if P_inst > 0.5 else 0
+            if last sweep: update_group(g)            # EMA of P, PF weights, MAP, force, CRLB
+\end{lstlisting}
+
+%=====================================================================================================
+\section{Stage 0: what the estimator is given (the simulated servo)}
+%=====================================================================================================
+
+\begin{inshort}
+The estimator only ever sees what a Dynamixel bus would return. The servo model converts the torque the motor really produced into a current, adds the servo's imperfections, and rounds it to the register step. All the difficulty of the problem starts here: a 1\,N push is a few dozen register steps on a big joint and less than one step on a small one.
+\end{inshort}
+
+\subsection{Current model}
+Let $\tau_m$ be the torque the motor actually produced in the simulator: MuJoCo's actuator force on each joint plus any gravity compensation MuJoCo applies through passive forces on the motor's behalf, reduced to the servo joints, $\tau_m = A^\top(\tau_{\mathrm{act}} + \tau_{\mathrm{gc}})$. The reported reading is
+\begin{align}
+i^{\mathrm{true}} &= \frac{\tau_m}{k_t^{\mathrm{true}}(t)}, \qquad k_t^{\mathrm{true}}(t) = k_t^{\mathrm{true}}\Big(1 - \kappa\,\frac{t}{60}\Big) \quad(\text{optional drift } \kappa) \label{eq:itrue}\\
+i &= \operatorname{round}\!\Big(\frac{i^{\mathrm{true}} + b_i(t) + \eta}{\ell}\Big)\,\ell, \qquad \eta\sim\mathcal N(0,\sigma_i^2), \label{eq:iread}
+\end{align}
+with register step $\ell = 2.69$\,mA, noise $\sigma_i = 5$\,mA (times the episode's random noise scale, 0.5--2), and $k_t^{\mathrm{true}}$ drawn per episode at 0.9--1.1 of the nominal value. Encoders are quantised at $2\pi/4096$\,rad; velocity gets Gaussian noise (0.01\,rad/s) and is rounded to 0.229\,rpm ($\approx 0.024$\,rad/s).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ViperX joint & Servo & $k_t$ & one register step & noise $1\sigma$\\
+\midrule
+waist, shoulder, elbow & XM540-W270 & 2.4\,N\,m/A & 6.5\,mN\,m & 12\,mN\,m\\
+forearm roll, wrist angle, wrist rotate & XM430-W350 & 1.8\,N\,m/A & 4.8\,mN\,m & 9\,mN\,m\\
+gripper (rack, 0.02\,m pinion) & XM430-W350 & 90\,N/A & 0.24\,N & 0.45\,N\\
+\bottomrule
+\end{tabular}
+\caption{Servo constants (\file{configs/robot/vx300s.yaml}). A 1\,N push 25\,cm from the elbow is 0.25\,N\,m, about 38 register steps.}
+\end{table}
+
+\subsection{Optional real-servo effects (\code{RealismConfig})}
+All are off by default, so the standard episodes are reproduced bit for bit; they were switched on only in the robustness waves A, B and C. In the order \code{ServoSensors.read} applies them:
+\begin{enumerate}[nosep]
+\item $k_t$ drift (winding heats): eq.~\eqref{eq:itrue}.
+\item Current lag: $i^{\mathrm{f}}_k = i^{\mathrm{f}}_{k-1} + \alpha_\ell(i^{\mathrm{true}}_k - i^{\mathrm{f}}_{k-1})$, $\alpha_\ell = \Delta t/(\tau_\ell+\Delta t)$.
+\item Hall-sensor bias $b_i$: constant per joint, $\mathcal N(0,\sigma_b^2)$, plus a random walk $b_i \mathrel{+}= \mathcal N(0, w^2\Delta t)$.
+\item Gear backlash: after the motor torque changes sign (with $|\tau_m|>0.05$\,N\,m), the current reads 0 for \code{backlash\_ms}.
+\item Servo PID hunting: $i \mathrel{+}= a\sin(2\pi f_h t + \varphi_j)$, $f_h = 8$\,Hz, random phase per joint.
+\item Noise, bias and rounding: eq.~\eqref{eq:iread}. Encoder zero offsets are added to $q$ before rounding.
+\item Stale packets: with probability $p$ the host receives the previous packet while the motor keeps acting.
+\end{enumerate}
+Load-dependent friction, warm-up friction and the gripper effort limit act on the simulated robot itself (\file{svc/sim/probe.py}), not on the sensor.
+
+\begin{codebox}{svc/sim/current.py, ServoSensors.read (lines 59--89)}
+\end{codebox}
+\begin{lstlisting}[firstnumber=79]
+        i = i_true + self.bias + self.rng.normal(0, self.i_std, tau_m.shape)
+        i = np.round(i / self.i_lsb) * self.i_lsb
+        q = np.round((self.idx.q(data) + self.q_off) / self.q_lsb) * self.q_lsb
+        qd = self.idx.qd(data) + self.rng.normal(0, self.qd_std, tau_m.shape)
+        qd = np.round(qd / self.qd_lsb) * self.qd_lsb
+\end{lstlisting}
+
+%=====================================================================================================
+\section{Stage 1: the nominal rigid-body model}
+%=====================================================================================================
+
+\subsection{Equation of motion}
+For the true robot in reduced coordinates,
+\begin{equation}
+M(q)\ddot q + C(q,\dot q)\dot q + g(q) \;=\; \tau_m + \tau_{\mathrm{pass}} - \tau_{\mathrm{fric}}(\dot q) + \tx. \label{eq:eom}
+\end{equation}
+The estimator knows only the \emph{nominal} $M$, $C\dot q + g$, $\tau_{\mathrm{pass}}$ and $\tau_{\mathrm{f,nom}}$ from the MJCF. Domain randomisation makes the true robot differ: Coulomb friction 0.5--2$\times$, viscous damping 0.7--1.3$\times$, masses and inertias $\pm10\%$, $k_t$ $\pm10\%$.
+
+\subsection{Reduced coordinates}
+Some joints are not independent: one Dynamixel drives both ViperX jaws, with \code{right\_finger} $= -1\times$\code{left\_finger}. With $q_{\mathrm{full}} = A q$ (built by \code{RobotSpec.coupling\_matrix}), virtual work gives the reduced quantities
+\begin{equation}
+M = A^\top M_{\mathrm{full}} A, \qquad b = A^\top b_{\mathrm{full}}, \qquad \tau = A^\top \tau_{\mathrm{full}}, \qquad J_{\mathrm{red}} = J_{\mathrm{full}} A .
+\end{equation}
+For the gripper this means: if each jaw is squeezed by a force $F$, the reduced generalised force is $F\cdot 1 + (-F)\cdot(-1) = 2F$. That is why the grip force per jaw is $|\hat r_{\mathrm{grip}}|/2$ (Section~\ref{sec:consumers}).
+
+\subsection{Gravity compensation belongs to the motor}
+MuJoCo can route gravity compensation through \code{qfrc\_passive}. On hardware, the servo supplies that torque, so it is part of the motor torque and of the current, not a passive force. \code{passive\_gravcomp} removes it from $\tau_{\mathrm{pass}}$ in the estimator and adds it to $\tau_m$ in the sensor model, so both sides agree.
+
+\subsection{Nominal friction}
+The MJCF's \code{frictionloss} $F_c$ is modelled as a smooth Coulomb term
+\begin{equation}
+\tau_{\mathrm{f,nom}} = A^\top\big(F_c \odot \tanh(A\dot q/\epsilon)\big), \qquad \epsilon = 0.02\ \mathrm{rad/s}.
+\end{equation}
+
+\subsection{Point Jacobians}
+For a point $x$ rigidly attached to a body with origin $o$, translational Jacobian $J_p(o)$ and rotational Jacobian $J_r$, the velocity of $x$ is $\dot x = J_p(o)\dot q + \omega\times(x-o)$ with $\omega = J_r\dot q$. Since $\omega\times(x-o) = -[x-o]_\times\,\omega$,
+\begin{equation}
+\boxed{J_p(x) = J_p(o) - [x-o]_\times J_r}\qquad [v]_\times = \begin{pmatrix}0&-v_3&v_2\\ v_3&0&-v_1\\ -v_2&v_1&0\end{pmatrix}. \label{eq:pointjac}
+\end{equation}
+One \code{mj\_jacBody} call per body (cached for the step) then gives the Jacobians of all the hundreds of candidate points on that body by eq.~\eqref{eq:pointjac}, batched with \code{skew}. This is what makes it cheap to score every particle every 4\,ms.
+
+\begin{codebox}{svc/estimator/dynamics.py, NominalDynamics.update and point\_jacobians}
+\end{codebox}
+\begin{lstlisting}[firstnumber=56]
+    def update(self, q: np.ndarray, qd: np.ndarray) -> None:
+        m, d, ix = self.model, self.data, self.idx
+        ix.set_state(d, q, qd)
+        mujoco.mj_fwdPosition(m, d)
+        mujoco.mj_fwdVelocity(m, d)
+        _full_mass(m, d, self._Mfull)
+        A = ix.A
+        self.M = A.T @ self._Mfull[np.ix_(ix.dofs, ix.dofs)] @ A
+        self.bias = ix.reduce(d.qfrc_bias)                       # C(q,qd) qd + g(q)
+        self.passive = ix.reduce(d.qfrc_passive - passive_gravcomp(m, d))
+        qd_full = A @ qd
+        self.friction = A.T @ (m.dof_frictionloss[ix.dofs] * np.tanh(qd_full / self.vel_eps))
+\end{lstlisting}
+
+%=====================================================================================================
+\section{Stage 2: the generalised-momentum observer}
+\label{sec:observer}
+%=====================================================================================================
+
+\begin{inshort}
+We want $\tx$ but cannot compute it from eq.~\eqref{eq:eom} directly: that needs $\ddot q$, and differentiating a quantised encoder twice amplifies its noise enormously. The momentum observer watches the generalised momentum $p = M\dot q$ instead, which needs only $\dot q$. Its output follows the external torque through a first-order low-pass with time constant $1/K = 25$\,ms.
+\end{inshort}
+
+\subsection{Derivation}
+Define $p = M(q)\dot q$. Differentiating and using eq.~\eqref{eq:eom},
+\begin{equation}
+\dot p = \dot M\dot q + M\ddot q = \underbrace{\tau_m + \tau_{\mathrm{pass}} - \tau_{\mathrm{fric}}}_{\approx\,\tk} + \dot M\dot q - b + \tx. \label{eq:pdot}
+\end{equation}
+Everything on the right except $\tx$ is known (approximately). The observer integrates the known part and compares it with the measured change in momentum:
+\begin{equation}
+\boxed{\,r(t) = K\Big(p(t) - p(0) - \int_0^t \big(\tk + \dot M\dot q - b + r\big)\,ds\Big)\,} \label{eq:observer}
+\end{equation}
+Differentiate eq.~\eqref{eq:observer} and substitute eq.~\eqref{eq:pdot}:
+\begin{equation}
+\dot r = K\big(\dot p - \tk - \dot M\dot q + b - r\big) = K(\tx - r) \quad\Longrightarrow\quad r(s) = \frac{K}{s+K}\,\tx(s). \label{eq:firstorder}
+\end{equation}
+So $r$ is a first-order low-pass of the external torque with unit DC gain and time constant $1/K$. Each joint is decoupled: the same $K$ filters each component independently, regardless of the inertia coupling.
+
+\paragraph{Why $\dot M\dot q - b$ and not $C^\top\dot q - g$.} The textbook form (De Luca; Haddadin, De Luca and Albu-Sch\"affer 2017) writes the integrand as $\tau + C^\top\dot q - g$, which relies on $\dot M = C + C^\top$. The code uses $\dot M\dot q - b = \dot M\dot q - C\dot q - g$. That is the same thing when that identity holds, but it is \emph{exact for any} factorisation of the Coriolis terms, because it is just eq.~\eqref{eq:pdot} rearranged. It needs only $M(q)$ and the bias vector $b$, which MuJoCo provides directly (\code{mj\_fullM}, \code{qfrc\_bias}). $\dot M\dot q$ is a backward difference: $(M_k - M_{k-1})\dot q_k/\Delta t$.
+
+\subsection{What the residual really contains}
+With the nominal model, $\tk$ differs from the true right-hand side. Writing out every error,
+\begin{equation}
+r \approx \frac{K}{s+K}\Big[\tx + \underbrace{\Big(\tfrac{k_t}{k_t^{\mathrm{true}}}-1\Big)\tau_m}_{k_t\ \text{error}} + \underbrace{k_t b_i}_{\text{current bias}} + \underbrace{k_t \eta}_{\text{noise}} + \underbrace{\tau_{\mathrm{f,nom}} - \tau_{\mathrm{fric}}}_{\text{friction error}} - \underbrace{(\Delta M\ddot q + \Delta b)}_{\text{inertia, gravity error}}\Big]. \label{eq:disturbance}
+\end{equation}
+This single equation explains most of the project's robustness results. Errors that are fast and zero-mean (noise, quantisation, PID hunting) are filtered by $K/(s+K)$. Errors that are slow and look like a constant torque (friction error, current bias, $k_t$ drift, load-dependent friction) pass the low-pass unchanged and look exactly like a contact. That is why Stage 3 exists, and why Waves A and B found bias and load-dependent friction to be the harmful errors.
+
+\subsection{Discrete implementation}
+With $\Delta t = 4$\,ms and step index $k$:
+\begin{align}
+I_k &= I_{k-1} + \big(\tau_{\mathrm{known},k} + \dot M_k\dot q_k - b_k + r_{k-1}\big)\Delta t, \qquad I_0 = 0,\\
+r_k &= K\big(M_k\dot q_k - p_0 - I_k\big),\\
+\hat r_k &= \hat r_{k-1} + \alpha\,(r_k - \hat r_{k-1}), \qquad \alpha = \frac{\Delta t}{\tau_f + \Delta t} = \frac{4}{29} \approx 0.138.
+\end{align}
+Subtracting consecutive steps gives $r_k = (1-K\Delta t)\,r_{k-1} + K(\Delta p_k - (\dots)\Delta t)$: a discrete pole at $1 - K\Delta t = 0.84$, stable for $K\Delta t < 2$.
+
+\subsection{Why a second low-pass, and what it costs}
+$r$ contains the term $K M\dot q$ directly, so velocity noise reaches it scaled by $KM$. With the Dynamixel velocity step of 0.024\,rad/s this is up to about 4\,N\,m on a Panda base joint (code comment in \file{observer.py}). The extra first-order filter with $\tau_f = 25$\,ms (\code{filter\_tau}) suppresses it, making the observer second order:
+\begin{equation}
+\hat r(s) = \frac{K}{s+K}\cdot\frac{1}{\tau_f s + 1}\;\tx(s).
+\end{equation}
+Both poles sit at 40\,rad/s (6.4\,Hz). Two equal poles $\omega_0$ have their $-3$\,dB point at $\omega_0\sqrt{\sqrt2 - 1} \approx 0.64\,\omega_0$, so the cascade's bandwidth is about 26\,rad/s ($\approx 4$\,Hz). Its step response is $1 - (1 + t/\tau)e^{-t/\tau}$ with $\tau = 25$\,ms: 26\% after 25\,ms, 59\% after 50\,ms, 80\% after 75\,ms. The \emph{detection} latency is shorter than this rise time because detection needs only to cross a threshold: on the test episodes it was 12\,ms for impacts and 32\,ms for slow presses. The LEAP hand uses $\tau_f = 0$: its light fingers have little velocity noise, so the filter would only add lag.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\sffamily\small, >={Stealth[length=2mm]}, blk/.style={draw, rounded corners=2pt, minimum height=8mm, inner sep=4pt, fill=orange!8}, sum/.style={circle,draw,inner sep=0pt,minimum size=5mm}]
+\node[blk] (tk) at (0,0) {$\tk + \dot M\dot q - b$};
+\node[sum] (s1) at (3,0) {$+$};
+\node[blk] (int) at (4.6,0) {$\displaystyle\int dt$};
+\node[sum] (s2) at (6.4,0) {$+$};
+\node[blk] (gain) at (7.9,0) {$K$};
+\node[blk] (lp) at (10.3,0) {$\dfrac{1}{\tau_f s+1}$};
+\node (out) at (12.4,0) {$\hat r$};
+\node[blk, fill=blue!6] (p) at (6.4,1.5) {$p(t)-p(0),\quad p = M(q)\dot q$};
+\draw[->] (tk) -- (s1);
+\draw[->] (s1) -- (int);
+\draw[->] (int) -- node[above,pos=0.45]{$-$} (s2);
+\draw[->] (p) -- node[right,pos=0.7]{$+$} (s2);
+\draw[->] (s2) -- (gain);
+\draw[->] (gain) -- node[above]{$r$} (lp);
+\draw[->] (lp) -- (out);
+\draw[->] (9.05,0) -- (9.05,-1.1) -| node[below,pos=0.25]{feedback of $r$} (s1);
+\end{tikzpicture}
+\caption{Signal flow of the momentum observer (\file{svc/estimator/observer.py}). The feedback of $r$ into the integral is what turns the plain momentum difference into the first-order filter of eq.~\eqref{eq:firstorder}.}
+\end{figure}
+
+\begin{codebox}{svc/estimator/observer.py, MomentumObserver.step}
+\end{codebox}
+\begin{lstlisting}[firstnumber=34]
+    def step(self, M, qd, tau_known, bias):
+        Mdot_qd = (M - self.M_prev) @ qd / self.dt
+        self.integral += (tau_known + Mdot_qd - bias + self.r) * self.dt
+        self.r = self.K * (M @ qd - self.p0 - self.integral)
+        self.M_prev = M.copy()
+        self.out = self.out + self.alpha * (self.r - self.out)
+        return self.out
+\end{lstlisting}
+\code{reset} sets $p_0 = M(q_0)\dot q_0$ at the start of the episode, so $r$ starts at zero.
+
+%=====================================================================================================
+\section{Stage 3: online friction identification}
+\label{sec:friction}
+%=====================================================================================================
+
+\begin{inshort}
+Gear friction is the largest error in eq.~\eqref{eq:disturbance} (about 0.9\,N\,m on the ViperX elbow) and it is randomised 0.5--2$\times$. While a joint is moving and nothing is touching, the leftover residual is friction error, and it has a known shape in $\dot q$. A per-joint recursive least-squares fit learns it online, and the fitted friction is added back to $\tk$ so that it no longer appears as a phantom contact.
+\end{inshort}
+
+\subsection{Model}
+On joint $j$, the difference between true and nominal friction is modelled as
+\begin{equation}
+d_j = -\Delta f_{c,j}\tanh(\dot q_j/\epsilon) - \Delta b_j\,\dot q_j = \phi_j^\top\theta_j, \qquad \phi_j = \big[-\tanh(\dot q_j/\epsilon),\ -\dot q_j\big]^\top,\quad \theta_j = [\Delta f_{c,j},\ \Delta b_j]^\top. \label{eq:fricmodel}
+\end{equation}
+The sign convention makes $\theta>0$ mean ``more friction than the model thinks''. Adding the correction $\phi_j^\top\hat\theta_j$ to $\tk$ cancels $d_j$ in eq.~\eqref{eq:disturbance}.
+
+\subsection{Why a second (raw) observer}
+If the learner were fed the \emph{corrected} residual, it would see only what is left after its own correction and would learn an increment, not the friction error itself; the loop could also chase its own output. The estimator therefore runs a second, identical observer without the correction, the \emph{raw observer}. On contact-free steps its residual is $r_{\mathrm{raw}} \approx \frac{K}{s+K}[\phi^\top\theta]$. The raw observer has no output filter: it is first order.
+
+\subsection{Matching the filter}
+$r_{\mathrm{raw}}$ is a low-passed version of $\phi^\top\theta$, so the regressor gets the \emph{same} discrete low-pass before it is used:
+\begin{equation}
+\phi_{f,k} = \phi_{f,k-1} + K\Delta t\,(\phi_k - \phi_{f,k-1}), \qquad K\Delta t = 0.16.
+\end{equation}
+This has the same pole $1-K\Delta t$ as the observer, so $r_{\mathrm{raw}} \approx \phi_f^\top\theta$ holds sample by sample, with no lag between regressor and target. Without it the fit would be biased whenever the velocity changes.
+
+\subsection{Recursive least squares with forgetting}
+Per joint, minimise the exponentially weighted cost
+\begin{equation}
+\mathcal J_k(\theta) = \sum_{t\le k}\lambda^{k-t}\big(r_{\mathrm{raw},t} - \phi_{f,t}^\top\theta\big)^2 + \lambda^k\,\theta^\top P_0^{-1}\theta .
+\end{equation}
+Its exact recursive minimiser is
+\begin{align}
+g_k &= \frac{P_{k-1}\phi_{f,k}}{\lambda + \phi_{f,k}^\top P_{k-1}\phi_{f,k}} &&\text{(gain)}\\
+\hat\theta_k &= \hat\theta_{k-1} + g_k\big(r_{\mathrm{raw},k} - \phi_{f,k}^\top\hat\theta_{k-1}\big) &&\text{(innovation update)}\\
+P_k &= \big(P_{k-1} - g_k\,\phi_{f,k}^\top P_{k-1}\big)/\lambda &&\text{(covariance)}
+\end{align}
+with $\lambda = 0.9995$ (\code{friction\_forget}) and $P_0 = I$ (prior std 1\,N\,m on each parameter). The effective memory is $1/(1-\lambda) = 2000$ steps $= 8$\,s at 250\,Hz, long enough to average noise and short enough to follow friction that drifts as the gearbox warms (Wave C: warm-up friction did not hurt).
+
+\subsection{When an update is allowed}
+A joint's update runs only if \emph{all} hold:
+\begin{enumerate}[nosep]
+\item \textbf{No contact.} In v1, ``free'' means every group's smoothed $P(\text{contact}) < 0.2$ (or the caller says so: the RL environment passes its own flag, the calibration passes the ground-truth mask).
+\item \textbf{Sliding.} $|\dot q_j| > 2\epsilon = 0.04$\,rad/s. Inside the stiction band static friction can be anywhere in $\pm f_s$ and is not identifiable; those steps are covered by the larger $\sigma_{\mathrm{still}}$ instead (Section~\ref{sec:noise}).
+\item \textbf{Away from limits.} More than 0.005\,rad from either joint limit: the limit's constraint torque is not in the model and would be learnt as friction (the ViperX gripper spends about 7\% of its free motion against a stop).
+\item \textbf{Not excluded.} The ViperX gripper is excluded (\code{friction\_id\_exclude: [left\_finger]}): it has too little free motion, and identifying it raised its $\sigma$.
+\end{enumerate}
+The filtered regressor $\phi_f$ is updated on every step regardless, so it stays in phase with the observer. The correction $\phi(\dot q)^\top\hat\theta$ uses the \emph{unfiltered} regressor, since it is added to $\tk$ before the main observer filters it.
+
+On test episodes the learnt elbow Coulomb correction correlates 0.98 with the true randomised value.
+
+\begin{codebox}{svc/estimator/friction.py, FrictionID.update}
+\end{codebox}
+\begin{lstlisting}[firstnumber=43]
+    def update(self, qd, r_raw, free, q=None):
+        phi = self.regressor(qd)
+        self.phi_f += self.K * self.dt * (phi - self.phi_f)
+        if not free:
+            return
+        ok = self.mask & (np.abs(qd) > self.min_speed * self.eps)
+        if q is not None and self.ranges is not None:
+            ok &= (q > self.ranges[:, 0] + self.limit_margin) & (q < self.ranges[:, 1] - self.limit_margin)
+        for j in np.flatnonzero(ok):
+            x, P = self.phi_f[j], self.P[j]
+            Px = P @ x
+            g = Px / (self.forget + x @ Px)
+            self.theta[j] += g * (r_raw[j] - x @ self.theta[j])
+            self.P[j] = (P - np.outer(g, Px)) / self.forget
+\end{lstlisting}
+
+\subsection{v2: the innovation gate}
+\label{sec:v2gate}
+The v1 contact flag lags the residual (it is an EMA, and a contact too weak to be detected never raises it). On those steps a contact torque would be fitted as friction and then subtracted from every later residual, hiding the contact. v2 tests each joint's innovation against the variance the RLS itself predicts:
+\begin{equation}
+\nu_j = r_{\mathrm{raw},j} - \phi_{f,j}^\top\hat\theta_j, \qquad S_j = \sigma_j^2 + \phi_{f,j}^\top P_j\,\phi_{f,j}, \qquad \text{skip joint } j \text{ if } \nu_j^2 > \gamma^2 S_j,\ \gamma = 4.
+\end{equation}
+While $\hat\theta$ is uncertain, $S_j$ is large and the initial friction error is learnt as before; once it has converged, $S_j\to\sigma_j^2$ and a residual more than $4\sigma$ above what friction can explain is left alone. Friction drifts slowly; a contact does not.
+
+\subsection{v3: a bias column}
+\label{sec:v3}
+Wave A and Wave B showed that a constant Hall-sensor offset $b_{i,j}$ is the estimator's weak spot: by eq.~\eqref{eq:disturbance} it adds $k_{t,j}b_{i,j}$ to the residual, and the regressor~\eqref{eq:fricmodel} has no constant column to absorb it. v3 (\code{FrictionBiasID}) appends one:
+\begin{equation}
+d_j = -\Delta f_{c,j}\tanh(\dot q_j/\epsilon) - \Delta b_j\dot q_j + \beta_j, \qquad \phi_j = [-\tanh(\dot q_j/\epsilon),\ -\dot q_j,\ 1]^\top, \qquad P_0 = \diag(1,1,0.5^2).
+\end{equation}
+It uses the same RLS, the same gates and the same forgetting, so a slow random walk of the bias is tracked. Its limitation follows from the gates: $\beta_j$ is learnt only on contact-free \emph{moving} steps, and a bias the size of a contact force cannot be told apart from a long contact in the steps the estimator believes are free. The result (Section~\ref{sec:versions}) was a small gain only.
+
+%=====================================================================================================
+\section{Stage 4: the noise model}
+\label{sec:noise}
+%=====================================================================================================
+
+\begin{inshort}
+Even with no contact the residual is never zero. Every later stage needs to know how large a residual is ``just noise'' on each joint. This is calibrated offline, separately for moving and stationary joints, and blended online by speed.
+\end{inshort}
+
+\paragraph{Calibration} (\code{calibrate\_sigma\_split}, \file{scripts/calibrate\_sigma.py}). On contact-free steps of calibration episodes 0--49 (ground-truth mask), the residual of each joint gives
+\begin{equation}
+\sigma_j = \operatorname{std}(r_j) + |\operatorname{mean}(r_j)| \qquad(\text{floor } 10^{-3}),
+\end{equation}
+computed separately over steps where the joint moves ($|\dot q_j| > 2\epsilon$) and where it is still ($|\dot q_j| < \epsilon$); a class with fewer than 50 samples falls back to all steps, and $\sigma_{\mathrm{still}} \ge \sigma_{\mathrm{move}}$ is enforced. Adding $|$mean$|$ makes $\sigma$ cover a systematic offset as well as the spread, so a constant model error does not turn into confident false alarms.
+
+\paragraph{Online blend.}
+\begin{equation}
+w_j = \tanh\!\big(|\dot q_j|/2\epsilon\big), \qquad \sigma_j = w_j\,\sigma_{\mathrm{move},j} + (1-w_j)\,\sigma_{\mathrm{still},j}, \qquad \Sigma = \diag(\sigma^2).
+\end{equation}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ViperX joint & waist & shoulder & elbow & forearm roll & wrist angle & wrist rotate & gripper\\
+\midrule
+$\sigma_{\mathrm{move}}$ & 0.112 & 0.244 & 0.349 & 0.061 & 0.063 & 0.051 & 0.328\\
+$\sigma_{\mathrm{still}}$ & 0.144 & 0.244 & 0.520 & 0.061 & 0.063 & 0.051 & 0.328\\
+\bottomrule
+\end{tabular}
+\caption{Calibrated residual noise (\file{data/calib/vx300s.yaml}, 99\,102 contact-free steps). Units N\,m; gripper N. The elbow is the noisiest joint, and it is noisier when still (stiction).}
+\end{table}
+
+Compare with the current noise alone, 12\,mN\,m on the elbow: the calibrated $\sigma$ is about 30 times larger. \textbf{Model error, not sensor noise, sets the floor} of what can be detected. A 1\,N push 25\,cm from the elbow (0.25\,N\,m) is below one elbow $\sigma$; it is detectable only because it also loads other joints.
+
+%=====================================================================================================
+\section{Stage 5: the surface model}
+%=====================================================================================================
+
+\begin{inshort}
+A contact can only happen on the robot's collision surface. That surface is sampled once, densely and uniformly by area, for each contact group; the particles of Stage 8 live on these samples, and ``move a little along the surface'' becomes a hop on a nearest-neighbour graph.
+\end{inshort}
+
+\code{build\_surface} (\file{svc/robots/surface.py}) does, for each group (ViperX: left jaw, right jaw, palm = gripper link + prop link):
+\begin{enumerate}[nosep]
+\item Collect the collision geoms of the group's bodies. Meshes are replaced by their \textbf{convex hull}, because that is the surface MuJoCo actually collides with.
+\item Sample $3N$ points uniformly by area (\code{trimesh.sample.sample\_surface}), with face normals as outward normals.
+\item Remove samples buried more than 0.5\,mm inside another primitive of the same body (overlapping shapes).
+\item Thin to $N$ points (\code{surface\_points}: 1500 on the ViperX, 1200 on the LEAP hand).
+\item Build a $k=8$ nearest-neighbour graph in the world frame at the home pose, so neighbours may cross body boundaries (finger joints).
+\item Choose 64 \textbf{anchors} by farthest-point sampling, and record each sample's nearest anchor.
+\end{enumerate}
+Points and normals are stored in the owning body's frame; \code{to\_world} maps them with the body's current rotation and position: $x = R_b\,x^{b} + p_b$, $n = R_b\,n^b$. Graph-geodesic distances (Dijkstra on the kNN graph) are used only for scoring.
+
+%=====================================================================================================
+\section{Stage 6: the friction-cone likelihood}
+\label{sec:cone}
+%=====================================================================================================
+
+\begin{inshort}
+For each candidate point $x$, ask: what is the best force the environment could physically apply at $x$ (pushing, not pulling, within friction) to explain the measured residual, and how much of the residual is still unexplained? That leftover, $e(x)$, is a misfit; $\exp(-e/2T)$ is the likelihood of a contact at $x$.
+\end{inshort}
+
+\subsection{Why constrain the force}
+A point contact produces $\tx = J_p(x)^\top f$. If $f\in\R^3$ were free, any point whose $J_p(x)^\top$ has rank 3 could fit any 3-dimensional part of the residual, and many points would explain it equally well. Physics rules most of them out: the environment can push but not pull, and the tangential force is limited by friction. This \textbf{friction cone} is what makes location identifiable from joint torques.
+
+\subsection{Linearised cone}
+With tangents $t_1, t_2$ orthogonal to $n_x$ (\code{tangent\_basis}: $t_1 = n\times a / \|n\times a\|$ for a helper axis $a$, $t_2 = n\times t_1$), the cone of admissible forces $\{f : \|f_t\| \le \mu f_n,\ f_n = -n^\top f \ge 0\}$ is approximated by $m=6$ edges
+\begin{equation}
+d_k = \frac{-n_x + \mu\,(t_1\cos\vartheta_k + t_2\sin\vartheta_k)}{\|\cdot\|}, \qquad \vartheta_k = \frac{2\pi k}{m},\quad k = 0,\dots,m-1, \qquad D_x = [d_0,\dots,d_{m-1}],
+\end{equation}
+and any admissible force is $f = D_x\lambda$ with $\lambda\ge0$. With $\mu = 0.6$ the cone half-angle is $\arctan 0.6 = 31^\circ$. The edges lie on the true cone, so the hexagonal cone is inscribed in it; its smallest radius is $\cos 30^\circ = 0.87$ of the true one (effective $\mu \ge 0.52$ in the worst direction).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\sffamily\small, >={Stealth[length=2mm]}]
+% side view
+\fill[gray!15] (-3,-0.9) rectangle (3,0);
+\draw[thick] (-3,0) -- (3,0);
+\node[gray!60!black] at (-2.0,-0.45) {robot (inside)};
+\node[gray!60!black, anchor=west] at (-3.4,2.2) {environment (outside)};
+\fill[red!8] (0,0) -- (-1.5,2.5) -- (1.5,2.5) -- cycle;
+\draw[red!60!black] (0,0) -- (-1.5,2.5);
+\draw[red!60!black] (0,0) -- (1.5,2.5);
+\draw[->, thick, blue!60!black] (0,0) -- (0,2.3) node[above] {$n_x$};
+\draw (0,0.9) arc (90:59:0.9); \node[anchor=west] at (0.55,0.72) {\scriptsize $\arctan\mu$};
+\draw[->, very thick, green!40!black] (1.05,2.2) -- (0.07,0.12);
+\node[green!40!black, align=left, anchor=west] at (1.6,1.7) {admissible force $f$:\\ comes from inside the cone,\\ pushes into the robot};
+\draw[->, very thick, red!70!black] (-0.1,0.12) -- (-1.9,1.2);
+\node[red!70!black, anchor=east] at (-1.95,1.25) {pulling};
+\node at (0,-1.3) {\textbf{side view}};
+% top view: inscribed hexagon
+\begin{scope}[xshift=7.2cm, yshift=1.0cm]
+\draw[red!60!black, dashed] (0,0) circle (1.3);
+\draw[red!60!black, thick, fill=red!8] (0:1.3) \foreach \k in {1,...,5} { -- (60*\k:1.3) } -- cycle;
+\foreach \k in {0,...,5} { \fill[red!60!black] (60*\k:1.3) circle (1.4pt); }
+\node[red!50!black] at (0:1.75) {$d_0$}; \node[red!50!black] at (60:1.6) {$d_1$};
+\draw[->] (0,0) -- (30:1.126) node[midway, above left, font=\scriptsize, inner sep=1pt] {$0.87\mu$};
+\draw[->, gray] (0,0) -- (-90:1.3) node[midway, right, font=\scriptsize] {$\mu$};
+\fill (0,0) circle (1.2pt);
+\node at (0,-2.3) {\textbf{top view} (tangential force, per unit $f_n$)};
+\end{scope}
+\end{tikzpicture}
+\caption{The friction cone at a candidate point. \emph{Left:} a push can come from anywhere inside the cone of half-angle $\arctan\mu = 31^\circ$ around the outward normal, and always points into the robot; a pulling force cannot be written as $D_x\lambda$ with $\lambda\ge0$. \emph{Right:} the circular cone (dashed) is replaced by the hexagon spanned by its 6 edges $d_k$; in the worst direction it allows $0.87\mu$ of tangential force.}
+\end{figure}
+
+\subsection{The fit as a non-negative least-squares problem}
+Let $A_x = J_p(x)^\top D_x\in\R^{n\times m}$ be the joint torque per unit force along each edge. With $W = \Sigma^{-1/2} = \diag(1/\sigma)$,
+\begin{equation}
+\boxed{\,e(x) = \min_{\lambda\ge 0}\ \big\|W\big(r - A_x\lambda\big)\big\|^2, \qquad L(x)\propto\exp\!\Big(-\frac{e(x)}{2T}\Big)\,} \label{eq:cone}
+\end{equation}
+For Gaussian residual noise $r = \tx + \varepsilon$, $\varepsilon\sim\mathcal N(0,\Sigma)$, $-\tfrac12 e(x)$ is the \textbf{profile log-likelihood} of a contact at $x$: the force is maximised out under the cone constraint. The temperature $T\ge1$ flattens it to account for model error that the Gaussian does not capture (ViperX $T=1$; LEAP, UR5e+LEAP and Panda $T=10$, picked on validation episodes 50--99).
+
+Expanding, eq.~\eqref{eq:cone} is the quadratic programme
+\begin{equation}
+\min_{\lambda\ge0}\ \tfrac12\lambda^\top Q\lambda - c^\top\lambda, \qquad Q = (WA_x)^\top(WA_x) + \rho I,\quad c = (WA_x)^\top W r,\quad \rho = 10^{-6}.
+\end{equation}
+The ridge $\rho$ keeps $Q$ positive definite when edges are nearly parallel in joint space.
+
+\subsection{Solver: FISTA, batched over all candidates}
+Projected gradient with Nesterov momentum (FISTA) solves all $N$ problems at once (about 364 candidates per group: 300 particles + 64 anchors). With step $1/L$, $L = \lambda_{\max}(Q)$ (an exact Lipschitz constant of the gradient, per problem):
+\begin{align}
+\lambda^{(k+1)} &= \max\!\Big(0,\ y^{(k)} - \tfrac{1}{L}\big(Qy^{(k)} - c\big)\Big), \\
+t_{k+1} &= \tfrac12\Big(1 + \sqrt{1 + 4t_k^2}\Big), \qquad y^{(k+1)} = \lambda^{(k+1)} + \frac{t_k - 1}{t_{k+1}}\big(\lambda^{(k+1)} - \lambda^{(k)}\big),
+\end{align}
+starting from $\lambda^{(0)} = y^{(0)} = 0$, $t_0 = 1$, for a fixed 80 iterations (\code{qp\_iters}). FISTA converges as $O(1/k^2)$ in objective; with $m=6$ variables, 80 iterations is ample. A fixed count keeps every candidate's cost identical, so the whole batch is a handful of \code{einsum} calls. The outputs per candidate are
+\begin{equation}
+f(x) = D_x\lambda^\star, \qquad \tau(x) = A_x\lambda^\star, \qquad e(x) = \|W(r - \tau(x))\|^2.
+\end{equation}
+
+\begin{codebox}{svc/estimator/likelihood.py, fit\_cone\_forces}
+\end{codebox}
+\begin{lstlisting}[firstnumber=43]
+    D = cone_edges(normals, mu, m)                        # (N,3,m)
+    A = np.einsum("nkj,nkm->njm", Jp, D)                  # (N,n,m) torque per unit edge force
+    w = 1.0 / sigma
+    Aw, rw = A * w[None, :, None], r * w
+    Q = np.einsum("njm,njl->nml", Aw, Aw) + ridge * np.eye(m)
+    c = np.einsum("njm,j->nm", Aw, rw)
+    L = np.linalg.eigvalsh(Q)[:, -1:] + 1e-12             # Lipschitz constant per problem
+    lam = np.zeros_like(c); y, t = lam.copy(), 1.0
+    for _ in range(iters):
+        g = np.einsum("nml,nl->nm", Q, y) - c
+        lam_new = np.maximum(0.0, y - g / L)
+        t_new = 0.5 * (1 + np.sqrt(1 + 4 * t * t))
+        y = lam_new + ((t - 1) / t_new) * (lam_new - lam)
+        lam, t = lam_new, t_new
+\end{lstlisting}
+
+%=====================================================================================================
+\section{Stage 7: detection and several contact groups}
+\label{sec:detection}
+%=====================================================================================================
+
+\subsection{The evidence gap}
+The ``no contact'' hypothesis is $f = 0$, leaving misfit $e_{\mathrm{null}} = \|Wr\|^2$. The best contact hypothesis leaves $\min_x e(x)$. Their difference
+\begin{equation}
+\Delta = e_{\mathrm{null}} - \min_x e(x) \;\ge 0
+\end{equation}
+is twice the log-likelihood ratio of ``best contact'' over ``no contact'' (at $T=1$). Under no contact, $e_{\mathrm{null}}$ is roughly $\chi^2$ with $n$ degrees of freedom; the minimum over many candidates of a 6-parameter non-negative fit removes some of it, so $\Delta$ is positive even under noise. The threshold must therefore be set empirically: 16 on the ViperX, 4 on the LEAP hand, 64 on the Panda (16 gave 33\% false alarms on the Panda hand group).
+
+\subsection{From gap to probability: a Hill curve}
+\begin{equation}
+P_{\mathrm{inst}} = \frac{\Delta^k}{\Delta^k + \theta_{\mathrm{det}}^k}, \qquad k = \max\!\big(\theta_{\mathrm{det}}/s,\ 4\big), \qquad P_{\mathrm{inst}} = 0 \text{ if } \Delta \le 0. \label{eq:hill}
+\end{equation}
+It replaced a logistic $1/(1+e^{-(\Delta-\theta)/s})$. Both are 0.5 at $\Delta = \theta$ and, with $k = \theta/s$, they have the same slope there:
+\begin{equation}
+\frac{dP_{\mathrm{Hill}}}{d\Delta}\Big|_{\theta} = \frac{k}{4\theta}, \qquad \frac{dP_{\mathrm{logistic}}}{d\Delta}\Big|_{\theta} = \frac{1}{4s},
+\end{equation}
+so detections are unchanged. The difference is at $\Delta = 0$: the logistic gives $\operatorname{sigmoid}(-\theta/s)$, which is 0.27 for the LEAP's $\theta = s = 4$, even on a link no joint can sense, and that drew ghost blobs into every overlay. The Hill curve is exactly 0 there. The floor $k\ge4$ keeps noise-level gaps faint: $P(\theta/2) = 1/(1+2^k) \le 0.06$. For the ViperX ($\theta=16$, $s=4$, $k=4$): $P(8) = 0.06$, $P(16) = 0.5$, $P(32) = 0.94$.
+
+\paragraph{Smoothing.} The reported probability is an EMA: $P_k = 0.5\,P_{k-1} + 0.5\,P_{\mathrm{inst},k}$ (\code{p\_smoothing}). A contact is reported when $P > 0.5$.
+
+\subsection{Several groups at once: Gibbs sweeps}
+When two groups touch at once (both jaws squeezing an object), their torques add: $\hat r \approx \tau_{g_1} + \tau_{g_2}$. Fitting each group to the whole $\hat r$ would make both explain the same torque. The estimator uses block-coordinate (Gibbs-style) sweeps:
+\begin{enumerate}[nosep]
+\item Order the groups by how well each explains the \emph{whole} residual alone (smallest $\min_x e$ first).
+\item For each group $g$ in that order: $r_g = \hat r - \sum_{h\ne g}\mathrm{contrib}_h$; fit the cone on $r_g$; compute $\Delta_g$ and $P_{\mathrm{inst},g}$; set $\mathrm{contrib}_g = \tau_g(x_g^\star)$ if $P_{\mathrm{inst},g} > 0.5$, else 0.
+\item Repeat twice (\code{gibbs\_sweeps}); update the filters only on the last sweep.
+\end{enumerate}
+This is coordinate descent on the joint fit $\|W(\hat r - \sum_g \tau_g)\|^2$ with a detect-or-zero decision per group.
+
+\begin{codebox}{svc/estimator/svc\_estimator.py, SVCEstimator.\_localize (lines 160--189)}
+\end{codebox}
+\begin{lstlisting}[firstnumber=171]
+        order = sorted(self.pf, key=lambda g: self._err(g, self._fit(r, cand[g]), detection=True).min())
+        for sweep in range(cfg.gibbs_sweeps):
+            last = sweep == cfg.gibbs_sweeps - 1
+            for g in order:
+                r_g = r - sum(c for h, c in contrib.items() if h != g)
+                fit = self._fit(r_g, cand[g])
+                e_null = float(np.sum((r_g * w) ** 2))
+                err = self._err(g, fit, detection=True)
+                j = int(err.argmin())
+                gap = e_null - float(err[j])
+                p_inst = contact_probability(gap, cfg.detect_threshold, cfg.detect_scale)
+                contrib[g] = fit.tau[j] if p_inst > 0.5 else np.zeros_like(r)
+                if last:
+                    self._update_group(g, cand[g], fit, gap, p_inst, learned_logp)
+\end{lstlisting}
+
+\paragraph{Why anchors are part of the candidates.} Detection and group ordering use $\min_x e$ over particles \emph{and} the 64 fixed anchors. Without anchors, whether a contact is detected would depend on where the filter happens to have its particles; with them, every group is always tested at 64 well-spread points.
+
+%=====================================================================================================
+\section{Stage 8: the surface particle filter}
+\label{sec:pf}
+%=====================================================================================================
+
+\begin{inshort}
+Detection says \emph{whether}; the particle filter says \emph{where}. Each group keeps 300 guesses of the contact point, each a sample index on its surface. Every step they hop to nearby samples (contacts slide), are re-weighted by the cone likelihood, and are resampled when the weights get too uneven. The weighted mean is the location estimate; the weighted spread is its uncertainty.
+\end{inshort}
+
+\subsection{State and model}
+The state of particle $i$ is an index $s_i\in\{1,\dots,N\}$ into the group's surface samples, with log-weight $\ell_i$. This is a discrete, sequential Bayes filter over the sampled surface:
+\begin{equation}
+p(s_k \mid r_{1:k}) \;\propto\; L_k(s_k)\sum_{s_{k-1}} p(s_k\mid s_{k-1})\,p(s_{k-1}\mid r_{1:k-1}).
+\end{equation}
+
+\subsection{Predict: a random walk on the surface graph}
+For each of \code{hops} $=2$ rounds, each particle moves with probability 0.5 to a uniformly chosen one of its 8 graph neighbours. Then each particle is replaced, with probability 0.02, by a uniformly random sample (about 6 of 300 per step). The walk models sliding; the fresh particles let the filter find a contact that jumps to another part of the surface. Because particles are sample indices, ``perturb and re-project to the mesh'' is free.
+
+\subsection{Update}
+\begin{equation}
+\ell_i \leftarrow \ell_i + \log L(x_{s_i}), \qquad \log L(x) = -\frac{e(x)}{2T} \;\big(+\ \beta\log L_\theta(\mathrm{anchor}(x))\big), \qquad \ell_i \leftarrow \ell_i - \log\textstyle\sum_j e^{\ell_j}.
+\end{equation}
+The log-likelihood is shifted by its maximum before use, for numerical safety. The learned term is off ($\beta = 0$) in every reported result.
+
+\subsection{Resample}
+The effective sample size is $\mathrm{ESS} = 1/\sum_i w_i^2$ with $w_i = e^{\ell_i}$. If $\mathrm{ESS} < 0.5\times300 = 150$, systematic resampling draws one uniform $u_0\sim U[0,1)$, takes the points $u_j = (u_0 + j)/300$, picks for each the particle whose cumulative weight first exceeds it, and resets all weights to $1/300$. Systematic resampling has the lowest variance of the standard schemes and is $O(N)$.
+
+\subsection{Anchor reseed}
+If the best of all candidates is an anchor and it beats every particle by a clear margin,
+\begin{equation}
+e(\text{anchor}^\star) < \min_i e(x_{s_i}) - 2s \quad(= 8 \text{ on the ViperX}),
+\end{equation}
+the first quarter of the particles (75) are moved onto that anchor's sample, and the candidates and fits are recomputed. This rescues a filter that has locked onto the wrong region faster than the 2\% fresh particles would.
+
+\subsection{Reset when there is no evidence}
+In v1, if $P_{\mathrm{inst}} < 0.5$ the filter is reset to 300 uniformly random particles: a new contact is then found from scratch, unbiased by the last one. v2 adds a \textbf{hold} (\code{pf\_hold\_steps} $=5$): the particles survive up to 5 consecutive misses (weights frozen, random walk still on), so one step of weak evidence (an unloading, a slide, a quantisation dip) does not throw a converged location away.
+
+\subsection{Outputs}
+\begin{align}
+\bar x &= \sum_i w_i\,x_{s_i}, \qquad \mathrm{Cov} = \sum_i w_i (x_{s_i}-\bar x)(x_{s_i}-\bar x)^\top,\\
+i^\star &= \arg\max_i\big(\log L(x_{s_i}) + \ell_i\big), \qquad x_{\mathrm{MAP}} = x_{s_{i^\star}},\quad n_{\mathrm{MAP}},\quad f = f(x_{\mathrm{MAP}}).
+\end{align}
+Note that $\ell_i$ already contains the current likelihood after the update, so the MAP choice counts the current step's likelihood twice; it favours the point that best explains the latest residual. The posterior mean and covariance are not affected.
+
+\begin{codebox}{svc/estimator/particle\_filter.py}
+\end{codebox}
+\begin{lstlisting}[firstnumber=25]
+    def predict(self) -> None:
+        for _ in range(self.hops):
+            hop = self.rng.random(self.n) < self.p_hop
+            k = self.rng.integers(self.s.neighbors.shape[1], size=hop.sum())
+            self.idx[hop] = self.s.neighbors[self.idx[hop], k]
+        fresh = self.rng.random(self.n) < self.p_reinit
+        self.idx[fresh] = self.rng.integers(self.s.n, size=fresh.sum())
+
+    def update(self, loglik: np.ndarray) -> None:
+        lw = self.logw + loglik
+        lw -= lw.max()
+        self.logw = lw - np.log(np.exp(lw).sum())
+        if 1.0 / np.sum(self.w ** 2) < self.resample_ess * self.n:
+            self._resample()
+\end{lstlisting}
+
+%=====================================================================================================
+\section{Stage 9: the Cram\'er--Rao bound (what is knowable at all)}
+\label{sec:crlb}
+%=====================================================================================================
+
+\begin{inshort}
+Some location errors are the algorithm's fault; others are physics: two surface points whose Jacobians look the same from the joints cannot be told apart by \emph{any} method. The Cram\'er--Rao bound separates the two by computing the smallest covariance any unbiased estimator could reach.
+\end{inshort}
+
+\subsection{Parameters and sensitivity}
+Parameterise a contact near a point $x_0$ by local surface coordinates $u = (u_1,u_2)$ along the tangents and the force $f\in\R^3$: $\vartheta = (u, f)\in\R^5$, $x(u) = x_0 + u_1t_1 + u_2t_2$. Using eq.~\eqref{eq:pointjac},
+\begin{equation}
+\tx(\vartheta) = J_p(x)^\top f = J_p(o)^\top f - J_r^\top[x-o]_\times^\top f = J_p(o)^\top f + J_r^\top\big((x-o)\times f\big).
+\end{equation}
+Differentiating, $\partial\tx/\partial u_i = J_r^\top(t_i\times f)$ and $\partial\tx/\partial f = J_p(x)^\top$, so the sensitivity matrix is
+\begin{equation}
+G = \big[\,J_r^\top(t_1\times f),\ \ J_r^\top(t_2\times f),\ \ J_p(x)^\top\,\big]\in\R^{n\times5}.
+\end{equation}
+Moving the contact point changes the torque only through the \emph{moment} of the force about the body; that is why location is hard to see when the force is small or when the body's rotation Jacobian $J_r$ is poorly conditioned.
+
+\subsection{Fisher information and the bound}
+For Gaussian residual noise, the Fisher information over a set of configurations $c$ (motion helps, because $G$ changes with the pose) is
+\begin{equation}
+\mathcal I = \sum_c G_c^\top\Sigma^{-1}G_c, \qquad \mathrm{Cov}(\hat\vartheta) \succeq \big(\mathcal I + \Lambda_0\big)^{-1}, \qquad \Lambda_0 = \diag\big(\sigma_u^{-2},\sigma_u^{-2},\sigma_f^{-2},\sigma_f^{-2},\sigma_f^{-2}\big),
+\end{equation}
+with weak priors $\sigma_u = 3$\,cm and $\sigma_f = 20$\,N that keep the bound finite where $\vartheta$ is unidentifiable (the numerical rank of $\mathcal I$ reports that case). The $2\times2$ location block is lifted to world coordinates: $\mathrm{Cov}_x = T\,\mathrm{Cov}_u\,T^\top$ with $T = [t_1\ t_2]$. The estimator computes this at the MAP point every step (\code{cov\_crlb}); \file{svc/observability/maps.py} computes it over whole surfaces to make observability maps.
+
+\paragraph{What it showed.} With motion during contact, the bound improves (ViperX jaws 34\,$\to$\,25\,mm; LEAP thumb 31\,$\to$\,17\,mm). The Panda ``hand'' group's poor detection (F1 0.35) is a physical limit: from the joints, a force on the hand body looks almost the same as one on the fingers next to it.
+
+\paragraph{Use in scoring.} The calibration of the uncertainty is tested with the combined covariance $C = \mathrm{Cov} + \mathrm{Cov}_{\mathrm{CRLB}} + (2\,\mathrm{mm})^2I$: the fraction of true contact points with Mahalanobis distance $d^\top C^{-1}d \le \chi^2_{3,0.9}$ is the 90\% coverage.
+
+%=====================================================================================================
+\section{Optional inputs: camera prior and learned prior}
+%=====================================================================================================
+
+\subsection{Depth-camera free-space prior}
+A camera cannot see a contact (it is hidden between the robot and the object), but it can see \emph{empty space}. For each surface sample $x$ with normal $n$, look at $y = x + \delta n$ with $\delta = 5$\,mm, just outside the surface where a touching object would have to be. From ray-cast depth images (128$\times$128, 2\,mm noise, front and side cameras, every 10 estimator steps = 25\,Hz):
+\begin{itemize}[nosep]
+\item the camera sees past $y$ (observed depth $>$ depth of $y$ + 6\,mm): \textbf{FREE}, $\log p = \log 10^{-4}$;
+\item it sees a scene surface at $y$ (within 6\,mm): \textbf{SUPPORT}, $\log p = \log(\text{support\_gain}) = 0$ by default;
+\item otherwise (outside the image, hole, occluded): \textbf{UNKNOWN}, $\log p = 0$.
+\end{itemize}
+The prior enters as a penalty on the misfit, $e'(x) = e(x) - 2T\log p(x)$, so it shapes detection, group ordering and particle weights alike. FREE in any camera rules a point out (softly). Because SUPPORT and UNKNOWN leave $e$ unchanged, a contact behind the object, the case that motivates drawing contact for a policy, is never suppressed.
+
+\textbf{``Tip, not create''} (\code{tip\_margin}): the camera may raise a group's gap only when motor current alone already reaches \code{tip\_margin}${}\times\theta_{\mathrm{det}}$; otherwise the current-only gap is used. The camera can then push a borderline contact over the threshold but cannot create one on a surface no joint feels. Result: location error $-25$ to $-53\%$ (ViperX 20.1\,$\to$\,13.1\,mm, LEAP 19.1\,$\to$\,11.5, Panda 31.7\,$\to$\,18.2), at the cost of Panda finger false alarms rising from 0.5--0.7\% to 2.1\%.
+
+\subsection{Learned likelihood (built, switched off)}
+\file{svc/estimator/learned.py}: a network $L_\theta$ that reads the last 32 rows of $[\hat r, q, \dot q]$ (normalised), passes them through two 1-D convolutions (128 channels, kernel 5, GELU) and a GRU (128), and outputs per group a contact logit and a categorical over the 64 anchors. In the hybrid it multiplies the physics likelihood as $L_{\mathrm{phys}}(x)\,L_\theta(\mathrm{anchor}(x))^\beta$. \textbf{$\beta = 0$ in every reported result}; the physics path is the estimator. (A separate learned-torque MLP baseline reached contact AUC 0.49 against the observer's 0.96 on the ViperX, and 0.988 against 0.969 on the LEAP.)
+
+%=====================================================================================================
+\section{Consumers: software F/T, grip force and the RL channel}
+\label{sec:consumers}
+%=====================================================================================================
+
+\subsection{Software force/torque sensor}
+A wrench $W = [F;\,M]$ at a site (the grasp point) produces $\tau = J^\top W$ on the arm joints, with $J = [J_p;J_r]\in\R^{6\times6}$ for the six ViperX arm joints. The damped least-squares inverse
+\begin{equation}
+W = \arg\min_W \|\hat r_{\mathrm{arm}} - J^\top W\|^2 + \lambda\|W\|^2 = (JJ^\top + \lambda I)^{-1}J\,\hat r_{\mathrm{arm}}, \qquad \lambda = 10^{-4},
+\end{equation}
+equals $J^{-\top}\hat r$ away from singularities and stays bounded near them. It is \textbf{tared} on the empty hand in the carry pose (running mean over the tare phase), so constant model errors in that pose cancel: a tare elsewhere left 10--20\,N of bias on the UR5e because the gravity-model error depends on the pose.
+
+\paragraph{Grip force.} ViperX: $|\hat r_{\mathrm{grip}}|/2$ per jaw (reduced coordinates, Section~4.2). LEAP hand: per finger, $\|(J_fJ_f^\top + \lambda_fI)^{-1}J_f\hat r_f\|$ with the finger's own 4 joints and $\lambda_f = 3\times10^{-4}$; a straight finger's Jacobian is nearly singular (it cannot feel force along itself), and $\lambda_f$ caps the amplification at about 29\,N per N\,m. Per-finger force is \emph{not} accurate (F1 0.48--0.86, errors up to 14\,N) and is not claimed.
+
+\subsection{The RL force channel (\code{SVCPlus})}
+For RL the particle filter is not needed: the contact is where the object is held. The policy needs a small, clean force signal. \file{svc/rl/svc\_channel.py} runs at every servo read and adds five pieces, each motivated by a failure in RL traces:
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Pose-dependent bias.} On contact-free steps (before the first grasp) an RLS fits the arm residual as a function of pose, $r_{\mathrm{free}}(q)\approx\Phi(q)^\top\Theta$, with 17 Fourier features
+\[\Phi(q) = \big[1,\ \sin s,\ \cos s\big], \quad s = (q_2{+}q_3,\ q_2{+}q_3{+}q_4,\ q_1,\dots,q_6)\in\R^8,\]
+(the sums are the main gravity couplings), forgetting 0.999 and $P_0 = I/100$. $\Phi(q)^\top\hat\Theta$ is subtracted from $\hat r_{\mathrm{arm}}$ before the wrench is computed. A prior of 0.01 overfit (15--23\,N carry error); 1 broke the ViperX+LEAP payload; 100 was best on both arms.
+\item \textbf{Fast onset.} The filtered observer under-reads impacts (touchdown: 33\,N read vs 280\,N true). The unfiltered observer state $r$ (before the 25\,ms low-pass) gives $W_{\mathrm{fast}}$; it is high-passed against a slow EMA ($\alpha = \Delta t/0.2\,\mathrm s = 0.02$), and the \emph{upward} part $\max(0, F_{\mathrm{hp},z})$ is kept, peak-held over the control period. Using the full magnitude gave 25\% false alarms in carry on the ViperX.
+\item \textbf{Payload.} While held (grip $>1$\,N), lifted (2\,cm above where the grip began) and not during an impact (onset $< 3 + 2\sigma_F$\,N): $m = \max(0, -F_z/g)$, smoothed by an EMA with $\alpha = 0.02$ (about 0.2\,s). The output wrench has the weight removed, $F_z \leftarrow F_z + \hat m g$, and $\hat m$ is reported. \textbf{$\hat m$ is the number that solves weight sorting.}
+\item \textbf{Confidence.} $\chi^2 = \sum_j(\hat r_j/\sigma_j)^2$ over the arm joints, $P \leftarrow 0.9P + 0.1\,\operatorname{sigmoid}((\chi^2-16)/4)$ (note: a logistic here, not the Hill curve), and the force uncertainty $\sigma_F = \|J_W[1{:}3]\,\diag(\sigma)\|_F$, with $J_W = (JJ^\top+\lambda I)^{-1}J$.
+\item \textbf{Grip calibration.} Per-channel gain fitted by Huber IRLS on rollouts. \textbf{Off}: it made the median grip error worse on both hand robots.
+\end{enumerate}
+The policy sees $[F/5,\ M/0.5,\ \text{grip}/5,\ 2\hat m,\ 0.2\,\text{onset},\ P,\ 0.2\,\sigma_F]$: 11 numbers on the ViperX, 14 on the LEAP hand (4 grip forces). Without these extras (\code{svc\_basic}), weight sorting places 0.06; with them (\code{svc}), 0.40.
+
+\subsection{The LIBERO contact overlay}
+For imitation, the estimate is drawn onto the camera image: \code{svc\_point} is a 6\,px blob at the MAP point with opacity $0.85\,P$ plus a force arrow. Seeds 0--1 of the second architecture (ViLT): plain image 0.46/0.48, \code{svc\_point} 0.75/0.86, perfect-contact oracle 0.94/0.96.
+
+%=====================================================================================================
+\section{Parameters, all in one place}
+%=====================================================================================================
+
+\begin{longtable}{@{}p{0.34\linewidth}p{0.2\linewidth}p{0.4\linewidth}@{}}
+\toprule
+Parameter (\code{EstimatorConfig}) & Value & Meaning and why\\
+\midrule\endhead
+\code{observer\_gain} $K$ & 40\,s$^{-1}$ & observer bandwidth; 25\,ms time constant\\
+\code{filter\_tau} $\tau_f$ & 0.025\,s (LEAP 0) & output low-pass against velocity noise\\
+\code{friction\_id} & true & online RLS of Coulomb + viscous error\\
+\code{friction\_forget} $\lambda$ & 0.9995 & 2000-step (8\,s) memory\\
+\code{friction\_id\_exclude} & [left\_finger] (ViperX) & gripper has too little free motion\\
+FrictionID \code{min\_speed} & $2\epsilon = 0.04$\,rad/s & outside the stiction band only\\
+FrictionID \code{limit\_margin} & 0.005\,rad & skip steps at joint limits\\
+FrictionID prior & std 1 on each $\theta$ & $P_0 = I$\\
+$\epsilon$ (\code{coulomb\_vel\_eps}) & 0.02\,rad/s & $\tanh$ velocity scale\\
+\code{sigma\_r}, \code{sigma\_r\_still} & from calibration & per joint, Table in Section~\ref{sec:noise}\\
+\code{n\_particles} & 300 & per group\\
+\code{surface\_points} & 1500 (LEAP 1200) & surface samples per group\\
+kNN $k$, anchors & 8, 64 & surface graph, fixed candidates\\
+PF \code{p\_hop}, \code{hops} & 0.5, 2 & random walk\\
+PF \code{p\_reinit} & 0.02 & fresh particles per step\\
+PF \code{resample\_ess} & 0.5 & resample when ESS $<150$\\
+\code{mu}, \code{cone\_edges} & 0.6, 6 & friction cone\\
+\code{qp\_iters}, ridge & 80, $10^{-6}$ & FISTA\\
+\code{lik\_temperature} $T$ & 1 (ViperX); 10 (LEAP, Panda) & flattens the likelihood for model error\\
+\code{detect\_threshold} $\theta$ & 16 (ViperX); 4 (LEAP); 64 (Panda) & gap at $P=0.5$\\
+\code{detect\_scale} $s$ & 4 & Hill exponent $k = \max(\theta/s,4)$\\
+\code{p\_smoothing} & 0.5 & EMA on $P$\\
+\code{gibbs\_sweeps} & 2 & multi-group sharing\\
+\code{anchor\_reseed} & true & margin $2s$, moves 1/4 of particles\\
+\code{pf\_every} & 1 & localise every observer step\\
+\code{crlb\_prior\_u}, \code{\_f} & 0.03\,m, 20\,N & CRLB priors\\
+\code{learned\_weight} $\beta$ & 0 & learned prior off\\
+v2 \code{friction\_gate} $\gamma$ & 4 (when on) & innovation gate\\
+v2 \code{pf\_hold\_steps} & 5 (when on) & particle hold\\
+v3 \code{bias\_id}, \code{bias\_prior\_std} & true, 0.5\,N\,m & bias column\\
+\bottomrule
+\end{longtable}
+
+%=====================================================================================================
+\section{Cost of one step}
+%=====================================================================================================
+Per servo read on the ViperX ($n = 7$, 3 groups, about 364 candidates per group, $m = 6$):
+\begin{itemize}[nosep]
+\item Dynamics: one \code{mj\_fwdPosition}, one \code{mj\_fwdVelocity}, one \code{mj\_fullM}; one \code{mj\_jacBody} per touched body.
+\item Observers: two $7\times7$ matrix--vector products each. Friction RLS: at most 7 updates of a $2\times2$ (v3: $3\times3$) system.
+\item Cone fits: $3$ (ordering) $+ 2\times3$ (sweeps) $= 9$ batched fits, plus one more per anchor reseed. Each fit: 364 eigen-decompositions of $6\times6$ matrices and 80 FISTA iterations of $364\times6\times6$ products.
+\item Particle filter: $O(300)$ per group.
+\end{itemize}
+All of it is vectorised NumPy on one CPU core. That is why the whole project, including PPO, runs on CPUs; only the LIBERO image policies use GPUs.
+
+%=====================================================================================================
+\section{Versions v1, v2, v3 and what they achieved}
+\label{sec:versions}
+%=====================================================================================================
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Version & File & Change\\
+\midrule
+v1 & \file{svc\_estimator.py} & everything above; the estimator behind every reported result\\
+v2 & \file{svc\_estimator\_v2.py} & innovation gate on the friction RLS (\S\ref{sec:v2gate}); particle hold for 5 misses (\S\ref{sec:pf}). With both off it equals v1 step for step\\
+v3 & \file{svc\_estimator\_v3.py} & constant bias column in the friction RLS (\S\ref{sec:v3}). With \code{bias\_id=False} it equals v2\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\footnotesize\begin{tabularx}{\linewidth}{@{}lccX@{}}
+\toprule
+Condition & v1 F1 (L jaw / palm / R jaw) & v3 F1 & Change\\
+\midrule
+Clean & 0.667 / 0.811 / 0.619 & 0.671 / 0.813 / 0.606 & none\\
+Wave A bias & 0.633 / 0.694 / 0.574 & 0.636 / 0.698 / 0.563 & none\\
+Wave B bias 10\,mA & 0.514 / 0.547 / 0.453 & 0.530 / 0.553 / 0.457 & $+0.01$--$0.02$\\
+Wave B bias 20\,mA & 0.407 / 0.350 / 0.296 & 0.426 / 0.373 / 0.288 & $+0.02$ on two; false alarms still $\approx43\%$\\
+Wave A, everything on & 0.627 / 0.633 / 0.600 & 0.650 / 0.683 / 0.577 & palm $+0.05$; palm FA 12.3\,$\to$\,7.4\%\\
+Wave B mid stack & 0.355 / 0.280 / 0.307 & 0.357 / 0.302 / 0.289 & none\\
+Wave B high stack & 0.149 / 0.195 / 0.171 & 0.146 / 0.194 / 0.170 & none\\
+\bottomrule
+\end{tabularx}
+\caption{v1 against v3 on ViperX test episodes 100--139 (\file{report/review/audit\_v3/*.json}). v2 is within $\pm0.01$ of v1 everywhere. Plainly: v2 did nothing measurable, v3 helped a little and did not fix large bias.}
+\end{table}
+
+\subsection{Headline estimator results (v1, held-out episodes)}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Robot & Detection F1 & False alarms & Location error (detected steps)\\
+\midrule
+ViperX 300\,s & jaws 0.62--0.69, palm 0.76 & $\le2.6\%$ & 19--28\,mm\\
+LEAP hand & 0.94--0.96 & $\le2.6\%$ & 19--21\,mm\\
+Panda (LIBERO) & fingers 0.91--0.94, hand 0.35 & $\le2.6\%$ & 30--40\,mm\\
+\bottomrule
+\end{tabular}
+\end{table}
+Latency 12\,ms (impacts) and 32\,ms (slow presses). WidowX 250\,s transfer with only its YAML file: F1 0.72--0.78. Sensitivity sweep: F1 moves $\le0.017$ (ViperX), $\le0.032$ (LEAP). Contacts on the upper arm cannot be detected.
+
+\paragraph{Why the ViperX jaws are the hard case.} One motor drives both jaws, and a touch on a jaw tip loads the arm joints only through long lever arms; by eq.~\eqref{eq:disturbance} and the $\sigma$ table, that signal sits inside the friction and model-error band. The LEAP fingers have 4 joints close to every contact, and the Panda reports true joint torque, so both see contacts much more clearly.
+
+%=====================================================================================================
+\section{Limitations, stated plainly}
+%=====================================================================================================
+\begin{enumerate}[nosep]
+\item \textbf{Simulation only.} The servo model is honest about noise, quantisation, $k_t$ and friction randomisation, and Waves A--C test seven further effects, but nothing has run on a real servo.
+\item \textbf{Slow offsets look like contacts.} Eq.~\eqref{eq:disturbance}: bias, $k_t$ drift and load-dependent friction pass the observer unfiltered. v3 helps a little; at 20\,mA of bias false alarms stay near 43\%.
+\item \textbf{Single point contact per group.} A line or patch contact within one group is explained by one equivalent point.
+\item \textbf{Assumed friction coefficient.} $\mu = 0.6$ is fixed; a much more slippery or grippier contact changes which points fit.
+\item \textbf{Uncertainty is approximate.} The temperature $T$ and the $\sigma$ floor are tuned, not derived, and the MAP choice double-counts the current likelihood.
+\item \textbf{Location resolution is about a fingertip} (2\,cm): enough to say which finger and which side, not where on the pad.
+\end{enumerate}
+
+%=====================================================================================================
+\appendix
+\section{Worked example: weighing a held object (illustrative arithmetic)}
+%=====================================================================================================
+The ViperX holds a 0.20\,kg object still in the carry pose.
+\begin{enumerate}[nosep]
+\item Extra weight: $0.20\times9.81 \approx 1.96$\,N downward at the gripper.
+\item The gravity feed-forward knows only the empty arm, so the servos supply the extra torque. On a joint 0.3\,m from the gripper horizontally: $1.96\times0.3 \approx 0.59$\,N\,m.
+\item On a 2.4\,N\,m/A servo: $0.59/2.4 \approx 0.25$\,A, about 91 register steps, far above 5\,mA noise.
+\item By eq.~\eqref{eq:firstorder}, $\hat r$ on that joint rises to $\approx0.59$\,N\,m within about 50--75\,ms (two 25\,ms poles).
+\item The software F/T maps the arm's $\hat r$ to $\approx2$\,N vertical; minus the tare.
+\item $\hat m = 2/9.81 \approx 0.2$\,kg, smoothed while held and lifted.
+\end{enumerate}
+The hard case is the opposite: a 0.3\,N touch on a jaw tip at slow speed, inside the friction uncertainty.
+
+\section{Where everything lives}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+File & Contents\\
+\midrule
+\file{svc/estimator/svc\_estimator.py} & \code{SVCEstimator} (v1): residual, localisation, groups, Hill curve, $\sigma$ calibration\\
+\file{svc/estimator/svc\_estimator\_v2.py}, \file{\_v3.py} & v2 gate and hold; v3 bias column\\
+\file{svc/estimator/observer.py} & \code{MomentumObserver}\\
+\file{svc/estimator/friction.py} & \code{FrictionID} (RLS)\\
+\file{svc/estimator/dynamics.py} & \code{NominalDynamics}, point Jacobians, gravity-compensation handling\\
+\file{svc/estimator/likelihood.py} & cone edges, batched FISTA NNLS\\
+\file{svc/estimator/particle\_filter.py} & \code{SurfaceParticleFilter}\\
+\file{svc/estimator/wrench.py} & software F/T over a logged episode\\
+\file{svc/estimator/offline.py} & run on logs, scoring (F1, latency, location, coverage)\\
+\file{svc/estimator/learned.py} & learned prior (off)\\
+\file{svc/observability/fisher.py}, \file{maps.py} & sensitivity, CRLB, observability maps\\
+\file{svc/robots/surface.py}, \file{spec.py} & surface sampling; robot spec, coupling, index maps\\
+\file{svc/sim/current.py} & simulated servo sensors and \code{RealismConfig}\\
+\file{svc/vision/free\_space.py} & depth-camera free-space prior\\
+\file{svc/rl/svc\_channel.py}, \file{svc/rl/grasp\_env.py} & RL force channel and where it is driven\\
+\file{configs/estimator/*.yaml}, \file{configs/robot/*.yaml} & per-robot settings\\
+\file{data/calib/*.yaml} & calibrated $\sigma$\\
+\file{scripts/calibrate\_sigma.py}, \file{scripts/eval\_estimator.py} & calibration and evaluation entry points\\
+\file{analysis/audit\_estimator\_v2.py}, \file{\_v3.py} & version audits\\
+\bottomrule
+\end{tabularx}
+
+\end{document}

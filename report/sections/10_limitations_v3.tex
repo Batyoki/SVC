@@ -1,0 +1,21 @@
+% 10_limitations_v3.tex: 10_limitations.tex updated with the final results (sec:final).
+\section{Limitations}
+\label{sec:limits}
+\begin{itemize}
+\item \textbf{Simulation only.} The servo model follows datasheets with domain randomisation and (Wave~A) real-bus
+effects; backlash, cable forces and real current-sensing bandwidth are not modelled. No hardware result is reported.
+\item \textbf{RL starts from a scripted reach.} From a cold start no policy completes any task
+(\S\ref{sec:final:rl}); the RL results are about grip, carry and sort on top of a scripted approach.
+\item \textbf{Uncertainty calibration.} The drawn 90\% region covers the truth 70--80\% of the time (fix:
+conformal calibration, \S\ref{sec:novelty}).
+\item \textbf{Weak contacts on stiff joints} (VX300s jaws, Panda hand) are detected late or missed: an
+observability limit, not a tuning issue. The hand-set constants move F1 by at most 0.03 (\S\ref{sec:final:est}).
+\item \textbf{Policy evidence is one suite and one architecture} (LIBERO-Object, BC-Transformer) with five seeds;
+RL uses three seeds (two in some hand cells), and seed variance on the hands is large.
+\item \textbf{Oracle definition.} The full oracle draws the Panda hand group far more often than the estimator; drawn
+on the fingers only it matches the estimator (\S\ref{sec:final:controls}). That explanation rests on five seeds
+(one-sided $p=0.044$).
+\item \textbf{The improved force channel does not work on the UR5e}; a guarded version did not fix it, and the cause
+of its one diverging replay is not isolated.
+\item \textbf{Feasibility numbers for fusion are upper bounds} (exact obstacle geometry, no occlusion).
+\end{itemize}

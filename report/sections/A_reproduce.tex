@@ -1,0 +1,62 @@
+\section{Reproducing everything}
+\label{app:repro}
+
+\subsection{Environments}
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+env & contents \\
+\midrule
+\code{svc} & MuJoCo 3.10, robosuite 1.5.1, ManiSkill 3, torch 2.11, hydra; this package \\
+\code{svc-libero} & LIBERO, robosuite 1.4.1, MuJoCo 3.2.7, torch 2.4.1, robomimic \\
+\code{svc-lerobot} & LeRobot 0.4.4 (ACT, Diffusion Policy), gym-aloha \\
+\bottomrule
+\end{tabular}
+\end{center}
+Rendering needs \code{MUJOCO_GL=egl} on a GPU node; the login node has no GL.
+
+\subsection{Commands}
+{\small
+\begin{verbatim}
+cd /export/home/kote/yash/BTP            # conda env: ~/.conda/envs/svc
+# estimator, per robot
+python scripts/collect_probe.py robot=vx300s task=probe_vx300s n_episodes=200
+python scripts/calibrate_sigma.py robot=vx300s task=probe_vx300s n_episodes=50
+python scripts/eval_estimator.py robot=vx300s task=probe_vx300s estimator=vx300s \
+       episode_offset=100 n_episodes=100 est_dir=data/estimates/vx300s/test
+python scripts/observability_map.py robot=leap_right task=probe_leap
+# LIBERO
+sbatch slurm/libero_pipeline.sbatch libero_object       # replay -> sigma -> estimates
+sbatch -p gpu-a100 slurm/train_pair.sbatch libero_svc 3 4
+sbatch -p gpu-a100 slurm/eval_pack.sbatch libero_svc 17@50 3@40   # eval-only
+# robustness study
+bash slurm/wave_a.sh ; python slurm/wave_a.py status ; python analysis/wave_a_report.py
+# figures, feasibility, this report
+python analysis/make_figures.py
+python analysis/active_probe_feasibility.py vx300s leap_right
+python analysis/vision_prior_feasibility.py vx300s 100 40
+python analysis/report_tables.py           # tables + figure copies into report/
+\end{verbatim}
+}
+
+\subsection{Where things are}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+path & contents \\
+\midrule
+\code{svc/} & package: sim, estimator, observability, render, data adapters, LIBERO glue \\
+\code{configs/} & robots, probe tasks, estimator settings, sweeps \\
+\code{data/probe}, \code{data/estimates} & probe episodes and estimator outputs \\
+\code{data/policy_datasets_v2} & main-sweep condition datasets (8 $\times$ 7\,GB) \\
+\code{data/policies/<sweep>/} & LIBERO run folders (config, checkpoints every 10 epochs, \code{eval*/}) \\
+\code{outputs/slurm} & every job log; \code{train_<sweep>_<i>_<job>.log} holds the success line \\
+\code{figures/}, \code{report/} & figures (+ \code{numbers.json}) and this report \\
+\code{/mnt/nvme/kote/yash/BTP_archive} & finished data (login node only; README inside) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Updating this report}
+After any run: \code{python analysis/report_tables.py}, then recompile (or zip \code{report/} and upload it to
+Overleaf). Narrative sections are edited by hand; each new stage gets a row in \S\ref{sec:runs}.

@@ -1,0 +1,15 @@
+\section{Limitations}
+\label{sec:limits}
+\begin{itemize}
+\item \textbf{Simulation only.} The servo model follows datasheets with domain randomisation and (Wave~A) real-bus
+effects; backlash, cable forces and real current-sensing bandwidth are not modelled.
+\item \textbf{Uncertainty calibration.} The drawn 90\% region covers the truth 70--80\% of the time (fix:
+conformal calibration, \S\ref{sec:novelty}).
+\item \textbf{Weak contacts on stiff joints} (VX300s jaws, Panda hand) are detected late or missed: an
+observability limit, not a tuning issue.
+\item \textbf{Policy evidence is one suite and one architecture} (LIBERO-Object, BC-Transformer), with high seed
+variance; more seeds are running.
+\item \textbf{Oracle definition.} The oracle draws raw simulator contacts, which can flicker; it may not be a strict
+upper bound (\S\ref{sec:res:policy}).
+\item \textbf{Feasibility numbers for fusion are upper bounds} (exact obstacle geometry, no occlusion).
+\end{itemize}

@@ -1,0 +1,89 @@
+\section{Results: the estimator (H1, C2)}
+\label{sec:res:est}
+
+\subsection{Accuracy on held-out data}
+Figure~\ref{fig:process} shows one held-out episode end to end; Table~\ref{tab:h1} and
+Figure~\ref{fig:accuracy} summarise the test split.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_process_vx300s.pdf}
+\caption{One held-out VX300s probe episode (the median-error episode): (a) servo current, the only input;
+(b) residual vs.\ true external torque; (c) $P(\text{contact})$ per group with true contact shaded; (d) location
+error while detected.}
+\label{fig:process}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Estimator accuracy on held-out episodes (location error = median per episode, mean over episodes).}
+\label{tab:h1}
+\begin{tabular}{llrrrr}
+\toprule
+robot & group & F1 & false alarms & location error & episodes \\
+\midrule
+VX300s & left jaw & 0.687 & 1.4\% & 27.6 mm & 79 \\
+ & right jaw & 0.615 & 1.2\% & 25.4 mm & 78 \\
+ & palm & 0.761 & 2.6\% & 19.2 mm & 73 \\
+LEAP & index & 0.961 & 0.9\% & 20.0 mm & 45 \\
+ & middle & 0.945 & 1.2\% & 18.6 mm & 29 \\
+ & ring & 0.939 & 1.0\% & 20.0 mm & 54 \\
+ & thumb & 0.947 & 1.7\% & 20.5 mm & 61 \\
+Panda (LIBERO, demos 13--49) & left finger & 0.942 & 0.7\% & 39.9 mm & 369 \\
+ & right finger & 0.913 & 0.5\% & 34.6 mm & 370 \\
+ & hand & 0.351 & 2.6\% & 29.6 mm & 224 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_estimator_accuracy.pdf}
+\caption{Accuracy per contact group on held-out data (mean, 95\% CI).}
+\label{fig:accuracy}
+\end{figure}
+
+\paragraph{Reading.} The LEAP fingers are easy (four dedicated, light servos per finger, $\sigma\approx0.02$--0.11\,N\,m);
+the VX300s jaws are hard (one gripper servo for both jaws plus stiff, noisy arm joints, $\sigma$ 0.1--0.35\,N\,m).
+On the LIBERO Panda the fingers are detected with precision 0.99, but hand contacts are rare and weak (recall
+0.28). Missed contacts are almost all below 2\,N. The 90\% ellipsoid covers the truth 70--80\% of the time, so the
+drawn uncertainty is somewhat overconfident (open item, \S\ref{sec:novelty}).
+
+\subsection{Observability}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_observability.pdf}
+\caption{Median CRLB position standard deviation per group, static vs.\ five poses during the contact. Motion helps
+everywhere (VX300s jaws 34$\to$25\,mm; LEAP thumb 31$\to$17\,mm).}
+\label{fig:observability}
+\end{figure}
+Distal links with four joints upstream are localised at 12--18\,mm, proximal ones (1--3 joints) at 21--33\,mm; the
+fixed LEAP palm is unobservable. The CRLB is not a strict lower bound for this estimator (median error/CRLB
+$\approx0.6$) because the estimator also uses the surface prior and temporal filtering, so it is used as an
+identifiability \emph{floor} in the drawn covariance.
+
+\subsection{Ablations and tuning}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_ablations.pdf}
+\caption{Design choices on the same held-out episodes: (a) excluding the gripper from friction ID; (b) the Hill
+curve removes zero-evidence ghost blobs; (c) LIBERO tuning cuts hand false alarms from 37\% to 2.6\% and finger
+false alarms from 7.8\% to under 1\%.}
+\label{fig:ablations}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{fig_libero_tuning.pdf}
+\caption{LIBERO threshold trade-off on tuning demos 3--12; $\theta=64$ is the highest-F1 setting within the 5\%
+false-alarm budget.}
+\label{fig:tuning}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.49\linewidth]{conditions_vx300s.png}\hfill
+\includegraphics[width=0.49\linewidth]{conditions_leap_right.png}
+\caption{The image conditions on a held-out contact (left: VX300s palm; right: LEAP ring fingertip).}
+\label{fig:cond_tiles}
+\end{figure}

@@ -1,0 +1,11 @@
+# Main LIBERO sweep: 8 conditions x 3 seeds on LIBERO-Object, after G0. Differs from libero_main (frozen: G0 runs
+# under it) in the overlay style: force arrows capped at 15% of the image width (wrist camera), rendered into
+# data/policy_datasets_<dataset_tag>/ so re-rendering never touches G0's datasets.
+#   python -m svc.data.libero_replay render --suite libero_object --condition <c> --arrow-max-frac 0.15 \
+#       --out data/policy_datasets_v2
+backend: libero_bct
+conditions: [plain, markers, current_in_state, ec2c, binary, svc_point, svc_posterior, oracle]
+seeds: [0, 1, 2]
+tasks: [libero_object]
+dataset_tag: v2
+arrow_max_frac: 0.15

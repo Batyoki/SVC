@@ -1,0 +1,10 @@
+# Seeds 3-4 of the main sweep (libero_svc.yaml, seeds 0-2): same v2 datasets and overlay style. With 3 seeds the
+# seed-to-seed spread (sd 0.07-0.23 per condition) hid most differences. Also trains plain inside the sweep
+# (plain has no overlay, so data/policy_datasets_v2/libero_object/plain is a copy of G0's plain set).
+# Logs match train_libero_svc_*.log, so make_figures.py --only sweep pools them with seeds 0-2.
+backend: libero_bct
+conditions: [plain, markers, current_in_state, ec2c, binary, svc_point, svc_posterior, oracle]
+seeds: [3, 4]
+tasks: [libero_object]
+dataset_tag: v2
+arrow_max_frac: 0.15

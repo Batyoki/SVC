@@ -1,0 +1,66 @@
+/export/home/kote/.conda/envs/svc/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+ep_00163.h5 {"left_jaw": {"f1": 0.0, "precision": 0.0, "false_alarm_rate": 0.014}, "right_jaw": {"f1": 0.863, "precision": 0.792, "recall": 0.947, "false_alarm_rate": 0.022, "onset_detect_rate": 1.0, "ttd_ms": 28.0, "err_map_mm": 26.61, "err_mean_mm": 21.812, "geodesic_map_mm": 28.484, "force_angle_deg": 25.068, "force_mag_ratio": 0.6, "coverage_90": 0.94, "nll": -9.109}, "palm": {"f1": 0.785, "precision": 0.964, "recall": 0.663, "false_alarm_rate": 0.005, "onset_detect_rate": 1.0, "ttd_ms": 284.0, "err_map_mm": 19.55, "err_mean_mm": 21.54, "geodesic_map_mm": 22.055, "force_angle_deg": 7.1, "force_mag_ratio": 1.087, "coverage_90": 0.571, "nll": 7.215}}
+{
+ "residual_rmse": [
+  0.1422428531372836,
+  0.18041850192946254,
+  0.2930331874517528,
+  0.03675328006984792,
+  0.02032206906125392,
+  0.006960976644444282,
+  0.2306132828227413
+ ],
+ "left_jaw": {
+  "f1": 0.0,
+  "precision": 0.0,
+  "recall": null,
+  "false_alarm_rate": 0.013643410852713178,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ },
+ "right_jaw": {
+  "f1": 0.863013698630137,
+  "precision": 0.7924528301886793,
+  "recall": 0.9473684210526315,
+  "false_alarm_rate": 0.022304832713754646,
+  "n_contact_steps": 266.0,
+  "latency_ms": [
+   28.0
+  ],
+  "n_onsets": 1.0,
+  "onset_detect_rate": 1.0,
+  "ttd_ms": 28.0,
+  "err_map_mm": 26.6095720557536,
+  "err_mean_mm": 21.81209505296676,
+  "geodesic_map_mm": 28.483730128120293,
+  "force_angle_deg": 25.067862175159178,
+  "force_mag_ratio": 0.5995800459623073,
+  "coverage_90": 0.9404761904761905,
+  "nll": -9.108805708161333
+ },
+ "palm": {
+  "f1": 0.7852631578947369,
+  "precision": 0.9638242894056848,
+  "recall": 0.6625222024866785,
+  "false_alarm_rate": 0.005259203606311044,
+  "n_contact_steps": 563.0,
+  "latency_ms": [
+   20.0,
+   548.0
+  ],
+  "n_onsets": 2.0,
+  "onset_detect_rate": 1.0,
+  "ttd_ms": 284.0,
+  "err_map_mm": 19.549960650195732,
+  "err_mean_mm": 21.540091444720996,
+  "geodesic_map_mm": 22.054822271136533,
+  "force_angle_deg": 7.100333364167913,
+  "force_mag_ratio": 1.0867283321355945,
+  "coverage_90": 0.5710455764075067,
+  "nll": 7.2146798314690335
+ }
+}

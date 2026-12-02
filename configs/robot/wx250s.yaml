@@ -1,0 +1,26 @@
+# Trossen/Interbotix WidowX 250 s, Menagerie model (bodies prefixed "wx250s/"). Parallel-jaw rack gripper.
+# Smaller sibling of the ViperX: XM430-W350 servos (dual on the shoulder), XL430-W250 on wrist rotate and gripper.
+name: wx250s
+mjcf: trossen_wx250s/wx250s.xml
+root_body: wx250s/base_link
+joints: [waist, shoulder, elbow, forearm_roll, wrist_angle, wrist_rotate, left_finger, right_finger]
+couplings:
+  right_finger: {master: left_finger, ratio: -1.0}   # one servo drives both jaws
+groups:
+  left_jaw: [wx250s/left_finger_link]
+  right_jaw: [wx250s/right_finger_link]
+  palm: [wx250s/gripper_link]
+home: {waist: 0.0, shoulder: -0.6, elbow: 0.6, forearm_roll: 0.0, wrist_angle: 0.6, wrist_rotate: 0.0, left_finger: 0.03}
+sample_ranges:
+  waist: [-1.2, 1.2]
+  shoulder: [-1.0, 0.5]
+  elbow: [-0.6, 1.2]
+  forearm_roll: [-1.0, 1.0]
+  wrist_angle: [-0.8, 1.5]
+  wrist_rotate: [-1.5, 1.5]
+current:
+  # XM430-W350 ~1.8 N m/A (shoulder: two in parallel, 3.6); XL430-W250 ~1.0 N m/A. Gripper: rack, 0.02 m pinion.
+  kt: [1.8, 3.6, 1.8, 1.8, 1.8, 1.0, 50.0]
+  lsb: 2.69e-3
+  noise_std: 5.0e-3
+surface_points: 1500

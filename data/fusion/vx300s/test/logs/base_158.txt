@@ -1,0 +1,59 @@
+/export/home/kote/.conda/envs/svc/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+ep_00158.h5 {"left_jaw": {"f1": 0.688, "precision": 0.891, "recall": 0.56, "false_alarm_rate": 0.037, "onset_detect_rate": 0.75, "ttd_ms": 8.0, "err_map_mm": 20.416, "err_mean_mm": 9.183, "geodesic_map_mm": 21.814, "force_angle_deg": 20.975, "force_mag_ratio": 0.861, "coverage_90": 0.767, "nll": -5.267}, "right_jaw": {"f1": 0.0, "precision": 0.0, "false_alarm_rate": 0.024}, "palm": {"f1": 0.0, "precision": 0.0, "false_alarm_rate": 0.204}}
+{
+ "residual_rmse": [
+  0.55748460855204,
+  0.6787145477271695,
+  0.4008200136898577,
+  0.17441087749704154,
+  0.06169149506880427,
+  0.014915156858025275,
+  2.1474978349143936
+ ],
+ "left_jaw": {
+  "f1": 0.6877729257641921,
+  "precision": 0.8910891089108911,
+  "recall": 0.56,
+  "false_alarm_rate": 0.03666666666666667,
+  "n_contact_steps": 1125.0,
+  "latency_ms": [
+   4.0,
+   380.0,
+   8.0,
+   null
+  ],
+  "n_onsets": 4.0,
+  "onset_detect_rate": 0.75,
+  "ttd_ms": 8.0,
+  "err_map_mm": 20.416033616999325,
+  "err_mean_mm": 9.183347711859337,
+  "geodesic_map_mm": 21.813621171501143,
+  "force_angle_deg": 20.97470847687326,
+  "force_mag_ratio": 0.8609725566350872,
+  "coverage_90": 0.7666666666666667,
+  "nll": -5.267456315170152
+ },
+ "right_jaw": {
+  "f1": 0.0,
+  "precision": 0.0,
+  "recall": null,
+  "false_alarm_rate": 0.024496124031007753,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ },
+ "palm": {
+  "f1": 0.0,
+  "precision": 0.0,
+  "recall": null,
+  "false_alarm_rate": 0.20372093023255813,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ }
+}

@@ -1,0 +1,20 @@
+# Franka Panda + Panda gripper as built by robosuite 1.4 inside LIBERO (svc-libero env).
+# Same robot as panda_robosuite.yaml; robosuite 1.4 names the gripper without the arm prefix "right_".
+# There is no standalone MJCF: the nominal model is taken from the robosuite env (svc/data/robosuite_adapter.py).
+name: panda_libero
+mjcf: robosuite
+root_body: robot0_base
+joints: [robot0_joint1, robot0_joint2, robot0_joint3, robot0_joint4, robot0_joint5, robot0_joint6, robot0_joint7,
+         gripper0_finger_joint1, gripper0_finger_joint2]
+groups:
+  left_finger: [gripper0_leftfinger, gripper0_finger_joint1_tip]
+  right_finger: [gripper0_rightfinger, gripper0_finger_joint2_tip]
+  hand: [gripper0_right_gripper, robot0_right_hand]
+home: {}
+sample_ranges: {}
+current:
+  # Torque-controlled joints: "current" is the commanded motor torque (k_t = 1), with Franka-like noise.
+  kt: [1, 1, 1, 1, 1, 1, 1, 1, 1]
+  lsb: 1.0e-3
+  noise_std: 0.05
+surface_points: 1500

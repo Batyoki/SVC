@@ -1,0 +1,20 @@
+{
+ "task": "peg_insert",
+ "reward": "shaped",
+ "algo": "ppo",
+ "robot": "vx300s",
+ "obs": "oracle",
+ "seed": 0,
+ "env": null,
+ "steps": 8000000.0,
+ "envs": 16,
+ "n_steps": 256,
+ "batch": 4096,
+ "ckpt": 1000000,
+ "hours": 10.5,
+ "eval_only": false,
+ "eval_n": 300,
+ "resume": true,
+ "skip_done": true,
+ "eval_on_stop": false
+}

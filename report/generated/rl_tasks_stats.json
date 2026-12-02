@@ -1,0 +1,198 @@
+{
+ "compare": [
+  {
+   "task": "weight_sort",
+   "robot": "ViperX gripper",
+   "obs": "current",
+   "n_seeds": 3,
+   "n_blind": 3,
+   "placed": [
+    -0.10056311111111112,
+    -0.22666666666666668,
+    0.04222222222222223,
+    0.0858
+   ],
+   "wrong_bin": [
+    -0.08603088888888889,
+    -0.24666666666666667,
+    0.11555555555555555,
+    0.1929
+   ]
+  },
+  {
+   "task": "weight_sort",
+   "robot": "ViperX gripper",
+   "obs": "svc",
+   "n_seeds": 3,
+   "n_blind": 3,
+   "placed": [
+    0.2585764444444444,
+    0.14000000000000004,
+    0.3666666666666667,
+    1.0
+   ],
+   "wrong_bin": [
+    -0.17545444444444447,
+    -0.25333333333333335,
+    -0.1022222222222222,
+    0.0
+   ]
+  },
+  {
+   "task": "weight_sort",
+   "robot": "ViperX gripper",
+   "obs": "oracle",
+   "n_seeds": 3,
+   "n_blind": 3,
+   "placed": [
+    -0.08542000000000001,
+    -0.1888888888888889,
+    0.020000000000000004,
+    0.0564
+   ],
+   "wrong_bin": [
+    -0.030274444444444448,
+    -0.17777777777777778,
+    0.11555555555555558,
+    0.3478
+   ]
+  }
+ ],
+ "ablation": [
+  {
+   "task": "weight_sort",
+   "robot": "ViperX gripper",
+   "obs": "current",
+   "seed": 0,
+   "n": 150,
+   "placed": 0.0,
+   "placed_abl": 0.0,
+   "crushed": 0.0,
+   "crushed_abl": 0.02,
+   "changed": 0.13333333333333333,
+   "lost": 0,
+   "gained": 0,
+   "p": 1.0
+  },
+  {
+   "task": "weight_sort",
+   "robot": "ViperX gripper",
+   "obs": "current",
+   "seed": 1,
+   "n": 150,
+   "placed": 0.0,
+   "placed_abl": 0.0,
+   "crushed": 0.0,
+   "crushed_abl": 0.0,
+   "changed": 0.006666666666666667,
+   "lost": 0,
+   "gained": 0,
+   "p": 1.0
+  },
+  {
+   "task": "weight_sort",
+   "robot": "ViperX gripper",
+   "obs": "current",
+   "seed": 2,
+   "n": 150,
+   "placed": 0.22,
+   "placed_abl": 0.19333333333333333,
+   "crushed": 0.32,
+   "crushed_abl": 0.25333333333333335,
+   "changed": 0.38666666666666666,
+   "lost": 13,
+   "gained": 9,
+   "p": 0.5234670639038086
+  },
+  {
+   "task": "weight_sort",
+   "robot": "ViperX gripper",
+   "obs": "oracle",
+   "seed": 0,
+   "n": 150,
+   "placed": 0.17333333333333334,
+   "placed_abl": 0.17333333333333334,
+   "crushed": 0.29333333333333333,
+   "crushed_abl": 0.2866666666666667,
+   "changed": 0.35333333333333333,
+   "lost": 9,
+   "gained": 9,
+   "p": 1.0
+  },
+  {
+   "task": "weight_sort",
+   "robot": "ViperX gripper",
+   "obs": "oracle",
+   "seed": 1,
+   "n": 150,
+   "placed": 0.07333333333333333,
+   "placed_abl": 0.08,
+   "crushed": 0.17333333333333334,
+   "crushed_abl": 0.16,
+   "changed": 0.46,
+   "lost": 6,
+   "gained": 7,
+   "p": 1.0
+  },
+  {
+   "task": "weight_sort",
+   "robot": "ViperX gripper",
+   "obs": "oracle",
+   "seed": 2,
+   "n": 150,
+   "placed": 0.013333333333333334,
+   "placed_abl": 0.006666666666666667,
+   "crushed": 0.02666666666666667,
+   "crushed_abl": 0.0,
+   "changed": 0.2,
+   "lost": 2,
+   "gained": 1,
+   "p": 1.0
+  },
+  {
+   "task": "weight_sort",
+   "robot": "ViperX gripper",
+   "obs": "svc",
+   "seed": 0,
+   "n": 150,
+   "placed": 0.5,
+   "placed_abl": 0.1,
+   "crushed": 0.006666666666666667,
+   "crushed_abl": 0.12,
+   "changed": 0.74,
+   "lost": 65,
+   "gained": 5,
+   "p": 2.215352840138473e-14
+  },
+  {
+   "task": "weight_sort",
+   "robot": "ViperX gripper",
+   "obs": "svc",
+   "seed": 1,
+   "n": 150,
+   "placed": 0.34,
+   "placed_abl": 0.13333333333333333,
+   "crushed": 0.04,
+   "crushed_abl": 0.16,
+   "changed": 0.6333333333333333,
+   "lost": 36,
+   "gained": 5,
+   "p": 7.84157236921601e-07
+  },
+  {
+   "task": "weight_sort",
+   "robot": "ViperX gripper",
+   "obs": "svc",
+   "seed": 2,
+   "n": 150,
+   "placed": 0.4533333333333333,
+   "placed_abl": 0.06,
+   "crushed": 0.006666666666666667,
+   "crushed_abl": 0.05333333333333334,
+   "changed": 0.7866666666666666,
+   "lost": 63,
+   "gained": 4,
+   "p": 1.1067861037383775e-14
+  }
+ ]
+}

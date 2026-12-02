@@ -1,0 +1,106 @@
+% Full-system architecture of the SVC estimator (one servo read = one pass, every 4 ms).
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  >={Stealth[length=2.2mm]},
+  blk/.style={draw=#1!70!black, fill=#1!8, rounded corners=2pt, align=center, inner sep=3pt, line width=0.5pt},
+  blk/.default=gray,
+  hdr/.style={font=\sffamily\bfseries\footnotesize, align=center},
+  sig/.style={->, line width=0.6pt, draw=black!75},
+  opt/.style={->, line width=0.6pt, draw=black!55, dashed},
+  lab/.style={font=\sffamily\tiny, fill=white, inner sep=1pt, text=black!80},
+  sum/.style={circle, draw, fill=white, inner sep=0pt, minimum size=4.5mm, font=\sffamily\small},
+  container/.style={draw=#1!60!black, dashed, rounded corners=5pt, inner sep=6pt, line width=0.6pt},
+]
+% ----------------------------------------------------------- column 1: sensors
+\node[blk=teal, minimum width=3.3cm] (q)  at (0,0)     {\textbf{Encoder} $q$\\ 4096 counts/rev};
+\node[blk=teal, minimum width=3.3cm] (qd) at (0,-1.25) {\textbf{Velocity} $\dot q$\\ 0.229 rpm steps + noise};
+\node[blk=teal, minimum width=3.3cm] (i)  at (0,-2.5)  {\textbf{Present current} $i$\\ 2.69\,mA steps, $\sigma$=5\,mA};
+\node[container=teal, fit=(q)(qd)(i), label={[hdr, text=teal!50!black]above:Servo bus, every 4\,ms (250\,Hz)}] (bus) {};
+
+\node[blk=gray, minimum width=3.3cm] (mjcf) at (0,-4.6) {\textbf{Nominal robot MJCF}\\ robot only, no scene,\\ self-contact off};
+\node[blk=gray, minimum width=3.3cm] (calib) at (0,-6.5) {\textbf{Offline: $\sigma$ calibration}\\ contact-free residuals\\ $\sigma=\mathrm{std}+|\mathrm{mean}|$\\ moving / still, per joint};
+\node[blk=gray, minimum width=3.3cm] (surf) at (0,-8.75) {\textbf{Offline: surface set}\\ 1200--1500 area-uniform\\ samples per group, normals,\\ 8-NN graph, 64 anchors};
+
+% ----------------------------------------------------------- column 2: nominal dynamics
+\node[blk=blue, minimum width=3.6cm] (dyn) at (4.6,-1.0) {\textbf{Nominal dynamics}\\ \texttt{NominalDynamics.update}\\[1pt]
+  $M(q)=A^\top M_{\mathrm{full}}A$\\ $b=A^\top(C\dot q+g)$\\ $\tau_{\mathrm{pass}},\ \tau_{\mathrm{f,nom}}=F_c\tanh(\dot q/\epsilon)$};
+\node[blk=blue, minimum width=3.6cm] (tk) at (4.6,-3.55) {\textbf{Known torque}\\ $\tau_{\mathrm{known}}=k_t\,i+\tau_{\mathrm{pass}}-\tau_{\mathrm{f,nom}}$};
+\node[blk=blue, minimum width=3.6cm] (sblend) at (4.6,-5.3) {\textbf{Noise blend}\\ $w=\tanh(|\dot q|/2\epsilon)$\\ $\sigma=w\,\sigma_{\mathrm{move}}+(1-w)\,\sigma_{\mathrm{still}}$};
+\node[blk=blue, minimum width=3.6cm] (jac) at (4.6,-7.6) {\textbf{Point Jacobians}\\ $J_p(x)=J_p(o)-[x-o]_\times J_r$\\ \texttt{mj\_jacBody}, cached per body};
+
+% ----------------------------------------------------------- column 3: observers + friction
+\node[blk=orange, minimum width=3.7cm] (rawobs) at (10.0,-0.6) {\textbf{Raw momentum observer}\\ no friction correction\\ $\dot r_{\mathrm{raw}}=K(\tau_{\mathrm{ext}}+d-r_{\mathrm{raw}})$};
+\node[blk=orange, minimum width=3.7cm] (rls) at (10.0,-2.55) {\textbf{Friction RLS} (per joint)\\ $r_{\mathrm{raw},j}\approx\phi_{f,j}^\top\theta_j$, $\lambda$=0.9995\\
+  v1: only if all $P_g<0.2$, $|\dot q|>2\epsilon$\\ v2: + innovation gate $4\sigma$\\ v3: + constant (bias) column};
+\node[sum] (plus) at (10.0,-4.35) {$+$};
+\node[blk=orange, minimum width=3.7cm] (obs) at (10.0,-5.75) {\textbf{Main momentum observer}\\ $K=40\,\mathrm{s^{-1}}$ (25\,ms)\\ + output low-pass $\tau_f$=25\,ms};
+\node[blk=red, minimum width=3.7cm] (rhat) at (10.0,-7.45) {\textbf{External joint torque}\\ $\hat r\approx\tau_{\mathrm{ext}}\in\mathbb R^{n}$\\ (ViperX: $n=7$)};
+
+% ----------------------------------------------------------- column 4: localisation
+\node[blk=violet, minimum width=4.1cm] (cand) at (15.4,-0.55) {\textbf{Candidates per group $g$}\\ 300 particles $\cup$ 64 anchors\\ $\to$ world points $x$, normals $n$};
+\node[blk=violet, minimum width=4.1cm] (cone) at (15.4,-2.25) {\textbf{Friction-cone fit} (batched)\\ $e(x)=\min_{\lambda\ge0}\|\Sigma^{-\frac12}(r_g-J_p^\top D\lambda)\|^2$\\ 6 edges, $\mu$=0.6, FISTA 80 it.};
+\node[blk=violet, minimum width=4.1cm] (gibbs) at (15.4,-4.05) {\textbf{Gibbs sweeps} ($\times2$)\\ $r_g=\hat r-\sum_{h\ne g}\tau_h(x^\star_h)$\\ groups ordered by best fit alone};
+\node[blk=violet, minimum width=4.1cm] (det) at (15.4,-5.8) {\textbf{Detection}\\ $\Delta=e_{\mathrm{null}}-\min_x e(x)$\\ $P=\Delta^k/(\Delta^k+\theta^k)$, EMA 0.5};
+\node[blk=violet, minimum width=4.1cm] (pf) at (15.4,-7.75) {\textbf{Surface particle filter}\\ hop on 8-NN graph, 2\% fresh\\ $\log w\mathrel{+}=-e(x)/2T$\\ resample if ESS$<$150; anchor reseed};
+\node[container=violet, fit=(cand)(cone)(gibbs)(det)(pf), label={[hdr, text=violet!50!black]above:Localisation, for each contact group (left jaw, right jaw, palm)}] (loc) {};
+
+% ----------------------------------------------------------- column 5: outputs
+\node[blk=red, minimum width=3.4cm, anchor=north] (out) at (21.4,0.25) {\textbf{Per-group estimate}\\[2pt]
+  $P(\mathrm{contact})$\\ posterior mean $\bar x$\\ particle covariance\\ MAP point, normal\\ contact force $f$\\ CRLB covariance\\ evidence gap $\Delta$};
+\node[blk=gray, minimum width=3.4cm] (vis) at (21.4,-4.55) {\textbf{Optional: depth camera}\\ free-space prior\\ $e'(x)=e(x)-2T\log p(x)$\\ ``tip, not create''};
+\node[blk=gray, minimum width=3.4cm] (lrn) at (21.4,-6.35) {\textbf{Optional: learned prior}\\ Conv1d+GRU on\\ $[r,q,\dot q]_{t-31:t}$\\ weight $\beta$=0 (off)};
+\node[blk=gray, minimum width=3.4cm] (crlb) at (21.4,-8.05) {\textbf{CRLB}\\ $G=[J_r^\top(t_i\times f),\,J_p^\top]$\\ $(G^\top\Sigma^{-1}G+\Lambda_0)^{-1}$};
+
+% ----------------------------------------------------------- bottom row: consumers
+\node[blk=green, minimum width=3.3cm] (grip) at (0,-10.9) {\textbf{Grip force}\\ jaw: $|\hat r_{\mathrm{grip}}|/2$\\ finger: $\|(J_fJ_f^\top{+}\lambda_f I)^{-1}J_f\hat r_f\|$};
+\node[blk=green, minimum width=3.6cm] (ft) at (4.6,-10.9) {\textbf{Software F/T}\\ $W=(JJ^\top+\lambda I)^{-1}J\hat r_{\mathrm{arm}}$\\ $\lambda=10^{-4}$, tared in carry pose};
+\node[blk=green, minimum width=3.7cm] (plusch) at (10.0,-10.9) {\textbf{RL force channel} (\texttt{SVCPlus})\\ pose-bias RLS, payload $\hat m$,\\ onset, $P$, $\sigma_F$};
+\node[blk=green, minimum width=4.1cm] (ppo) at (15.4,-10.9) {\textbf{11 numbers to the PPO policy}\\ $F/5,\ M/0.5,\ $grip$/5,$\\ $2\hat m,\ 0.2\,$onset$,\ P,\ 0.2\,\sigma_F$};
+\node[blk=green, minimum width=3.4cm] (libero) at (21.4,-10.9) {\textbf{LIBERO overlay}\\ \texttt{svc\_point}: 6\,px blob,\\ opacity $0.85P$, force arrow};
+
+
+% ----------------------------------------------------------- arrows: sensors -> dynamics
+\draw[sig] (q.east) -- ++(0.35,0) |- ([yshift=4mm]dyn.west);
+\draw[sig] (qd.east) -- ++(0.55,0) |- ([yshift=-1mm]dyn.west);
+\draw[sig] (i.east) -- ++(0.75,0) |- (tk.west);
+\draw[sig] (mjcf.east) -- ++(0.35,0) |- ([yshift=-6mm]dyn.west);
+\draw[sig] (dyn) -- node[lab, right] {$\tau_{\mathrm{pass}},\tau_{\mathrm{f,nom}}$} (tk);
+\draw[sig] (calib.east) -- ++(0.35,0) |- ([yshift=-2mm]sblend.west);
+\draw[sig] (qd.east) -- ++(0.55,0) |- ([yshift=3mm]sblend.west);
+\draw[sig] (surf.east) -- ++(0.35,0) |- (jac.west);
+% dynamics -> observers
+\draw[sig] (tk.east) -- (6.85,-3.55) |- node[lab, pos=0.25, left] {$\tau_{\mathrm{known}}$} ([yshift=-1mm]rawobs.west);
+\draw[sig] (tk.east) -- (6.85,-3.55) |- (plus.west);
+\draw[sig] ([yshift=3mm]dyn.east) -- node[lab, above] {$M,\,b$} ([yshift=3mm]dyn.east -| rawobs.west);
+\draw[sig] ([yshift=3mm]dyn.east) -| (7.2,-5.55) -- node[lab, pos=0.6, above] {$M,\,b$} (obs.west |- 0,-5.55);
+\draw[sig] (rawobs) -- node[lab, right] {$r_{\mathrm{raw}}$} (rls);
+\draw[sig] (rls) -- node[lab, right] {$\phi^\top\hat\theta$} (plus);
+\draw[sig] (plus) -- (obs);
+\draw[sig] (obs) -- (rhat);
+\draw[sig] (sblend.east) -- node[lab, above, pos=0.4] {$\sigma$} (7.55,-5.3) |- ([yshift=-5mm]rls.west);
+% inputs to localisation: three channels
+\draw[sig] (rhat.east) -- (12.2,-7.45) |- node[lab, pos=0.78, above] {$\hat r$} ([yshift=2mm]gibbs.west);
+\draw[sig] (7.55,-5.3) -- (7.55,-6.6) -- (12.45,-6.6) |- node[lab, pos=0.8, above] {$\Sigma$} ([yshift=-2mm]cone.west);
+\draw[sig] (jac.east) -- ++(0.3,0) -- ++(0,-1.15) -- (12.7,-8.75) |- node[lab, pos=0.85, above] {$J_p,J_r$} ([yshift=2mm]cone.west);
+% inside localisation
+\draw[sig] (cand) -- (cone);
+\draw[sig] (cone) -- node[lab, right] {$e(x),\,f(x),\,\tau(x)$} (gibbs);
+\draw[sig] (gibbs) -- node[lab, right] {per group} (det);
+\draw[sig] (det) -- node[lab, right] {$-e/2T$, $P_{\mathrm{inst}}$} (pf);
+\draw[sig] (pf.east) -- ++(0.3,0) |- node[lab, pos=0.25, rotate=90, above] {next step: predict} (cand.east);
+% outputs / optional inputs
+\draw[sig] (loc.east |- out.west) -- (out.west);
+\draw[opt] (vis.west) -- node[lab, above] {$\log p(x)$} (loc.east |- vis.west);
+\draw[opt] (lrn.west) -- node[lab, above] {$\beta\log L_\theta$} (loc.east |- lrn.west);
+\draw[sig] (loc.east |- crlb.west) -- (crlb.west);
+% consumers
+\draw[sig] (rhat.south) -- (plusch.north);
+\draw[sig] ([xshift=-6mm]rhat.south) |- (4.6,-9.85) -- (ft.north);
+\draw[sig] ([xshift=-6mm]rhat.south) |- (0,-9.85) -- (grip.north);
+\node[lab] at (7.3,-9.85) {$\hat r_{\mathrm{arm}},\ \hat r_{\mathrm{grip}}$};
+\draw[sig] (ft) -- node[lab, above] {$W$} (plusch);
+\draw[sig] (plusch) -- (ppo);
+\draw[sig] (grip.south) -- ++(0,-0.45) -| (plusch.south);
+\draw[sig] (out.east) -- ++(0.35,0) |- (libero.east);
+\node[lab, rotate=90] at (23.45,-6.5) {MAP point, $P$, $f$};
+\end{tikzpicture}

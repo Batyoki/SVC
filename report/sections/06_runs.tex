@@ -1,0 +1,87 @@
+\section{Stages and run log}
+\label{sec:runs}
+
+\subsection{Timeline}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+date & stage \\
+\midrule
+2026-10-27 & Fresh BTP workspace; older work moved to \code{pre-BTP}. Environments \code{svc}, \code{svc-libero},
+\code{svc-lerobot} built. LIBERO-Object demos downloaded and replayed (458/500 usable). \\
+2026-10-28/29 & Estimator complete (observer, friction ID, cone likelihood, Hill detection, particle filter, CRLB);
+probe datasets (200 episodes each, VX300s and LEAP); per-robot tuning with the $\le$5\% false-alarm rule;
+LIBERO estimates tuned ($T{=}10$, $\theta{=}64$). Observability maps. \\
+2026-10-30 & G0 finished: oracle 0.887 vs.\ plain 0.727. v2 datasets rendered (arrow cap 15\%, blob fade-out;
+render job 34506). Main sweep launched: 21 cells in jobs 34507--34517 (two cells per GPU). \\
+2026-10-31 & Job 34514 crashed at evaluation (OpenCV~5 rejected a NumPy alpha; fixed). 34\,GB of finished data
+archived to the login node's NVMe. Wave~A (robustness study) built and smoke-tested. Simulation roadmap written
+(\code{docs/ROADMAP_SIM.md}). \\
+2026-11-01 & Sweep seeds 0--2 done. Eval-only re-scoring of the two crashed cells and epoch-40 checkpoints
+(34533). Seeds 3--4 for all eight conditions (34534--34541). Wave~A queued (34542--34555). Feasibility studies for
+the next contribution (\S\ref{sec:novelty}). This report started. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{SLURM run registry}
+Cluster: node1 (4$\times$A100), node2 (2$\times$H100); one GPU job per user per partition (\code{gpu-a100},
+\code{gpu-h100}, \code{gpu}), 12\,h limit; the \code{cpu} partition has a 10-minute limit and is often blocked by
+GPU-partition reservations.
+
+\begin{center}\small
+\begin{longtable}{@{}llp{5.2cm}lp{3.6cm}@{}}
+\toprule
+job & partition & what & state & result \\
+\midrule
+\endhead
+34494, 34506 & a100 & render condition datasets (G0 extras; v2) & done & 7 conditions $\times$ 7\,GB \\
+34507 & a100 & cells 3, 4: markers s0, s1 & done & 0.500, 0.675 \\
+34508 & h100 & cells 5, 6: markers s2, current-in-state s0 & done & 0.785, 0.415 \\
+34509 & gpu & cells 7, 8: current-in-state s1, s2 & done & 0.880, 0.670 \\
+34510 & a100 & cells 9, 10: ec2c s0, s1 & done & 0.855, 0.870 \\
+34511 & h100 & cells 11, 12: ec2c s2, binary s0 & done & 0.585, 0.590 \\
+34512 & gpu & cells 13, 14: binary s1, s2 & done & 0.905, 0.820 \\
+34513 & a100 & cells 15, 16: SVC point s0, s1 & done & 0.935, 0.940 \\
+34514 & h100 & cells 17, 18: SVC point s2, SVC posterior s0 & \textbf{failed at eval} & trained; re-scored in 34533 \\
+34515 & gpu & cells 19, 20: SVC posterior s1, s2 & done & 0.890, 0.735 \\
+34516 & a100 & cells 21, 22: oracle s0, s1 & done & 0.695, 0.930 \\
+34517 & h100 & cell 23: oracle s2 & done & 0.870 \\
+34533 & a100 & eval-only: cells 17, 18 at epoch 50; epoch 40 of cells 3--23 & running & 17: 0.900, 18: 0.790 \\
+34534--36 & h100 & seeds 3--4: plain, SVC point, ec2c & running/queued & \\
+34537--39 & gpu & seeds 3--4: oracle, SVC posterior, binary & queued & \\
+34540--41 & a100 & seeds 3--4: markers, current-in-state (after 34533) & queued & \\
+34542--55 & cpu & Wave~A (14 chained 10-minute packs) & queued & \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection{Engineering log: problems found and fixed}
+\begin{center}\small
+\begin{longtable}{@{}p{3.6cm}p{5cm}p{6.2cm}@{}}
+\toprule
+problem & symptom & fix \\
+\midrule
+\endhead
+Velocity noise in the observer & 4\,N\,m residual floor (Panda) & 25\,ms output low-pass (1.0\,N\,m); off for LEAP \\
+Friction model error & 0.9\,N\,m residual on VX300s elbow & online friction ID on contact-free sliding \\
+Friction ID on the gripper & $\sigma$ 0.33$\to$0.44, jaw F1 down & exclude the gripper \\
+Ghost blobs & $P=0.27$ with zero evidence & zero-anchored Hill curve \\
+Tuning rule & ``best F1'' chose 27\% false alarms & best F1 with false alarms $\le$5\% \\
+LIBERO hand false alarms & 37\% & $\theta=64$, $T=10$ tuned on demos 3--12 \\
+Learned term looked good & window-level split leaked episodes & episode-level split; term off \\
+Replay divergence flags & velocities in the state error & compare qpos only \\
+robosuite 1.4 vs.\ 1.5 & different joint names and \code{mj_fullM} & separate \code{panda_libero} spec, wrappers \\
+DataLoader workers & h5py handles unpicklable; lost obs registry & \code{__getstate__}/\code{__setstate__} patches \\
+G0 weights not saved & \code{eval_every = epochs+1} & save every 10 epochs (G0 success numbers stay valid) \\
+Wrist-camera arrows & arrows spanned half the 128-px image & cap at 15\% of image width (v2) \\
+Square blob edges & truncated Gaussian & fade to 0 on the $2\sigma$ ellipse \\
+Render crash (markers) & point in front of the camera overflowed int32 & skip non-finite/off-image points \\
+Silent render failure & dependent training could start on missing data & render job fails if any condition fails \\
+OpenCV 5 overlay crash (34514) & \code{addWeighted} rejected a NumPy alpha at live evaluation & cast to float; eval-only re-scoring from saved weights \\
+Disk at 89\% & 99\,GB project on shared \code{/export} & finished data to node-local NVMe (symlinks); BERT caches deduplicated (hard links) \\
+CPU partition starvation & 10-minute CPU jobs wait behind GPU reservations & Wave~A chained with \texttt{singleton}; can also run inside GPU jobs \\
+Analysis slip & epoch-40 vs.\ 50 compared across different seeds (looked like $\pm$0.27) & tables now generated from logs keyed by seed (\code{report_tables.py}) \\
+\bottomrule
+\end{longtable}
+\end{center}

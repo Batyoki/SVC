@@ -1,0 +1,9 @@
+- robot=vx300s
+- task=probe_vx300s
+- estimator=vx300s
+- probe_dir=data/probe/vx300s
+- n_episodes=1
+- episode_offset=194
+- est_dir=data/fusion/vx300s/test/cam2_sup10
+- skip_existing=true
+- vision={cameras:[front,side],eps:0.05,support_gain:10}

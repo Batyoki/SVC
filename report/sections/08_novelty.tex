@@ -1,0 +1,164 @@
+\section{Proposed contribution: visuo-proprioceptive contact inference}
+\label{sec:novelty}
+
+\subsection{Motivation: each sense fails where the other succeeds}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & camera (RGB-D) & servo current (\svc) \\
+\midrule
+sees & scene geometry: where objects are, where the robot surface is close to them & whether a group is
+touched, how hard, the force direction \\
+fails & the contact itself (occluded, millimetre gaps: touching vs.\ hovering 3\,mm away), force & location
+(20--40\,mm), left/right jaw symmetry (46\% confusion in the push smoke test), fixed or proximal links \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent The two are complementary in a precise sense: the camera constrains \emph{where} contact can be, the
+current decides \emph{whether} and \emph{how hard} it is. Neither alone gives a calibrated contact and force
+estimate on a low-cost arm.
+
+\subsection{Idea}
+\paragraph{(1) Free-space contact prior from the camera.} From depth (and the robot's known rendering mask) build,
+for every robot-surface sample $x$, a three-way label: \emph{observed free} (the camera sees empty space around $x$
+within the depth noise $d$), \emph{near an observed surface}, or \emph{unobserved} (occluded). The prior is
+\[
+p_{\text{vis}}(x) \propto
+\begin{cases}
+\epsilon & x \text{ observed free (no object within } d)\\
+\exp\!\big(-\phi(x)^2/2\sigma_d^2\big) & x \text{ near an observed surface, } \phi = \text{distance to the scene cloud}\\
+1 & x \text{ unobserved (occluded): left to the current}
+\end{cases}
+\]
+The third case is the key design choice: the camera only \emph{rules out} contact where it actually sees free space,
+so a contact hidden behind the object --- the situation that motivates visible contact in the first place --- is
+not suppressed, and the current decides it.
+
+\paragraph{(2) Fusion.} The particle filter's weights become $L_{\text{cur}}(x)\,p_{\text{vis}}(x)$, and the
+detection evidence is computed over the vision-feasible set. This (a) resolves jaw symmetry and proximal-link
+ambiguity, (b) vetoes false alarms where the camera sees nothing nearby, and (c) lets the current veto
+``visually touching'' cases with no force (hovering).
+
+\paragraph{(3) A calibrated software F/T sensor.} From the fused contact point $x$ and the cone fit $f$, the wrench
+at the wrist is $W = [f;\ (x - o)\times f]$ with propagated covariance. Split conformal
+calibration~\citep{angelopoulos2021conformal} on validation episodes scales the location and force covariances so
+that the drawn 90\% regions contain the truth with a finite-sample guarantee (today the coverage is 0.7--0.8).
+
+\paragraph{(4) Use in learning.} (a) Imitation: the sharper, calibrated posterior is drawn into the images (\svc{}
+overlay). (b) Reinforcement learning with a force constraint: a constrained MDP whose cost is the probability that
+the contact force exceeds a limit, computed from the calibrated sensorless wrench, optimised by Lagrangian
+PPO~\citep{schulman2017ppo}. Compared observation/constraint sources: none, current-only, fused (ours), true F/T
+sensor (oracle). This tests whether a sensorless, \emph{calibrated} force estimate is good enough to make RL
+gentle without F/T hardware.
+
+\subsection{Feasibility evidence (done, 2026-11-01)}
+\paragraph{Is active probing worth learning? Largely no.} The C2 maps showed that moving during a contact lowers the
+location bound. A natural RL idea is a probe policy that \emph{chooses} information-maximising micro-motions. We
+compared, on the CRLB, a pool of 48 small probing poses (same size as in C2; 4 poses per contact): random poses vs.\
+greedily chosen ones, either for the whole group or for the 30\,mm neighbourhood of the true contact (what a probe
+policy holding a coarse posterior could target).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Median CRLB location std [mm] with 4 probing poses (\code{analysis/active_probe_feasibility.py}).}
+\label{tab:active}
+\input{generated/active_probe}
+\end{table}
+
+\noindent Moving at all roughly halves the bound on the VX300s (21$\to$11\,mm), but choosing the poses adds only
+0--16\% over random poses (largest: LEAP thumb, 25$\to$21\,mm). \textbf{Design rule}: a generic dither during
+contact captures most of the benefit; a learned probe policy is not a strong contribution and is dropped. This
+negative result is itself worth reporting.
+
+\paragraph{How much can the camera narrow down contact? A lot, for the hard cases.} On 40 held-out VX300s probe
+episodes we computed, at every single-group contact step, which robot-surface points lie within the depth noise $d$
+of an obstacle (true geometry, i.e.\ an upper bound for a real depth camera; no occlusion modelled yet).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Geometric contact prior from scene geometry (\code{analysis/vision_prior_feasibility.py}). Support radius:
+distance from the true contact to the farthest point the prior still allows.}
+\label{tab:vision}
+\input{generated/vision_prior}
+\end{table}
+
+\noindent At 2--5\,mm depth noise the prior rules out every \emph{other} group in 91--97\% of contact steps, which
+directly removes the jaw confusion, and limits the touched group to a patch of median radius 11--19\,mm. The
+current-based likelihood is mostly ambiguous \emph{along} the line of action of the force, while the geometric
+patch is transverse to it, so the fused error should fall well below either alone. Measuring that is the first
+experiment.
+
+\subsection{F1 implementation (2026-11-01)}
+\label{sec:fusion:impl}
+\begin{itemize}
+\item \textbf{Depth without GL} (\code{svc/vision/free_space.py}): each camera's depth image is ray-cast with MuJoCo's
+\code{mj_multiRay}, one ray per pixel centre (128$\times$128), with Gaussian depth noise and optional holes. It
+needs no OpenGL, so it runs on the login node and in CPU jobs ($\approx$25\,ms per frame for two cameras).
+\item \textbf{Scene rebuilt from each episode's metadata}: robot, obstacles and the probe cameras (front, side);
+optionally an ALOHA-style wrist camera mounted on the gripper.
+\item \textbf{Labels}: for every surface sample $x$ the point $y = x + 5\,\text{mm}\cdot n$ is FREE (the camera sees
+past it), SUPPORT (an object surface is there) or UNKNOWN (outside the image, hidden behind the object or the robot).
+Only FREE is penalised; an optional erosion keeps the edge of a contact patch from being ruled out by one pixel.
+\item \textbf{Fusion}: \code{SVCEstimator.set_vision_prior} adds $-2T\log p(x)$ to the cone-fit error of every
+candidate, so the prior shapes the evidence gap (detection), the competition between groups and the particle
+weights. Camera frames arrive every 10 estimator steps (25\,Hz).
+\item \textbf{Evaluation}: \code{scripts/eval_estimator.py 'vision=\{...\}'} stores the camera label of the true
+contact at every step; \code{analysis/fusion_report.py} compares runs (F1, false alarms, location error, cross-group
+confusion, error split by camera label).
+\end{itemize}
+
+\paragraph{First measurements (episodes 100--109, two fixed cameras).} The camera wrongly labels the true contact
+point FREE in 3\% of contact steps without erosion and in 0\% with it, but sees only 12--30\% of the gripper
+surface's surroundings as free (vs.\ 91--97\% for the geometric upper bound): the jaws hide each other and the
+contact. A wrist camera raises this to 17--44\%. Tuning-split results: \S\ref{sec:upcoming}.
+
+\subsection{Why this is new}
+\begin{itemize}
+\item Contact particle filters~\citep{manuelli2016cpf,mcpep2023} use joint torques only; we add a camera
+\emph{free-space} prior that never suppresses occluded contacts.
+\item \emph{Visible Touch}~\citep{visibletouch2026} renders tactile-sensor readings into images; we render a
+\emph{sensorless, calibrated posterior}.
+\item Learned vision--torque fusion inside the policy~\citep{seefeel2026} gives no explicit contact, force or
+uncertainty; ours is an explicit, inspectable estimator usable by any policy and by RL constraints.
+\item Software force sensing from motor current exists for collision detection~\citep{haddadin2017collision}; we
+provide contact location, a wrist wrench and conformal coverage guarantees, from hobby servos.
+\end{itemize}
+
+\subsection{Paper plan}
+\paragraph{Working title.} \emph{Look Where It Can Touch, Feel Whether It Does: Visuo-Proprioceptive Contact
+Sensing from Servo Current for Visuomotor Learning.}
+
+\paragraph{Claims to establish.}
+\begin{enumerate}
+\item Fusion reduces location error and jaw confusion relative to current-only and vision-only baselines, across
+VX300s, WX250s, LEAP and Panda, including occluded contacts.
+\item Conformal calibration gives the stated coverage on held-out data, also under the Wave~A realism effects.
+\item The software wrist F/T estimate tracks a simulated F/T sensor (error vs.\ force level, bandwidth).
+\item Imitation: the fused overlay closes more of the plain$\to$oracle gap than the current-only overlay (LIBERO-Object,
+5 seeds), and the degraded-oracle curve places both on the accuracy--benefit curve.
+\item RL: with the calibrated sensorless force constraint, force violations fall to near the true-F/T level at
+similar task success.
+\end{enumerate}
+
+\paragraph{Experiments and cost.}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+step & work & compute \\
+\midrule
+F1 & render depth + segmentation in probe episodes; free-space labelling; fused particle weights; occlusion test set
+(camera behind the object) & CPU, 1--2 days \\
+F2 & conformal calibration of location and force covariances; coverage under Wave~A effects & CPU, hours \\
+F3 & wrist F/T sensor site in the MJCF; wrench error metrics & CPU, hours \\
+F4 & LIBERO: fused overlay datasets + live fused estimator; 5 seeds & GPU, $\sim$2 days \\
+F5 & RL: VX300s gentle-place / insertion / wiping tasks; Lagrangian PPO with 4 constraint sources $\times$ 3 seeds & GPU, 3--4 days \\
+F6 & degraded-oracle curve (location noise 0--8\,cm, dropout 0--50\%) & GPU, $\sim$2 days \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Risks.} (i) Real depth cameras have holes and fail on thin or shiny objects: handled by the
+``unobserved'' class and measured with simulated depth noise and dropout. (ii) The wrist camera sits close to the
+gripper and may see little: use the external camera(s) as in LIBERO and ALOHA. (iii) RL with images is costly:
+use state + estimated wrench for the RL experiments, images only for imitation.

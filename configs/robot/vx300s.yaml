@@ -1,0 +1,26 @@
+# Trossen/Interbotix ViperX 300 s (MERLIN follower arm), Menagerie model. Parallel-jaw gripper.
+name: vx300s
+mjcf: trossen_vx300s/vx300s.xml
+root_body: base_link
+joints: [waist, shoulder, elbow, forearm_roll, wrist_angle, wrist_rotate, left_finger, right_finger]
+couplings:
+  right_finger: {master: left_finger, ratio: -1.0}   # one Dynamixel drives both jaws
+groups:
+  left_jaw: [left_finger_link]
+  right_jaw: [right_finger_link]
+  palm: [gripper_link, gripper_prop_link]
+home: {waist: 0.0, shoulder: -0.6, elbow: 0.6, forearm_roll: 0.0, wrist_angle: 0.6, wrist_rotate: 0.0, left_finger: 0.04}
+sample_ranges:   # random probing poses; joints not listed use their MJCF range
+  waist: [-1.2, 1.2]
+  shoulder: [-1.0, 0.5]
+  elbow: [-0.6, 1.2]
+  forearm_roll: [-1.0, 1.0]
+  wrist_angle: [-0.8, 1.5]
+  wrist_rotate: [-1.5, 1.5]
+current:
+  # XM540-W270 (waist, shoulder, elbow): ~2.4 N m/A; XM430-W350 (wrist, gripper): ~1.8 N m/A.
+  # Gripper is a rack drive: force per amp ~ 1.8 / 0.02 m pinion.
+  kt: [2.4, 2.4, 2.4, 1.8, 1.8, 1.8, 90.0]
+  lsb: 2.69e-3
+  noise_std: 5.0e-3
+surface_points: 1500

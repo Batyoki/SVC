@@ -1,0 +1,25 @@
+# Root Hydra config. Example: python scripts/collect_probe.py robot=leap_right task=probe_leap n_episodes=100
+defaults:
+  - robot: vx300s
+  - task: probe_vx300s
+  - estimator: default
+  - overlay: default
+  - _self_
+
+seed: 0
+n_episodes: 4
+episode_offset: 0           # SLURM arrays: episode index = episode_offset + i
+data_root: ${oc.env:SVC_DATA,${hydra:runtime.cwd}/data}
+probe_dir: ${data_root}/probe/${robot.name}
+est_dir: ${data_root}/estimates/${robot.name}
+calib_file: ${data_root}/calib/${robot.name}.yaml
+learned_model: ${data_root}/models/${robot.name}_learned.pt
+epochs: 20
+skip_existing: false       # eval_estimator: keep episodes already estimated (resumable CPU shards)
+vision: null                # camera free-space prior, e.g. vision={cameras:[front,side,wrist],eps:0.05}
+
+hydra:
+  run:
+    dir: outputs/${hydra:job.name}/${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    chdir: false

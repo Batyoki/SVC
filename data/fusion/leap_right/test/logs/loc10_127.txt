@@ -1,0 +1,89 @@
+/export/home/kote/.conda/envs/svc/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+ep_00127.h5 {"index": {"false_alarm_rate": 0.0}, "middle": {"false_alarm_rate": 0.0}, "ring": {"false_alarm_rate": 0.0}, "thumb": {"f1": 0.969, "precision": 0.953, "recall": 0.985, "false_alarm_rate": 0.044, "onset_detect_rate": 1.0, "ttd_ms": 32.0, "err_map_mm": 18.461, "err_mean_mm": 18.501, "geodesic_map_mm": 21.4, "force_angle_deg": 16.203, "force_mag_ratio": 0.71, "coverage_90": 0.643, "nll": 2.177}, "palm": {"false_alarm_rate": 0.0}}
+{
+ "residual_rmse": [
+  0.0021589553464873797,
+  0.0005591851119189836,
+  0.0012064018127965095,
+  0.0005810058967147629,
+  0.006136686422762643,
+  0.0005474251568991145,
+  0.0016451913484673583,
+  0.0005394906603455394,
+  0.001132880959918185,
+  0.0005391895797327885,
+  0.0011613130300075509,
+  0.0005513117417293357,
+  7.988511491892164,
+  1.3501373422390843,
+  6.3155370607207315,
+  0.014192615184079802
+ ],
+ "index": {
+  "f1": null,
+  "precision": null,
+  "recall": null,
+  "false_alarm_rate": 0.0,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ },
+ "middle": {
+  "f1": null,
+  "precision": null,
+  "recall": null,
+  "false_alarm_rate": 0.0,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ },
+ "ring": {
+  "f1": null,
+  "precision": null,
+  "recall": null,
+  "false_alarm_rate": 0.0,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ },
+ "thumb": {
+  "f1": 0.9687399291008701,
+  "precision": 0.9530754597336716,
+  "recall": 0.9849279161205766,
+  "false_alarm_rate": 0.04355503237198352,
+  "n_contact_steps": 1526.0,
+  "latency_ms": [
+   64.0,
+   20.0,
+   32.0
+  ],
+  "n_onsets": 3.0,
+  "onset_detect_rate": 1.0,
+  "ttd_ms": 32.0,
+  "err_map_mm": 18.461175882940037,
+  "err_mean_mm": 18.501254156695897,
+  "geodesic_map_mm": 21.400221910367975,
+  "force_angle_deg": 16.202992406229313,
+  "force_mag_ratio": 0.7100992708939354,
+  "coverage_90": 0.6433799068529608,
+  "nll": 2.17725096428194
+ },
+ "palm": {
+  "f1": null,
+  "precision": null,
+  "recall": null,
+  "false_alarm_rate": 0.0,
+  "n_contact_steps": 0.0,
+  "latency_ms": [],
+  "n_onsets": 0.0,
+  "onset_detect_rate": null,
+  "ttd_ms": null
+ }
+}

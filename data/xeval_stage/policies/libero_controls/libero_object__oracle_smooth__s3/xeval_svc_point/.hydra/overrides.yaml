@@ -1,0 +1,11 @@
+- benchmark_name=LIBERO_OBJECT
+- policy=bc_transformer_policy
+- lifelong=multitask
+- seed=3
+- folder=/export/home/kote/yash/BTP/data/xeval_stage/policy_datasets_v2/libero_object/oracle_smooth
+- eval.n_eval=20
+- eval.num_procs=8
+- eval.eval=true
+- eval.eval_every=10
+- pretrain_model_path=/export/home/kote/yash/BTP/data/xeval_stage/policies/libero_controls/libero_object__oracle_smooth__s3/experiments/LIBERO_OBJECT/Multitask/BCTransformerPolicy_seed3/run_001/multitask_model_ep50.pth
+- train.n_epochs=0

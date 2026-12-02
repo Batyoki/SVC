@@ -1,0 +1,75 @@
+/export/home/kote/.conda/envs/svc/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+ep_00199.h5 {"left_jaw": {"f1": 0.951, "precision": 0.93, "recall": 0.972, "false_alarm_rate": 0.022, "onset_detect_rate": 1.0, "ttd_ms": 38.0, "err_map_mm": 41.475, "err_mean_mm": 40.691, "geodesic_map_mm": 45.819, "force_angle_deg": 2.932, "force_mag_ratio": 0.946, "coverage_90": 0.544, "nll": 23.619}, "right_jaw": {"f1": 0.953, "precision": 0.931, "recall": 0.975, "false_alarm_rate": 0.008, "onset_detect_rate": 1.0, "ttd_ms": 32.0, "err_map_mm": 16.72, "err_mean_mm": 11.308, "geodesic_map_mm": 18.613, "force_angle_deg": 20.121, "force_mag_ratio": 0.809, "coverage_90": 0.869, "nll": -8.665}, "palm": {"f1": 0.286, "precision": 0.189, "recall": 0.583, "false_alarm_rate": 0.009, "onset_detect_rate": 1.0, "ttd_ms": 20.0, "err_map_mm": 44.285, "err_mean_mm": 57.246, "geodesic_map_mm": 50.721, "force_angle_deg": 33.045, "force_mag_ratio": 0.38, "coverage_90": 0.143, "nll": -0.548}}
+{
+ "residual_rmse": [
+  0.2171027705117471,
+  0.41081675614074786,
+  0.4417551837765857,
+  0.070416775857436,
+  0.08973390165075522,
+  0.026663141552898714,
+  0.3497872427305086
+ ],
+ "left_jaw": {
+  "f1": 0.9505208333333334,
+  "precision": 0.9299363057324841,
+  "recall": 0.9720372836218375,
+  "false_alarm_rate": 0.02223120452708165,
+  "n_contact_steps": 751.0,
+  "latency_ms": [
+   52.00000000000001,
+   24.0
+  ],
+  "n_onsets": 2.0,
+  "onset_detect_rate": 1.0,
+  "ttd_ms": 38.0,
+  "err_map_mm": 41.475108985892994,
+  "err_mean_mm": 40.69147482344164,
+  "geodesic_map_mm": 45.81919364513334,
+  "force_angle_deg": 2.932251272769636,
+  "force_mag_ratio": 0.9461202129987569,
+  "coverage_90": 0.5438356164383562,
+  "nll": 23.618633929377104
+ },
+ "right_jaw": {
+  "f1": 0.9526717557251908,
+  "precision": 0.9313432835820895,
+  "recall": 0.975,
+  "false_alarm_rate": 0.007917383820998278,
+  "n_contact_steps": 320.0,
+  "latency_ms": [
+   32.0
+  ],
+  "n_onsets": 1.0,
+  "onset_detect_rate": 1.0,
+  "ttd_ms": 32.0,
+  "err_map_mm": 16.72024164393841,
+  "err_mean_mm": 11.308387973239393,
+  "geodesic_map_mm": 18.61332849319191,
+  "force_angle_deg": 20.120982913034798,
+  "force_mag_ratio": 0.8093316098150436,
+  "coverage_90": 0.8685897435897436,
+  "nll": -8.664963050604655
+ },
+ "palm": {
+  "f1": 0.2857142857142857,
+  "precision": 0.1891891891891892,
+  "recall": 0.5833333333333334,
+  "false_alarm_rate": 0.009337068160597572,
+  "n_contact_steps": 12.0,
+  "latency_ms": [
+   20.0
+  ],
+  "n_onsets": 1.0,
+  "onset_detect_rate": 1.0,
+  "ttd_ms": 20.0,
+  "err_map_mm": 44.28498713623884,
+  "err_mean_mm": 57.2455087592362,
+  "geodesic_map_mm": 50.720593215642765,
+  "force_angle_deg": 33.044575149556394,
+  "force_mag_ratio": 0.38004748903472835,
+  "coverage_90": 0.14285714285714285,
+  "nll": -0.5479072120762165
+ }
+}

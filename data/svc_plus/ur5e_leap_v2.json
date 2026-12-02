@@ -1,0 +1,1498 @@
+{
+ "robot": "ur5e_leap",
+ "episodes": 12,
+ "results": {
+  "basic": {
+   "contact_med_carry": 5.7708960877595,
+   "contact_rms_carry": 7.2719337674249935,
+   "false_carry": 0.0,
+   "grip_med": 4.419975807877674,
+   "grip_rms": 13.310428657083378,
+   "payload_err": 0.3875178214349675,
+   "touch_latency": 0.0,
+   "touch_miss": 0.0,
+   "wrench_med_carry": 5.528405730155205,
+   "wrench_med_free": 5.572473842617189,
+   "wrench_rms_carry": 7.3357426496128415,
+   "wrench_rms_free": 14.308939071297221,
+   "blown_share": 0.08333333333333333,
+   "max_wrench_med_free": 822.9516560648594,
+   "guards": [],
+   "episodes": [
+    {
+     "wrench_rms_free": 13.937461319908103,
+     "wrench_rms_carry": 11.647716639337743,
+     "wrench_med_free": 5.249842209374048,
+     "wrench_med_carry": 7.860600914275207,
+     "contact_rms_carry": 11.647450440206214,
+     "payload_err": 0.011968024604808506,
+     "contact_med_carry": 7.8620458789241985,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 0.0,
+     "grip_rms": 34.596953234172105,
+     "grip_med": 2.289160869986415
+    },
+    {
+     "wrench_rms_free": 11.897708302386233,
+     "wrench_rms_carry": 7.901772473205511,
+     "wrench_med_free": 4.856082848424055,
+     "wrench_med_carry": 5.262088117089354,
+     "contact_rms_carry": 7.915766703071338,
+     "payload_err": 0.3375500406318745,
+     "contact_med_carry": 4.94482751257005,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 0.0,
+     "grip_rms": 21.26917465427628,
+     "grip_med": 8.930386971811897
+    },
+    {
+     "wrench_rms_free": 14.68041682268634,
+     "wrench_rms_carry": 4.142501226907,
+     "wrench_med_free": 5.455591500738729,
+     "wrench_med_carry": 3.637466531294163,
+     "contact_rms_carry": 5.0153792951213605,
+     "payload_err": 0.5328118718480721,
+     "contact_med_carry": 4.511141015325325,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 10.440700044033617,
+     "grip_med": 9.119962880318097
+    },
+    {
+     "wrench_rms_free": 13.106913379672193,
+     "wrench_rms_carry": 10.666128307129808,
+     "wrench_med_free": 5.68935618449565,
+     "wrench_med_carry": 6.307627655714365,
+     "contact_rms_carry": 10.624048919018382,
+     "payload_err": 0.17530086342516546,
+     "contact_med_carry": 6.362748614029863,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 1.0,
+     "grip_rms": 14.056661178061963,
+     "grip_med": 3.8827889815154957
+    },
+    {
+     "wrench_rms_free": 8.785081136523036,
+     "wrench_rms_carry": 6.769712826020173,
+     "wrench_med_free": 7.881035177160492,
+     "wrench_med_carry": 5.0592552545624985,
+     "contact_rms_carry": 6.62810083177865,
+     "payload_err": 0.41114899744068106,
+     "contact_med_carry": 4.68090816910169,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 1.0,
+     "grip_rms": 14.078101784313146,
+     "grip_med": 5.418942853316462
+    },
+    {
+     "wrench_rms_free": 71.1054646853113,
+     "wrench_rms_carry": 2.156867598657866,
+     "wrench_med_free": 6.376168613764725,
+     "wrench_med_carry": 1.7404782701030812,
+     "contact_rms_carry": 4.874589068241238,
+     "payload_err": 1.0,
+     "contact_med_carry": 4.8914889026267065,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 10.360369211061503,
+     "grip_med": 11.575295915398168
+    },
+    {
+     "wrench_rms_free": 11.909248846226399,
+     "wrench_rms_carry": 8.858328422447482,
+     "wrench_med_free": 2.8507443767152605,
+     "wrench_med_carry": 6.797612693147807,
+     "contact_rms_carry": 8.859139115462868,
+     "payload_err": 0.005282386062668622,
+     "contact_med_carry": 6.806660744954312,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 13.310428657083378,
+     "grip_med": 4.419975807877674
+    },
+    {
+     "wrench_rms_free": 1434.5460188136892,
+     "wrench_rms_carry": 1585.095560710426,
+     "wrench_med_free": 822.9516560648594,
+     "wrench_med_carry": 1560.2518046364808,
+     "contact_rms_carry": 1356.8004880465242,
+     "payload_err": 245.20450731215692,
+     "contact_med_carry": 1316.8554426434694,
+     "false_carry": 1.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": NaN,
+     "grip_med": NaN
+    },
+    {
+     "wrench_rms_free": 64.49353898091394,
+     "wrench_rms_carry": 6.254723345491096,
+     "wrench_med_free": 8.640066574601661,
+     "wrench_med_carry": 5.794723343221056,
+     "contact_rms_carry": 6.1447900035182474,
+     "payload_err": 2.9648414810166654,
+     "contact_med_carry": 5.692716264050112,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 5.765958730397988,
+     "grip_med": 3.113541116463102
+    },
+    {
+     "wrench_rms_free": 15.446472208162579,
+     "wrench_rms_carry": 4.7295391420433335,
+     "wrench_med_free": 7.992947316345747,
+     "wrench_med_carry": 4.848950257435442,
+     "contact_rms_carry": 5.760874207154892,
+     "payload_err": 0.3638866454292539,
+     "contact_med_carry": 5.849075911468886,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 9.203424076102692,
+     "grip_med": 6.472355198635161
+    },
+    {
+     "wrench_rms_free": 12.398986806954683,
+     "wrench_rms_carry": 2.939467551751176,
+     "wrench_med_free": 2.5536139701461646,
+     "wrench_med_carry": 2.457841517156145,
+     "contact_rms_carry": 2.9090190869378976,
+     "payload_err": 1.5123229477191151,
+     "contact_med_carry": 2.445961700241873,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 7.229436895652569,
+     "grip_med": 2.695162169661625
+    },
+    {
+     "wrench_rms_free": 29.83765563961561,
+     "wrench_rms_carry": 9.302695033228163,
+     "wrench_med_free": 2.9484105606304953,
+     "wrench_med_carry": 8.3073173517359,
+     "contact_rms_carry": 9.29428877513716,
+     "payload_err": 0.06073311948660496,
+     "contact_med_carry": 8.300230201514575,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": -1.0,
+     "grip_rms": 18.50742393949014,
+     "grip_med": 1.9114819220584605
+    }
+   ]
+  },
+  "plus": {
+   "contact_auc": 0.9554314117612961,
+   "contact_med_carry": 4.177118573059967,
+   "contact_rms_carry": 6.706143126751181,
+   "false_carry": 0.0,
+   "grip_med": 4.423625353093811,
+   "grip_rms": 13.310958659319118,
+   "payload_err": 0.14705801064473198,
+   "touch_latency": 0.0,
+   "touch_miss": 0.0,
+   "wrench_med_carry": 5.118159148220937,
+   "wrench_med_free": 3.496769374251004,
+   "wrench_rms_carry": 6.705445447175176,
+   "wrench_rms_free": 9.884118631809306,
+   "blown_share": 0.08333333333333333,
+   "max_wrench_med_free": 666.3417878219507,
+   "guards": [
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 807
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1160
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 903
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1132
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1157
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1127
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1209
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 342
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1118
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1080
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1169
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1147
+    }
+   ],
+   "episodes": [
+    {
+     "wrench_rms_free": 9.669138931058313,
+     "wrench_rms_carry": 11.252008383650981,
+     "wrench_med_free": 3.5389063115060915,
+     "wrench_med_carry": 10.360487779461646,
+     "contact_rms_carry": 11.196801569849043,
+     "payload_err": 0.024907072152938668,
+     "contact_med_carry": 6.666295184590891,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 0.0,
+     "grip_rms": 34.59534184405129,
+     "grip_med": 2.2838974527332914,
+     "contact_auc": 0.9695238095238096
+    },
+    {
+     "wrench_rms_free": 4.135445760100465,
+     "wrench_rms_carry": 7.218627043204347,
+     "wrench_med_free": 1.5881866942299885,
+     "wrench_med_carry": 4.832094451824721,
+     "contact_rms_carry": 7.239343053543933,
+     "payload_err": 0.06728087056060793,
+     "contact_med_carry": 3.943182942543072,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 0.0,
+     "grip_rms": 21.270765019741805,
+     "grip_med": 8.924239340164746,
+     "contact_auc": 0.9508013795901805
+    },
+    {
+     "wrench_rms_free": 14.370262043869504,
+     "wrench_rms_carry": 2.3609427931402696,
+     "wrench_med_free": 6.126576075519106,
+     "wrench_med_carry": 1.111428204317816,
+     "contact_rms_carry": 3.647704765650184,
+     "payload_err": 0.9410720935147071,
+     "contact_med_carry": 3.2498263085535495,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 10.443605529429147,
+     "grip_med": 9.10556475420459,
+     "contact_auc": 0.9383174266525274
+    },
+    {
+     "wrench_rms_free": 5.844368390167458,
+     "wrench_rms_carry": 9.210141641437957,
+     "wrench_med_free": 2.6814122157842144,
+     "wrench_med_carry": 5.5818321356505205,
+     "contact_rms_carry": 9.207717151384688,
+     "payload_err": 0.02401520484285975,
+     "contact_med_carry": 3.7841079584706008,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 1.0,
+     "grip_rms": 14.061185130143171,
+     "grip_med": 3.9143741997228583,
+     "contact_auc": 0.9600614439324117
+    },
+    {
+     "wrench_rms_free": 9.386449120055401,
+     "wrench_rms_carry": 6.192263851146006,
+     "wrench_med_free": 4.967104338627983,
+     "wrench_med_carry": 5.404223844617153,
+     "contact_rms_carry": 6.172943199958429,
+     "payload_err": 0.0267713511187371,
+     "contact_med_carry": 3.962269484564793,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 1.0,
+     "grip_rms": 14.078254449432038,
+     "grip_med": 5.412660031545535,
+     "contact_auc": 0.9833943833943833
+    },
+    {
+     "wrench_rms_free": 35.94523851909521,
+     "wrench_rms_carry": 1.3530534991231415,
+     "wrench_med_free": 4.375899702273803,
+     "wrench_med_carry": 1.3082920155902644,
+     "contact_rms_carry": 4.406345179105031,
+     "payload_err": 0.8250620700811382,
+     "contact_med_carry": 4.39196766155514,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 10.354019820172907,
+     "grip_med": 11.573138494253254,
+     "contact_auc": 0.9942100909842845
+    },
+    {
+     "wrench_rms_free": 4.4167143774284865,
+     "wrench_rms_carry": 8.575325641515771,
+     "wrench_med_free": 1.3347489313740848,
+     "wrench_med_carry": 6.248886451918594,
+     "contact_rms_carry": 8.570425032290878,
+     "payload_err": 0.05057350197889997,
+     "contact_med_carry": 5.120847775483858,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 13.310958659319118,
+     "grip_med": 4.423625353093811,
+     "contact_auc": 0.9907738095238096
+    },
+    {
+     "wrench_rms_free": 1208.2471884540475,
+     "wrench_rms_carry": 809.7078304534231,
+     "wrench_med_free": 666.3417878219507,
+     "wrench_med_carry": 923.9986440497421,
+     "contact_rms_carry": 1002.8819544200452,
+     "payload_err": 193.90493648811935,
+     "contact_med_carry": 922.1476993602491,
+     "false_carry": 1.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": NaN,
+     "grip_med": NaN,
+     "contact_auc": 0.6365625
+    },
+    {
+     "wrench_rms_free": 26.924942235993694,
+     "wrench_rms_carry": 1.4621802088689067,
+     "wrench_med_free": 5.533472497113648,
+     "wrench_med_carry": 1.4929268632604589,
+     "contact_rms_carry": 1.406979084130737,
+     "payload_err": 0.6779782125035705,
+     "contact_med_carry": 1.4058407688295929,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 5.753577925408508,
+     "grip_med": 3.107854906457275,
+     "contact_auc": 0.9080882352941176
+    },
+    {
+     "wrench_rms_free": 10.099098332560299,
+     "wrench_rms_carry": 2.964652000977518,
+     "wrench_med_free": 3.454632436995917,
+     "wrench_med_carry": 2.845434245731487,
+     "contact_rms_carry": 4.862038356921412,
+     "payload_err": 0.9846722718179453,
+     "contact_med_carry": 4.876066512977882,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 9.202356028826348,
+     "grip_med": 6.462949601339921,
+     "contact_auc": 0.9028791565287916
+    },
+    {
+     "wrench_rms_free": 4.4634240481590775,
+     "wrench_rms_carry": 1.857821303093731,
+     "wrench_med_free": 1.466298655458153,
+     "wrench_med_carry": 1.5182647113243875,
+     "contact_rms_carry": 1.8590353875085206,
+     "payload_err": 0.22683515072885604,
+     "contact_med_carry": 1.497723761065159,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 7.228885630107539,
+     "grip_med": 2.696038387297257,
+     "contact_auc": 0.6053585423197492
+    },
+    {
+     "wrench_rms_free": 14.025059757128027,
+     "wrench_rms_carry": 9.409634866148762,
+     "wrench_med_free": 1.9535444151664212,
+     "wrench_med_carry": 11.739083725210541,
+     "contact_rms_carry": 9.382763740152278,
+     "payload_err": 0.04287613849063914,
+     "contact_med_carry": 7.867570329940926,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": -1.0,
+     "grip_rms": 18.507181652775632,
+     "grip_med": 1.9088457046722125,
+     "contact_auc": 0.9883075411446819
+    }
+   ]
+  },
+  "guard": {
+   "contact_auc": 0.9551284489754515,
+   "contact_med_carry": 3.95457587127997,
+   "contact_rms_carry": 6.883832704200472,
+   "false_carry": 0.0,
+   "grip_med": 4.423625353093811,
+   "grip_rms": 13.310958659319118,
+   "payload_err": 0.29907718220009816,
+   "touch_latency": 0.0,
+   "touch_miss": 0.0,
+   "wrench_med_carry": 5.202071671017799,
+   "wrench_med_free": 3.496769374251004,
+   "wrench_rms_carry": 6.920487590855422,
+   "wrench_rms_free": 10.01500665404205,
+   "blown_share": 0.08333333333333333,
+   "max_wrench_med_free": 676.9346096680201,
+   "guards": [
+    {
+     "gated": 1,
+     "resets": 0,
+     "fits": 806
+    },
+    {
+     "gated": 3,
+     "resets": 0,
+     "fits": 1157
+    },
+    {
+     "gated": 5,
+     "resets": 0,
+     "fits": 900
+    },
+    {
+     "gated": 5,
+     "resets": 0,
+     "fits": 1127
+    },
+    {
+     "gated": 335,
+     "resets": 0,
+     "fits": 822
+    },
+    {
+     "gated": 275,
+     "resets": 0,
+     "fits": 852
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1209
+    },
+    {
+     "gated": 0,
+     "resets": 137,
+     "fits": 0
+    },
+    {
+     "gated": 1,
+     "resets": 0,
+     "fits": 1117
+    },
+    {
+     "gated": 1,
+     "resets": 0,
+     "fits": 1079
+    },
+    {
+     "gated": 2,
+     "resets": 0,
+     "fits": 1167
+    },
+    {
+     "gated": 2,
+     "resets": 0,
+     "fits": 1145
+    }
+   ],
+   "episodes": [
+    {
+     "wrench_rms_free": 9.669138931058313,
+     "wrench_rms_carry": 11.252545156861135,
+     "wrench_med_free": 3.5389063115060915,
+     "wrench_med_carry": 10.361094553922591,
+     "contact_rms_carry": 11.196894723284316,
+     "payload_err": 0.025223654627897073,
+     "contact_med_carry": 6.666157062777836,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 0.0,
+     "grip_rms": 34.59534184405129,
+     "grip_med": 2.2838974527332914,
+     "contact_auc": 0.9694749694749695
+    },
+    {
+     "wrench_rms_free": 4.135445760100465,
+     "wrench_rms_carry": 7.218581813189278,
+     "wrench_med_free": 1.5881866942299885,
+     "wrench_med_carry": 4.832247806125631,
+     "contact_rms_carry": 7.239371731568877,
+     "payload_err": 0.06706670524438633,
+     "contact_med_carry": 3.9505498171602156,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 0.0,
+     "grip_rms": 21.270765019741805,
+     "grip_med": 8.924239340164746,
+     "contact_auc": 0.9502434570906878
+    },
+    {
+     "wrench_rms_free": 14.417292055289316,
+     "wrench_rms_carry": 2.3795335317702824,
+     "wrench_med_free": 6.352991478449955,
+     "wrench_med_carry": 1.2517180995623547,
+     "contact_rms_carry": 3.660926815539779,
+     "payload_err": 0.9484821338902497,
+     "contact_med_carry": 3.2677249429088513,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 10.44364710609528,
+     "grip_med": 9.105540398095929,
+     "contact_auc": 0.9387592788971368
+    },
+    {
+     "wrench_rms_free": 5.844368390167458,
+     "wrench_rms_carry": 9.20693347902896,
+     "wrench_med_free": 2.6814122157842144,
+     "wrench_med_carry": 5.57195727769891,
+     "contact_rms_carry": 9.20493473900179,
+     "payload_err": 0.024400055721618463,
+     "contact_med_carry": 3.7763841391295188,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 1.0,
+     "grip_rms": 14.061185130143171,
+     "grip_med": 3.9143741997228583,
+     "contact_auc": 0.960013440860215
+    },
+    {
+     "wrench_rms_free": 9.930914975523804,
+     "wrench_rms_carry": 6.622393368521566,
+     "wrench_med_free": 7.256711642271889,
+     "wrench_med_carry": 5.571895535909967,
+     "contact_rms_carry": 6.528293676832067,
+     "payload_err": 0.37392455894076293,
+     "contact_med_carry": 3.719925492738966,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 1.0,
+     "grip_rms": 14.078254449432038,
+     "grip_med": 5.412660031545535,
+     "contact_auc": 0.9835897435897436
+    },
+    {
+     "wrench_rms_free": 65.54236395159278,
+     "wrench_rms_carry": 2.414301071361031,
+     "wrench_med_free": 6.0729701947955155,
+     "wrench_med_carry": 2.455184419754022,
+     "contact_rms_carry": 4.020738077109744,
+     "payload_err": 0.9884605180798878,
+     "contact_med_carry": 3.958601925399724,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 10.354019820172907,
+     "grip_med": 11.573138494253254,
+     "contact_auc": 0.9942100909842845
+    },
+    {
+     "wrench_rms_free": 4.4167143774284865,
+     "wrench_rms_carry": 8.575325641515771,
+     "wrench_med_free": 1.3347489313740848,
+     "wrench_med_carry": 6.248886451918594,
+     "contact_rms_carry": 8.570425032290878,
+     "payload_err": 0.05057350197889997,
+     "contact_med_carry": 5.120847775483858,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 13.310958659319118,
+     "grip_med": 4.423625353093811,
+     "contact_auc": 0.9907738095238096
+    },
+    {
+     "wrench_rms_free": 1400.330718152106,
+     "wrench_rms_carry": 1563.5758490209284,
+     "wrench_med_free": 676.9346096680201,
+     "wrench_med_carry": 1310.999556209741,
+     "contact_rms_carry": 1352.5331127639508,
+     "payload_err": 446.7591239063579,
+     "contact_med_carry": 1310.062256216282,
+     "false_carry": 1.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": NaN,
+     "grip_med": NaN,
+     "contact_auc": 0.6365625
+    },
+    {
+     "wrench_rms_free": 52.86332328247719,
+     "wrench_rms_carry": 1.4592328297733823,
+     "wrench_med_free": 5.533472497113648,
+     "wrench_med_carry": 1.4932472771773164,
+     "contact_rms_carry": 1.4039237397077657,
+     "payload_err": 0.6779009354908426,
+     "contact_med_carry": 1.404020744887045,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 5.753577925408508,
+     "grip_med": 3.107854906457275,
+     "contact_auc": 0.9084558823529412
+    },
+    {
+     "wrench_rms_free": 10.099098332560299,
+     "wrench_rms_carry": 2.9723745148719707,
+     "wrench_med_free": 3.454632436995917,
+     "wrench_med_carry": 2.8495978360600516,
+     "contact_rms_carry": 4.866416167223109,
+     "payload_err": 0.9846875448885405,
+     "contact_med_carry": 4.882792703400099,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 9.202356028826348,
+     "grip_med": 6.462949601339921,
+     "contact_auc": 0.9036901865369019
+    },
+    {
+     "wrench_rms_free": 4.4634240481590775,
+     "wrench_rms_carry": 1.8553114145167087,
+     "wrench_med_free": 1.466298655458153,
+     "wrench_med_carry": 1.5162521916450693,
+     "contact_rms_carry": 1.8565504824681682,
+     "payload_err": 0.22422980545943344,
+     "contact_med_carry": 1.4912124902778616,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 7.228885630107539,
+     "grip_med": 2.696038387297257,
+     "contact_auc": 0.6031054075235109
+    },
+    {
+     "wrench_rms_free": 19.551529678051573,
+     "wrench_rms_carry": 9.407740196640304,
+     "wrench_med_free": 1.9535444151664212,
+     "wrench_med_carry": 11.739865107971596,
+     "contact_rms_carry": 9.38123494737214,
+     "payload_err": 0.04276061744147497,
+     "contact_med_carry": 7.868622496822393,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": -1.0,
+     "grip_rms": 18.507181652775632,
+     "grip_med": 1.9088457046722125,
+     "contact_auc": 0.9883566691230656
+    }
+   ]
+  },
+  "guard_cap4": {
+   "contact_auc": 0.9551284489754515,
+   "contact_med_carry": 3.95457587127997,
+   "contact_rms_carry": 6.883832704200472,
+   "false_carry": 0.0,
+   "grip_med": 4.423625353093811,
+   "grip_rms": 13.310958659319118,
+   "payload_err": 0.29907718220009816,
+   "touch_latency": 0.0,
+   "touch_miss": 0.0,
+   "wrench_med_carry": 5.202071671017799,
+   "wrench_med_free": 3.496769374251004,
+   "wrench_rms_carry": 6.920487590855422,
+   "wrench_rms_free": 10.706116054244756,
+   "blown_share": 0.08333333333333333,
+   "max_wrench_med_free": 672.1667562368108,
+   "guards": [
+    {
+     "gated": 1,
+     "resets": 0,
+     "fits": 806
+    },
+    {
+     "gated": 3,
+     "resets": 0,
+     "fits": 1157
+    },
+    {
+     "gated": 5,
+     "resets": 0,
+     "fits": 900
+    },
+    {
+     "gated": 5,
+     "resets": 0,
+     "fits": 1127
+    },
+    {
+     "gated": 335,
+     "resets": 0,
+     "fits": 822
+    },
+    {
+     "gated": 275,
+     "resets": 0,
+     "fits": 852
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1209
+    },
+    {
+     "gated": 0,
+     "resets": 137,
+     "fits": 0
+    },
+    {
+     "gated": 1,
+     "resets": 0,
+     "fits": 1117
+    },
+    {
+     "gated": 1,
+     "resets": 0,
+     "fits": 1079
+    },
+    {
+     "gated": 2,
+     "resets": 0,
+     "fits": 1167
+    },
+    {
+     "gated": 2,
+     "resets": 0,
+     "fits": 1145
+    }
+   ],
+   "episodes": [
+    {
+     "wrench_rms_free": 9.669138931058313,
+     "wrench_rms_carry": 11.252545156861135,
+     "wrench_med_free": 3.5389063115060915,
+     "wrench_med_carry": 10.361094553922591,
+     "contact_rms_carry": 11.196894723284316,
+     "payload_err": 0.025223654627897073,
+     "contact_med_carry": 6.666157062777836,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 0.0,
+     "grip_rms": 34.59534184405129,
+     "grip_med": 2.2838974527332914,
+     "contact_auc": 0.9694749694749695
+    },
+    {
+     "wrench_rms_free": 4.135445760100465,
+     "wrench_rms_carry": 7.218581813189278,
+     "wrench_med_free": 1.5881866942299885,
+     "wrench_med_carry": 4.832247806125631,
+     "contact_rms_carry": 7.239371731568877,
+     "payload_err": 0.06706670524438633,
+     "contact_med_carry": 3.9505498171602156,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 0.0,
+     "grip_rms": 21.270765019741805,
+     "grip_med": 8.924239340164746,
+     "contact_auc": 0.9502434570906878
+    },
+    {
+     "wrench_rms_free": 14.417292055289316,
+     "wrench_rms_carry": 2.3795335317702824,
+     "wrench_med_free": 6.352991478449955,
+     "wrench_med_carry": 1.2517180995623547,
+     "contact_rms_carry": 3.660926815539779,
+     "payload_err": 0.9484821338902497,
+     "contact_med_carry": 3.2677249429088513,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 10.44364710609528,
+     "grip_med": 9.105540398095929,
+     "contact_auc": 0.9387592788971368
+    },
+    {
+     "wrench_rms_free": 5.844368390167458,
+     "wrench_rms_carry": 9.20693347902896,
+     "wrench_med_free": 2.6814122157842144,
+     "wrench_med_carry": 5.57195727769891,
+     "contact_rms_carry": 9.20493473900179,
+     "payload_err": 0.024400055721618463,
+     "contact_med_carry": 3.7763841391295188,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 1.0,
+     "grip_rms": 14.061185130143171,
+     "grip_med": 3.9143741997228583,
+     "contact_auc": 0.960013440860215
+    },
+    {
+     "wrench_rms_free": 11.313133775929211,
+     "wrench_rms_carry": 6.622393368521566,
+     "wrench_med_free": 7.946173758209258,
+     "wrench_med_carry": 5.571895535909967,
+     "contact_rms_carry": 6.528293676832067,
+     "payload_err": 0.37392455894076293,
+     "contact_med_carry": 3.719925492738966,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 1.0,
+     "grip_rms": 14.078254449432038,
+     "grip_med": 5.412660031545535,
+     "contact_auc": 0.9835897435897436
+    },
+    {
+     "wrench_rms_free": 74.27042235243896,
+     "wrench_rms_carry": 2.414301071361031,
+     "wrench_med_free": 6.0729701947955155,
+     "wrench_med_carry": 2.455184419754022,
+     "contact_rms_carry": 4.020738077109744,
+     "payload_err": 0.9884605180798878,
+     "contact_med_carry": 3.958601925399724,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 10.354019820172907,
+     "grip_med": 11.573138494253254,
+     "contact_auc": 0.9942100909842845
+    },
+    {
+     "wrench_rms_free": 4.4167143774284865,
+     "wrench_rms_carry": 8.575325641515771,
+     "wrench_med_free": 1.3347489313740848,
+     "wrench_med_carry": 6.248886451918594,
+     "contact_rms_carry": 8.570425032290878,
+     "payload_err": 0.05057350197889997,
+     "contact_med_carry": 5.120847775483858,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 13.310958659319118,
+     "grip_med": 4.423625353093811,
+     "contact_auc": 0.9907738095238096
+    },
+    {
+     "wrench_rms_free": 1403.8439634028996,
+     "wrench_rms_carry": 1566.6585423229046,
+     "wrench_med_free": 672.1667562368108,
+     "wrench_med_carry": 1310.6283014205887,
+     "contact_rms_carry": 1352.1970317995977,
+     "payload_err": 449.34574737857713,
+     "contact_med_carry": 1309.6910214584614,
+     "false_carry": 1.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": NaN,
+     "grip_med": NaN,
+     "contact_auc": 0.6365625
+    },
+    {
+     "wrench_rms_free": 60.91107300094507,
+     "wrench_rms_carry": 1.4592328297733823,
+     "wrench_med_free": 5.533472497113648,
+     "wrench_med_carry": 1.4932472771773164,
+     "contact_rms_carry": 1.4039237397077657,
+     "payload_err": 0.6779009354908426,
+     "contact_med_carry": 1.404020744887045,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 5.753577925408508,
+     "grip_med": 3.107854906457275,
+     "contact_auc": 0.9084558823529412
+    },
+    {
+     "wrench_rms_free": 10.099098332560299,
+     "wrench_rms_carry": 2.9723745148719707,
+     "wrench_med_free": 3.454632436995917,
+     "wrench_med_carry": 2.8495978360600516,
+     "contact_rms_carry": 4.866416167223109,
+     "payload_err": 0.9846875448885405,
+     "contact_med_carry": 4.882792703400099,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 9.202356028826348,
+     "grip_med": 6.462949601339921,
+     "contact_auc": 0.9036901865369019
+    },
+    {
+     "wrench_rms_free": 4.4634240481590775,
+     "wrench_rms_carry": 1.8553114145167087,
+     "wrench_med_free": 1.466298655458153,
+     "wrench_med_carry": 1.5162521916450693,
+     "contact_rms_carry": 1.8565504824681682,
+     "payload_err": 0.22422980545943344,
+     "contact_med_carry": 1.4912124902778616,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 7.228885630107539,
+     "grip_med": 2.696038387297257,
+     "contact_auc": 0.6031054075235109
+    },
+    {
+     "wrench_rms_free": 27.743470011391523,
+     "wrench_rms_carry": 9.407740196640304,
+     "wrench_med_free": 1.9535444151664212,
+     "wrench_med_carry": 11.739865107971596,
+     "contact_rms_carry": 9.38123494737214,
+     "payload_err": 0.04276061744147497,
+     "contact_med_carry": 7.868622496822393,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": -1.0,
+     "grip_rms": 18.507181652775632,
+     "grip_med": 1.9088457046722125,
+     "contact_auc": 0.9883566691230656
+    }
+   ]
+  },
+  "guard_nogate": {
+   "contact_auc": 0.9554314117612961,
+   "contact_med_carry": 4.177118573059967,
+   "contact_rms_carry": 6.706143126751181,
+   "false_carry": 0.0,
+   "grip_med": 4.423625353093811,
+   "grip_rms": 13.310958659319118,
+   "payload_err": 0.14705801064473198,
+   "touch_latency": 0.0,
+   "touch_miss": 0.0,
+   "wrench_med_carry": 5.118159148220937,
+   "wrench_med_free": 3.496769374251004,
+   "wrench_rms_carry": 6.705445447175176,
+   "wrench_rms_free": 9.884118631809306,
+   "blown_share": 0.08333333333333333,
+   "max_wrench_med_free": 676.9346096680201,
+   "guards": [
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 807
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1160
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 903
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1132
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1157
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1127
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1209
+    },
+    {
+     "gated": 0,
+     "resets": 137,
+     "fits": 0
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1118
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1080
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1169
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1147
+    }
+   ],
+   "episodes": [
+    {
+     "wrench_rms_free": 9.669138931058313,
+     "wrench_rms_carry": 11.252008383650981,
+     "wrench_med_free": 3.5389063115060915,
+     "wrench_med_carry": 10.360487779461646,
+     "contact_rms_carry": 11.196801569849043,
+     "payload_err": 0.024907072152938668,
+     "contact_med_carry": 6.666295184590891,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 0.0,
+     "grip_rms": 34.59534184405129,
+     "grip_med": 2.2838974527332914,
+     "contact_auc": 0.9695238095238096
+    },
+    {
+     "wrench_rms_free": 4.135445760100465,
+     "wrench_rms_carry": 7.218627043204347,
+     "wrench_med_free": 1.5881866942299885,
+     "wrench_med_carry": 4.832094451824721,
+     "contact_rms_carry": 7.239343053543933,
+     "payload_err": 0.06728087056060793,
+     "contact_med_carry": 3.943182942543072,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 0.0,
+     "grip_rms": 21.270765019741805,
+     "grip_med": 8.924239340164746,
+     "contact_auc": 0.9508013795901805
+    },
+    {
+     "wrench_rms_free": 14.370262043869504,
+     "wrench_rms_carry": 2.3609427931402696,
+     "wrench_med_free": 6.126576075519106,
+     "wrench_med_carry": 1.111428204317816,
+     "contact_rms_carry": 3.647704765650184,
+     "payload_err": 0.9410720935147071,
+     "contact_med_carry": 3.2498263085535495,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 10.443605529429147,
+     "grip_med": 9.10556475420459,
+     "contact_auc": 0.9383174266525274
+    },
+    {
+     "wrench_rms_free": 5.844368390167458,
+     "wrench_rms_carry": 9.210141641437957,
+     "wrench_med_free": 2.6814122157842144,
+     "wrench_med_carry": 5.5818321356505205,
+     "contact_rms_carry": 9.207717151384688,
+     "payload_err": 0.02401520484285975,
+     "contact_med_carry": 3.7841079584706008,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 1.0,
+     "grip_rms": 14.061185130143171,
+     "grip_med": 3.9143741997228583,
+     "contact_auc": 0.9600614439324117
+    },
+    {
+     "wrench_rms_free": 9.386449120055401,
+     "wrench_rms_carry": 6.192263851146006,
+     "wrench_med_free": 4.967104338627983,
+     "wrench_med_carry": 5.404223844617153,
+     "contact_rms_carry": 6.172943199958429,
+     "payload_err": 0.0267713511187371,
+     "contact_med_carry": 3.962269484564793,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 1.0,
+     "grip_rms": 14.078254449432038,
+     "grip_med": 5.412660031545535,
+     "contact_auc": 0.9833943833943833
+    },
+    {
+     "wrench_rms_free": 65.510218906152,
+     "wrench_rms_carry": 1.3530534991231415,
+     "wrench_med_free": 4.375899702273803,
+     "wrench_med_carry": 1.3082920155902644,
+     "contact_rms_carry": 4.406345179105031,
+     "payload_err": 0.8250620700811382,
+     "contact_med_carry": 4.39196766155514,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 10.354019820172907,
+     "grip_med": 11.573138494253254,
+     "contact_auc": 0.9942100909842845
+    },
+    {
+     "wrench_rms_free": 4.4167143774284865,
+     "wrench_rms_carry": 8.575325641515771,
+     "wrench_med_free": 1.3347489313740848,
+     "wrench_med_carry": 6.248886451918594,
+     "contact_rms_carry": 8.570425032290878,
+     "payload_err": 0.05057350197889997,
+     "contact_med_carry": 5.120847775483858,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 13.310958659319118,
+     "grip_med": 4.423625353093811,
+     "contact_auc": 0.9907738095238096
+    },
+    {
+     "wrench_rms_free": 1400.330718152106,
+     "wrench_rms_carry": 1563.5758490209284,
+     "wrench_med_free": 676.9346096680201,
+     "wrench_med_carry": 1310.999556209741,
+     "contact_rms_carry": 1352.5331127639508,
+     "payload_err": 446.7591239063579,
+     "contact_med_carry": 1310.062256216282,
+     "false_carry": 1.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": NaN,
+     "grip_med": NaN,
+     "contact_auc": 0.6365625
+    },
+    {
+     "wrench_rms_free": 52.86332328247719,
+     "wrench_rms_carry": 1.4621802088689067,
+     "wrench_med_free": 5.533472497113648,
+     "wrench_med_carry": 1.4929268632604589,
+     "contact_rms_carry": 1.406979084130737,
+     "payload_err": 0.6779782125035705,
+     "contact_med_carry": 1.4058407688295929,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 5.753577925408508,
+     "grip_med": 3.107854906457275,
+     "contact_auc": 0.9080882352941176
+    },
+    {
+     "wrench_rms_free": 10.099098332560299,
+     "wrench_rms_carry": 2.964652000977518,
+     "wrench_med_free": 3.454632436995917,
+     "wrench_med_carry": 2.845434245731487,
+     "contact_rms_carry": 4.862038356921412,
+     "payload_err": 0.9846722718179453,
+     "contact_med_carry": 4.876066512977882,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 9.202356028826348,
+     "grip_med": 6.462949601339921,
+     "contact_auc": 0.9028791565287916
+    },
+    {
+     "wrench_rms_free": 4.4634240481590775,
+     "wrench_rms_carry": 1.857821303093731,
+     "wrench_med_free": 1.466298655458153,
+     "wrench_med_carry": 1.5182647113243875,
+     "contact_rms_carry": 1.8590353875085206,
+     "payload_err": 0.22683515072885604,
+     "contact_med_carry": 1.497723761065159,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 7.228885630107539,
+     "grip_med": 2.696038387297257,
+     "contact_auc": 0.6053585423197492
+    },
+    {
+     "wrench_rms_free": 19.551529678051573,
+     "wrench_rms_carry": 9.409634866148762,
+     "wrench_med_free": 1.9535444151664212,
+     "wrench_med_carry": 11.739083725210541,
+     "contact_rms_carry": 9.382763740152278,
+     "payload_err": 0.04287613849063914,
+     "contact_med_carry": 7.867570329940926,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": -1.0,
+     "grip_rms": 18.507181652775632,
+     "grip_med": 1.9088457046722125,
+     "contact_auc": 0.9883075411446819
+    }
+   ]
+  },
+  "guard_noreset": {
+   "contact_auc": 0.9551284489754515,
+   "contact_med_carry": 3.95457587127997,
+   "contact_rms_carry": 6.883832704200472,
+   "false_carry": 0.0,
+   "grip_med": 4.423625353093811,
+   "grip_rms": 13.310958659319118,
+   "payload_err": 0.29907718220009816,
+   "touch_latency": 0.0,
+   "touch_miss": 0.0,
+   "wrench_med_carry": 5.202071671017799,
+   "wrench_med_free": 3.496769374251004,
+   "wrench_rms_carry": 6.920487590855422,
+   "wrench_rms_free": 10.01500665404205,
+   "blown_share": 0.08333333333333333,
+   "max_wrench_med_free": 665.7222573221454,
+   "guards": [
+    {
+     "gated": 1,
+     "resets": 0,
+     "fits": 806
+    },
+    {
+     "gated": 3,
+     "resets": 0,
+     "fits": 1157
+    },
+    {
+     "gated": 5,
+     "resets": 0,
+     "fits": 900
+    },
+    {
+     "gated": 5,
+     "resets": 0,
+     "fits": 1127
+    },
+    {
+     "gated": 335,
+     "resets": 0,
+     "fits": 822
+    },
+    {
+     "gated": 275,
+     "resets": 0,
+     "fits": 852
+    },
+    {
+     "gated": 0,
+     "resets": 0,
+     "fits": 1209
+    },
+    {
+     "gated": 27,
+     "resets": 0,
+     "fits": 315
+    },
+    {
+     "gated": 1,
+     "resets": 0,
+     "fits": 1117
+    },
+    {
+     "gated": 1,
+     "resets": 0,
+     "fits": 1079
+    },
+    {
+     "gated": 2,
+     "resets": 0,
+     "fits": 1167
+    },
+    {
+     "gated": 2,
+     "resets": 0,
+     "fits": 1145
+    }
+   ],
+   "episodes": [
+    {
+     "wrench_rms_free": 9.669138931058313,
+     "wrench_rms_carry": 11.252545156861135,
+     "wrench_med_free": 3.5389063115060915,
+     "wrench_med_carry": 10.361094553922591,
+     "contact_rms_carry": 11.196894723284316,
+     "payload_err": 0.025223654627897073,
+     "contact_med_carry": 6.666157062777836,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 0.0,
+     "grip_rms": 34.59534184405129,
+     "grip_med": 2.2838974527332914,
+     "contact_auc": 0.9694749694749695
+    },
+    {
+     "wrench_rms_free": 4.135445760100465,
+     "wrench_rms_carry": 7.218581813189278,
+     "wrench_med_free": 1.5881866942299885,
+     "wrench_med_carry": 4.832247806125631,
+     "contact_rms_carry": 7.239371731568877,
+     "payload_err": 0.06706670524438633,
+     "contact_med_carry": 3.9505498171602156,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 0.0,
+     "grip_rms": 21.270765019741805,
+     "grip_med": 8.924239340164746,
+     "contact_auc": 0.9502434570906878
+    },
+    {
+     "wrench_rms_free": 14.417292055289316,
+     "wrench_rms_carry": 2.3795335317702824,
+     "wrench_med_free": 6.352991478449955,
+     "wrench_med_carry": 1.2517180995623547,
+     "contact_rms_carry": 3.660926815539779,
+     "payload_err": 0.9484821338902497,
+     "contact_med_carry": 3.2677249429088513,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 10.44364710609528,
+     "grip_med": 9.105540398095929,
+     "contact_auc": 0.9387592788971368
+    },
+    {
+     "wrench_rms_free": 5.844368390167458,
+     "wrench_rms_carry": 9.20693347902896,
+     "wrench_med_free": 2.6814122157842144,
+     "wrench_med_carry": 5.57195727769891,
+     "contact_rms_carry": 9.20493473900179,
+     "payload_err": 0.024400055721618463,
+     "contact_med_carry": 3.7763841391295188,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 1.0,
+     "grip_rms": 14.061185130143171,
+     "grip_med": 3.9143741997228583,
+     "contact_auc": 0.960013440860215
+    },
+    {
+     "wrench_rms_free": 9.930914975523804,
+     "wrench_rms_carry": 6.622393368521566,
+     "wrench_med_free": 7.256711642271889,
+     "wrench_med_carry": 5.571895535909967,
+     "contact_rms_carry": 6.528293676832067,
+     "payload_err": 0.37392455894076293,
+     "contact_med_carry": 3.719925492738966,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": 1.0,
+     "grip_rms": 14.078254449432038,
+     "grip_med": 5.412660031545535,
+     "contact_auc": 0.9835897435897436
+    },
+    {
+     "wrench_rms_free": 63.544153926128935,
+     "wrench_rms_carry": 2.414301071361031,
+     "wrench_med_free": 6.0729701947955155,
+     "wrench_med_carry": 2.455184419754022,
+     "contact_rms_carry": 4.020738077109744,
+     "payload_err": 0.9884605180798878,
+     "contact_med_carry": 3.958601925399724,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 10.354019820172907,
+     "grip_med": 11.573138494253254,
+     "contact_auc": 0.9942100909842845
+    },
+    {
+     "wrench_rms_free": 4.4167143774284865,
+     "wrench_rms_carry": 8.575325641515771,
+     "wrench_med_free": 1.3347489313740848,
+     "wrench_med_carry": 6.248886451918594,
+     "contact_rms_carry": 8.570425032290878,
+     "payload_err": 0.05057350197889997,
+     "contact_med_carry": 5.120847775483858,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 13.310958659319118,
+     "grip_med": 4.423625353093811,
+     "contact_auc": 0.9907738095238096
+    },
+    {
+     "wrench_rms_free": 1390.800397261901,
+     "wrench_rms_carry": 1528.179914154784,
+     "wrench_med_free": 665.7222573221454,
+     "wrench_med_carry": 1274.439183753137,
+     "contact_rms_carry": 1316.9402453135967,
+     "payload_err": 444.90436732029866,
+     "contact_med_carry": 1273.448356582362,
+     "false_carry": 1.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": NaN,
+     "grip_med": NaN,
+     "contact_auc": 0.6365625
+    },
+    {
+     "wrench_rms_free": 51.54722465717018,
+     "wrench_rms_carry": 1.4592328297733823,
+     "wrench_med_free": 5.533472497113648,
+     "wrench_med_carry": 1.4932472771773164,
+     "contact_rms_carry": 1.4039237397077657,
+     "payload_err": 0.6779009354908426,
+     "contact_med_carry": 1.404020744887045,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 5.753577925408508,
+     "grip_med": 3.107854906457275,
+     "contact_auc": 0.9084558823529412
+    },
+    {
+     "wrench_rms_free": 10.099098332560299,
+     "wrench_rms_carry": 2.9723745148719707,
+     "wrench_med_free": 3.454632436995917,
+     "wrench_med_carry": 2.8495978360600516,
+     "contact_rms_carry": 4.866416167223109,
+     "payload_err": 0.9846875448885405,
+     "contact_med_carry": 4.882792703400099,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 9.202356028826348,
+     "grip_med": 6.462949601339921,
+     "contact_auc": 0.9036901865369019
+    },
+    {
+     "wrench_rms_free": 4.4634240481590775,
+     "wrench_rms_carry": 1.8553114145167087,
+     "wrench_med_free": 1.466298655458153,
+     "wrench_med_carry": 1.5162521916450693,
+     "contact_rms_carry": 1.8565504824681682,
+     "payload_err": 0.22422980545943344,
+     "contact_med_carry": 1.4912124902778616,
+     "false_carry": 0.0,
+     "touch_miss": NaN,
+     "touch_latency": NaN,
+     "grip_rms": 7.228885630107539,
+     "grip_med": 2.696038387297257,
+     "contact_auc": 0.6031054075235109
+    },
+    {
+     "wrench_rms_free": 19.551529678051573,
+     "wrench_rms_carry": 9.407740196640304,
+     "wrench_med_free": 1.9535444151664212,
+     "wrench_med_carry": 11.739865107971596,
+     "contact_rms_carry": 9.38123494737214,
+     "payload_err": 0.04276061744147497,
+     "contact_med_carry": 7.868622496822393,
+     "false_carry": 0.0,
+     "touch_miss": 0.0,
+     "touch_latency": -1.0,
+     "grip_rms": 18.507181652775632,
+     "grip_med": 1.9088457046722125,
+     "contact_auc": 0.9883566691230656
+    }
+   ]
+  }
+ }
+}

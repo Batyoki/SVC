@@ -1,0 +1,28 @@
+# ViperX 300 s with the whole arm as contact surface: same robot, joints and servos as vx300s.yaml, plus the
+# upper arm and forearm as contact groups (wave A, docs/ROADMAP_SIM.md 2.2). Shares data/calib/vx300s.yaml
+# (σ is per joint, not per group).
+name: vx300s_arm
+mjcf: trossen_vx300s/vx300s.xml
+root_body: base_link
+joints: [waist, shoulder, elbow, forearm_roll, wrist_angle, wrist_rotate, left_finger, right_finger]
+couplings:
+  right_finger: {master: left_finger, ratio: -1.0}
+groups:
+  left_jaw: [left_finger_link]
+  right_jaw: [right_finger_link]
+  palm: [gripper_link, gripper_prop_link]
+  forearm: [upper_forearm_link, lower_forearm_link, wrist_link]
+  upper_arm: [upper_arm_link]
+home: {waist: 0.0, shoulder: -0.6, elbow: 0.6, forearm_roll: 0.0, wrist_angle: 0.6, wrist_rotate: 0.0, left_finger: 0.04}
+sample_ranges:
+  waist: [-1.2, 1.2]
+  shoulder: [-1.0, 0.5]
+  elbow: [-0.6, 1.2]
+  forearm_roll: [-1.0, 1.0]
+  wrist_angle: [-0.8, 1.5]
+  wrist_rotate: [-1.5, 1.5]
+current:
+  kt: [2.4, 2.4, 2.4, 1.8, 1.8, 1.8, 90.0]
+  lsb: 2.69e-3
+  noise_std: 5.0e-3
+surface_points: 1500

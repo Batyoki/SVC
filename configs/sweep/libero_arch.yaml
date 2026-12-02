@@ -1,0 +1,10 @@
+# Second imitation architecture (audit 2026-11-16 §4.3): plain vs svc_point vs oracle under LIBERO's bc_vilt_policy
+# (or bc_rnn_policy), on the same v2 datasets, 3 seeds. Trained with svc/train_arch.py (arch=...), datasets from
+# data/xeval_stage/policy_datasets_v2 (stage=data/xeval_stage; plain must be archived there first:
+# scripts/archive_policy_datasets_v2.sh). Cells: index = condition * 3 + seed.
+backend: libero_bct
+conditions: [plain, svc_point, oracle]
+seeds: [0, 1, 2]
+tasks: [libero_object]
+dataset_tag: v2
+arrow_max_frac: 0.15

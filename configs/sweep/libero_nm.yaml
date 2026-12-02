@@ -1,0 +1,10 @@
+# Noise-matched perfect contact (novelty roadmap D1, svc/data/noise_matched.py): true contact drawn through the
+# current-based estimator's fitted error model, same overlay style as libero_svc (v2, arrows capped at 15 %).
+# Trained with svc/train_xsensor.py (final evaluation on the live current overlay, svc_point), then
+# svc/cross_eval.py on the perfect overlay. Dataset and runs live under data/xeval_stage/ (shared disk).
+backend: libero_bct
+conditions: [oracle_nm]
+seeds: [0, 1, 2, 3, 4]
+tasks: [libero_object]
+dataset_tag: v2
+arrow_max_frac: 0.15

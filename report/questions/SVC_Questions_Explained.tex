@@ -1,0 +1,789 @@
+% SVC: thirteen questions about the method and the results, answered in depth.
+% Build: tectonic SVC_Questions_Explained.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,decorations.pathreplacing}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\newcommand{\tx}{\tau_{\mathrm{ext}}}
+\newcommand{\tm}{\tau_{\mathrm{m}}}
+\newcommand{\tf}{\tau_{\mathrm{f}}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% boxes
+\newenvironment{shortans}{\begin{center}\begin{tikzpicture}\node[draw=black,fill=black!5,rounded corners=2pt,inner sep=8pt,text width=0.94\linewidth]\bgroup\textbf{Short answer.}~}{\egroup;\end{tikzpicture}\end{center}}
+\newenvironment{honest}{\begin{center}\begin{tikzpicture}\node[draw=black!50,dashed,rounded corners=2pt,inner sep=7pt,text width=0.94\linewidth]\bgroup\small\textbf{Limits, stated plainly.}~}{\egroup;\end{tikzpicture}\end{center}}
+\newenvironment{viva}{\begin{center}\begin{tikzpicture}\node[draw=blue!40,fill=blue!4,rounded corners=2pt,inner sep=7pt,text width=0.94\linewidth]\bgroup\small\textbf{If you are asked this, say:}~}{\egroup;\end{tikzpicture}\end{center}}
+\newcommand{\question}[1]{\begin{center}\itshape\large ``#1''\end{center}}
+
+% simple horizontal bar chart: \barchart{max}{width cm}{label/value/style, ...}
+\newcommand{\barchart}[3]{%
+\begin{tikzpicture}[x=1cm,y=0.62cm]
+  \foreach \lab/\val/\sty [count=\i] in {#3} {
+    \node[anchor=east,font=\small] at (0,-\i) {\lab};
+    \fill[\sty] (0.1,-\i-0.32) rectangle ({0.1+#2*\val/#1},-\i+0.32);
+    \node[anchor=west,font=\small] at ({0.15+#2*\val/#1},-\i) {\val};
+  }
+\end{tikzpicture}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small SVC: questions answered in depth}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\textbf{SVC: Thirteen Questions, Answered in Depth}\\[4pt]\large What the method assumes, why each design choice was made, and what the evidence does and does not show}
+\author{B.Tech project, IIT Dharwad}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent This document answers thirteen questions raised about the final presentation, one section each. Every section has the same shape: a short answer; the background needed to follow it; the explanation in depth, with the mathematics where it helps; the evidence, with numbers from held-out tests; and the limits, stated plainly. A box at the end of each section gives a two-sentence answer for a viva.
+
+Terms used throughout. \emph{SVC} (Sensorless Visible Contact) is our estimator: it turns the current every servo already reports into contact information. A \emph{contact group} is a part of the robot that the estimator watches separately (left jaw, right jaw, palm on the ViperX gripper; four fingers on the LEAP hand; two fingers and the hand body on the Franka Panda). \emph{Perfect sensor} (in the code, \emph{oracle}) means the true force and touch, read from the simulator: a best case no real robot has. \emph{Held-out} means episodes that were never used to fit or tune anything. All results are from simulation (MuJoCo) with a deliberately imperfect motor model; nothing has been run on hardware.
+\end{abstract}
+
+{\small\tableofcontents}
+\newpage
+
+%==========================================================================================
+\section*{Background: what the motor current contains}
+\addcontentsline{toc}{section}{Background: what the motor current contains}
+Most questions below come back to one equation, so it is worth stating once. For a robot with joint angles $q\in\mathbb{R}^n$, the torque the motors produce is $\tm = k_t\, i$ (torque constant times current). Newton--Euler for the whole arm gives
+\begin{equation}
+\underbrace{k_t\, i}_{\text{what we measure}} \;=\; \underbrace{M(q)\ddot q}_{\text{inertia}} + \underbrace{C(q,\dot q)\dot q}_{\text{Coriolis}} + \underbrace{g(q)}_{\text{gravity}} + \underbrace{\tf(\dot q)}_{\text{friction}} \;-\; \underbrace{J(q,x)^\top F}_{\tx:\ \text{contact}} \;+\; \text{noise, offset, rounding.}
+\label{eq:decomp}
+\end{equation}
+A force $F$ applied at a point $x$ on the robot reaches every joint between that point and the base as a torque $J(q,x)^\top F$, where $J$ is the Jacobian of the point $x$. The estimator's whole job is to remove every other term on the right, leaving $\tx$, and then to ask which point $x$ and which force $F$ explain it.
+
+\begin{center}
+\begin{tikzpicture}[node distance=4mm and 7mm, box/.style={draw,rounded corners=2pt,align=center,font=\small,minimum height=11mm,text width=24mm}, >=Stealth]
+\node[box,fill=black!6] (i) {Current $i$\\ every 4 ms};
+\node[box,right=of i] (mo) {Momentum\\observer};
+\node[box,right=of mo] (fr) {Online\\friction fit};
+\node[box,right=of fr] (cf) {Friction-cone\\fit per point};
+\node[box,right=of cf,fill=black,text=white] (pf) {Particle filter\\+ detection};
+\draw[->] (i)--(mo); \draw[->] (mo)--(fr); \draw[->] (fr)--(cf); \draw[->] (cf)--(pf);
+\node[font=\scriptsize,below=1mm of mo,text width=26mm,align=center] {removes inertia,\\Coriolis, gravity};
+\node[font=\scriptsize,below=1mm of fr,text width=26mm,align=center] {removes friction\\error};
+\node[font=\scriptsize,below=1mm of cf,text width=26mm,align=center] {which push at\\which point};
+\node[font=\scriptsize,below=1mm of pf,text width=26mm,align=center] {where, how hard,\\how sure};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{The momentum observer in one line.} With generalised momentum $p = M(q)\dot q$, the observer
+\begin{equation}
+r(t) = K\Big[\,p(t) - p(0) - \int_0^t \big(\tm + C^\top\dot q - g - \hat\tau_f + r\big)\,ds\Big]
+\quad\Longrightarrow\quad \dot r = K(\tx - r)
+\label{eq:obs}
+\end{equation}
+produces a residual $r$ that follows the external torque through a first-order filter with gain $K=40\,\mathrm{s^{-1}}$ (a 25\,ms lag). It never differentiates the velocity, which would amplify encoder noise. This is the classical collision-detection observer of De Luca and Haddadin.
+
+%==========================================================================================
+\section{Does ``contact'' also include collisions and hits from outside?}
+\question{You say we can split the torque from the current into parts and we want the contact part. Does it also cover collisions and external hits that are not contact with the object, but an obstruction in the middle of a task?}
+
+\begin{shortans}
+Yes. Physically there is no difference between ``touching the object'' and ``hitting an obstacle'': both are an external force on the robot, and both appear as the same term $\tx = J^\top F$ in equation~\eqref{eq:decomp}. SVC does not judge intent. It answers \emph{is something touching, which part, where on it, how hard and how sure}. Whether that contact is a grasp or an obstruction is decided by \emph{where} it is and \emph{when} it happens in the task, which is exactly the information SVC provides.
+\end{shortans}
+
+\subsection*{Background}
+The decomposition in equation~\eqref{eq:decomp} has only one ``outside world'' term. A finger closing on a cup, the forearm bumping the table, a person pushing the elbow, the object being set down on a tray: every one of these is a force $F$ at some point $x$ on the robot's surface, and the motors feel $J(q,x)^\top F$. The word ``contact'' in this project means exactly this: \emph{any external force on the robot}. The momentum observer we use was invented for collision detection in industrial robots, so collisions are the case it was designed for.
+
+\subsection*{In depth: how SVC tells one contact from another}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Detection is part-specific.} The estimator keeps a separate hypothesis per contact group. For each group it samples 1500 points uniformly over the group's collision surface and asks, at each point $x$, whether a physically possible push there explains the residual:
+\begin{equation}
+e(x) = \min_{c\ge 0}\ \Big\| \Sigma^{-1/2}\Big(r - J(q,x)^\top \textstyle\sum_{k=1}^{6} c_k\, d_k(x)\Big)\Big\|^2,
+\end{equation}
+where $d_1,\dots,d_6$ are the edges of a friction cone (friction coefficient $\mu=0.6$) around the inward surface normal, and $\Sigma=\diag(\sigma_j^2)$ holds the calibrated noise of each joint. The constraint $c\ge0$ means the force must \emph{push into} the surface and stay inside the cone: a contact can push and rub, but never pull.
+\item \textbf{Location separates a grasp from an obstruction.} A force explained best by points on the inner jaw surfaces while the gripper is closing is a grasp. A force explained by points on the forearm while the arm is reaching is an obstruction. The tray being touched by the held object shows up as an upward force at the wrist (``touchdown''); in the weight-sorting task the tray height is uncertain by $\pm 5$\,cm, so the policy \emph{has} to feel that touchdown.
+\item \textbf{Impacts are the easy case.} A hit is short and strong, so the residual jumps far above the noise. Median detection latency for impacts is 12\,ms (32\,ms for a slow press, which builds up more gradually).
+\end{enumerate}
+
+\subsection*{Evidence: a separate test of contacts that are not grasps}
+We ran contact types the gripper tasks never contain, on held-out episodes:
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lL}
+\toprule
+Contact type & Result \\
+\midrule
+Sudden impacts & detected in 12\,ms (median) \\
+Push on the forearm (an obstruction) & detected: score 0.76 for a press, 0.52 for a moving push; located only within 52--66\,mm \\
+Push on the upper arm & not detected (score $\approx 0$) \\
+Push by a ``hand'' with 20\,\% of the force outside the friction cone & palm false alarms rise to 9.3\,\% \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Why the upper arm is blind.} Only the joints \emph{between} the contact point and the base feel the force. A push on the upper arm reaches only the two shoulder joints (waist and shoulder). Two torque numbers cannot determine five unknowns (two surface coordinates and a 3-D force), so the location is unobservable, and a weak push is indistinguishable from noise. The further out a part is, the more joints feel it, and the better it is sensed. This is the same reason the forearm is located only roughly.
+
+\paragraph{Why a sideways drag causes false alarms.} The cone constraint says a contact can only push. A force that drags along a surface beyond the friction cone (or an adhesive pull) cannot be explained by any cone at the true point, so the fit may explain it with a wrong point or a wrong group, typically the palm.
+
+\begin{honest}
+In the learning tasks the estimator watches the gripper parts only (jaws and palm). Whole-arm contact was tested separately and is not used by the policies. A contact on a part no joint can feel (upper arm, a fixed palm with no joints inside it) is invisible to any current-based method, ours included. Two simultaneous contacts on the \emph{same} group are modelled as one.
+\end{honest}
+
+\begin{viva}
+Contact means any external force, so collisions are included; the momentum observer was designed for collision detection. SVC reports where the force is, so a force on the jaws while closing is a grasp and a force on the forearm while reaching is an obstruction; parts with too few joints behind them, like the upper arm, cannot be sensed by any current-based method.
+\end{viva}
+
+%==========================================================================================
+\section{Friction learning: does it cover moving and standing still?}
+\question{In the five physics blocks, friction is learned while nothing is touching. Does that mean it is learned both in motion and when stationary, so it covers all the scenarios?}
+
+\begin{shortans}
+No, and deliberately so. Friction is learned only while a joint is \emph{moving} and nothing touches. While touching, learning pauses so the contact is not mistaken for friction. When a joint is \emph{standing still}, friction is physically impossible to measure, so we do not try: instead the estimator trusts that joint less, and when weighing it keeps the joints slightly moving. Three cases, three different treatments.
+\end{shortans}
+
+\subsection*{Background: what friction looks like in a geared servo}
+Friction is the largest error term in a geared hobby servo: about 0.9\,N\,m on the ViperX elbow, comparable to the contact torques we want to see. We model it per joint as Coulomb plus viscous friction:
+\begin{equation}
+\tf(\dot q) = f_c \tanh\!\big(\dot q/\varepsilon\big) + b\,\dot q, \qquad \varepsilon = 0.02\ \mathrm{rad/s},
+\end{equation}
+the $\tanh$ being a smooth version of $\operatorname{sign}(\dot q)$. The robot's description gives nominal values $f_c, b$; the real ones differ and drift with temperature and wear, so we learn the \emph{error} $\Delta f_c, \Delta b$ online.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,x=1.3cm,y=1.1cm]
+\fill[black!8] (-0.6,-1.6) rectangle (0.6,1.6);
+\draw[->] (-3.2,0)--(3.4,0) node[right]{$\dot q$};
+\draw[->] (0,-1.8)--(0,1.9) node[above]{friction torque};
+\draw[thick,domain=-3:3,samples=80] plot (\x,{\x/(abs(\x)+0.12)+0.15*\x});
+\draw[very thick,black!60] (0,-1.1)--(0,1.1);
+\node[font=\scriptsize,align=center] at (0,-2.2) {standing still: friction can be\\anywhere in $[-f_s,+f_s]$};
+\node[font=\scriptsize,align=center] at (2.3,1.45) {moving: a single\\ well-defined value};
+\node[font=\scriptsize,align=center] at (-2.3,-1.45) {moving the other way};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{In depth: the three cases}
+\paragraph{Case 1: moving, nothing touching $\rightarrow$ learned.} The friction error enters the observer residual linearly in the unknowns:
+\begin{equation}
+r_j \approx \varphi_j^\top\theta_j, \qquad \varphi_j = \big[-\tanh(\dot q_j/\varepsilon),\ -\dot q_j\big]^\top, \qquad \theta_j=[\Delta f_{c,j},\ \Delta b_j]^\top,
+\end{equation}
+so it can be fitted by recursive least squares (RLS) with forgetting factor $\lambda$:
+\begin{equation}
+g = \frac{P\varphi}{\lambda + \varphi^\top P\varphi},\qquad \theta\leftarrow\theta + g\,(r - \varphi^\top\theta),\qquad P\leftarrow\frac{P - g\varphi^\top P}{\lambda}.
+\end{equation}
+With $\lambda = 0.9995$ at 200 updates per second the memory is $1/(1-\lambda)=2000$ steps, about 10\,s, so the estimate follows heating and wear but is not thrown around by a single reading. Two details matter: the fitting target comes from a \emph{second}, uncorrected observer (otherwise the correction would feed back into its own target), and the regressor is low-passed with the same gain $K$ as the observer, so target and regressor have the same dynamics.
+
+\paragraph{Case 2: moving, something touching $\rightarrow$ paused.} If a contact were present during fitting, its torque $J^\top F$ would be absorbed into $\theta$ and then subtracted from every later reading: the contact would be ``learned away''. So an update is allowed only when every group's chance of contact is below 0.2. The last friction estimate is kept and used throughout the contact.
+
+\paragraph{Case 3: standing still ($|\dot q| < 2\varepsilon = 0.04$\,rad/s) $\rightarrow$ not learnable.} At rest, static friction (stiction) can take \emph{any} value in $[-f_s, +f_s]$: whatever is needed to keep the joint still. The same joint, in the same pose, holding the same load, can carry different friction depending on how it came to rest. There is no single number to learn. The estimator handles this in two ways:
+\begin{itemize}[leftmargin=*]
+\item \textbf{It trusts still joints less.} Each joint has two noise levels, calibrated on contact-free data: $\sigma_{\text{move}}$ and a larger $\sigma_{\text{still}}$. At run time they are blended, $\sigma_j = w\,\sigma_{\text{move}} + (1-w)\,\sigma_{\text{still}}$ with $w=\tanh(|\dot q_j|/2\varepsilon)$. Since $\sigma_j$ weights the joint in the cone fit, a stationary joint counts for less.
+\item \textbf{When weighing, it keeps the joints moving.} The software force sensor adds a small oscillation (``dither'') during the carry so the joints keep sliding and friction stays in its well-defined moving branch. Without the dither, stiction carried up to \textbf{+390\,g} of error in the weight.
+\end{itemize}
+Two further exclusions: steps within 5\,mrad of a joint limit (the end stop's reaction torque would be learned as friction; the ViperX gripper spends 7\,\% of its free motion against a stop), and the ViperX gripper joint itself (too little free motion to identify).
+
+\subsection*{What is not covered}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Friction that grows with load.} In real gears, friction rises with the transmitted torque. Our model has no load term. In the motor-error study this was one of the two clearly harmful errors: palm detection score $-10.8$ points.
+\item \textbf{Stribeck and hysteresis effects} (the dip in friction just after breakaway, pre-sliding displacement). Models such as LuGre capture them but are nonlinear and fragile to identify online; we chose the linear model that RLS can fit reliably.
+\end{itemize}
+
+\begin{viva}
+Friction is learned only during contact-free motion, because only then is it a single well-defined value; learning pauses during contact so the contact is never learned as friction. At rest friction can be anything up to its breakaway value, so we treat still joints as noisier and, when weighing, keep the joints slightly moving, which removed up to 390\,g of error.
+\end{viva}
+
+%==========================================================================================
+\section{Why physics and not a neural network?}
+\question{You say a learned contact model failed. Isn't that our modelling problem, overfitting? Couldn't there be a better model? Why is a neural network not good here and physics better?}
+
+\begin{shortans}
+It is a fair suspicion, so we tested it with a fair baseline: a neural network trained on exactly the same data the physics model uses. On the ViperX arm it could not tell contact from a held load (AUC 0.49, which is guessing) while physics scored 0.96. On the light LEAP fingers it was slightly better than physics (0.988 vs 0.969). So the answer is not ``networks are bad'': it is that with 50 calibration episodes, a model that already knows the robot's masses and geometry wins on the arm. The word ``overfit'' on the slide refers to a different, earlier learned model whose good score came from a data leak.
+\end{shortans}
+
+\subsection*{Two different learned models, two different stories}
+\paragraph{(a) The learned torque model: a fair baseline.} This network replaces the physics model of equation~\eqref{eq:decomp}. It is a multilayer perceptron (two hidden layers of 256 units, GELU) that predicts the motor torque a \emph{contact-free} motion needs from a short history of joint states:
+\begin{equation}
+\hat\tau_m(t) = f_\theta\big(q_t,\ \dot q_{t-7..t},\ \tm{}_{,t-7..t-1}\big), \qquad r_{\text{learned}}(t) = k_t i(t) - \hat\tau_m(t).
+\end{equation}
+It is trained on the same 50 contact-free calibration episodes the physics estimator uses to fit its noise levels, and tested on the same held-out episodes. Its residual $r_{\text{learned}}$ plays the role of the observer residual $r$.
+
+\begin{center}
+\barchart{1}{6}{Physics -- ViperX arm/0.96/black, Network -- ViperX arm/0.49/black!35, Physics -- LEAP hand/0.969/black, Network -- LEAP hand/0.988/black!35}\\[2pt]
+{\small Contact-detection AUC on held-out episodes (1 = perfect ranking, 0.5 = guessing).}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+ & ViperX arm & LEAP hand \\
+\midrule
+Residual noise, network vs physics & 2--4$\times$ larger & 2--8$\times$ larger \\
+Contact AUC, physics & 0.958 & 0.969 \\
+Contact AUC, network & 0.486 & 0.988 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{(b) The learned likelihood: the one that ``overfit''.} Earlier we built a network (a 1-D convolution over the last 32 steps of residual, angle and velocity, then a GRU) that output the chance of contact and a distribution over contact points, meant to sharpen the physics likelihood. Its first good score came from a \emph{data leak}: training and test windows had been cut from the same episodes, so the network had seen the test episodes. With an episode-level split it no longer beat physics, and it was switched off. This is the overfitting the dead-end slide refers to.
+
+\subsection*{In depth: why physics wins on the arm}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Prior knowledge versus data.} The physics model already knows $M(q)$, $C$, $g(q)$ and the kinematics from the robot description; it fits only two friction numbers and two noise levels per joint. The network has to learn the whole arm's dynamics, which depend on 6 joint angles and velocities in a strongly nonlinear way, from 50 episodes. That is not enough data to cover the space.
+\item \textbf{The arm's own load looks like contact to a black box.} On the arm, gravity and inertia are large and change strongly with pose and speed. Wherever the 50 episodes did not cover a pose or speed well, the network's prediction of the needed torque is off, and that error looks exactly like an external push. Its residual is 2--4$\times$ noisier than the observer's, so contact and no-contact steps produce residuals of similar size and the ranking is no better than guessing (AUC 0.49). The physics model computes gravity and inertia for any pose, so its residual stays small without contact.
+\item \textbf{Extrapolation.} Physics holds in poses and speeds it has never seen; a network is reliable only near its training data. On a real robot this matters even more, because a network trained in simulation may learn simulator quirks (contact softness, exact noise statistics) that do not transfer, while the physics model uses only quantities that can be measured on the real robot.
+\item \textbf{Why the hand is different.} The LEAP fingers are light: their dynamics are small and simple, and their motors are quiet ($\sigma$ 0.02--0.11\,N\,m). There, a network can learn the free-motion torque well from little data and its flexibility pays off slightly.
+\end{enumerate}
+
+\subsection*{So, could there be a better model?}
+Yes. The most promising is a \emph{hybrid}: keep the physics model and learn only its error (a ``residual physics'' model). It needs much less data than learning everything, and on the hand our results suggest it would help. We kept a rule throughout: a learned component is switched on only when it beats physics on a clean, episode-level split. None did on the arm; this is listed as future work, not as a proof that learning cannot work.
+
+\begin{honest}
+The baseline is one architecture (an MLP with an 8-step history) with one amount of data (50 episodes). A larger model with much more data, or a hybrid, might beat physics on the arm. What the test shows is that with the same small calibration budget, physics is far better on the arm and slightly worse on the hand.
+\end{honest}
+
+\begin{viva}
+We tested it with a fair baseline: a network trained on the same 50 episodes could not tell contact from a held load on the arm (AUC 0.49 vs 0.96), because physics already knows the masses and geometry while the network must learn them from little data; on the light fingers the network was slightly better. The ``overfit'' model was a different one with a data leak, and a hybrid of physics plus a learned correction is the natural next step.
+\end{viva}
+
+%==========================================================================================
+\section{The extra refinements we tried}
+\question{What are those friction and other extra refinements? Can you explain them?}
+
+\begin{shortans}
+Three add-ons, each meant to fix a specific way the estimator could go wrong: a \emph{friction gate}, \emph{holding the contact points} through short dropouts, and \emph{learning the current offset online}. Each was built, tested on held-out episodes, and compared with the plain estimator. None improved the score meaningfully, so the simpler estimator was kept. The table on the slide (``0.811 vs 0.811'') is the palm score with and without them.
+\end{shortans}
+
+\subsection{Friction gate}
+\textbf{The worry.} Friction is learned whenever every group's chance of contact is below 0.2. That flag lags the residual a little, and a contact too weak to be detected never raises it at all. Such a contact would be learned as friction and then subtracted from every later reading.
+
+\textbf{What it does.} Before each RLS update it checks how surprising the new reading is. RLS itself predicts the variance of its prediction error, $\sigma^2 + \varphi^\top P\varphi$ (large while friction is still uncertain, about $\sigma^2$ once it has converged). If the error exceeds $g$ standard deviations of that, the update is skipped:
+\begin{equation}
+\big|r - \varphi^\top\theta\big| > g\sqrt{\sigma^2 + \varphi^\top P\varphi}\quad\Rightarrow\quad\text{skip this update.}
+\end{equation}
+Because the threshold is large while $\theta$ is uncertain, the initial friction error is still learned.
+
+\textbf{Result.} It refused 19--73 updates per ViperX episode (none on the LEAP hand), yet detection score, false alarms and location changed by at most 0.003 and 2.4\,mm, within noise. \textbf{Why it does nothing:} a contact weak enough to escape detection is also too weak to move a friction estimate that averages over 10\,s; a strong contact raises the chance of contact within a few steps, which stops friction learning anyway. The existing safeguard already covers the cases that matter.
+
+\subsection{Holding the contact points}
+\textbf{The worry.} The particle filter keeps 300 candidate contact points per group. When the evidence for contact drops (for example one weak step during a slide or as the grip unloads), the filter resets them to random points, so a converged location is thrown away and must be found again.
+
+\textbf{What it does.} Keeps the particles for $k$ steps after the evidence drops, instead of resetting immediately.
+
+\textbf{Result.} No gain in score, and it \emph{delayed} detection on the ViperX right jaw from 184 to 233\,ms: when a genuinely new contact starts somewhere else, the held particles sit at the old location and must be dragged across. Resetting is the better choice.
+
+\subsection{Learning the current offset online}
+\textbf{The worry.} A real servo's current reading can carry a constant offset of a few milliamps. Multiplied by $k_t$, it looks like a permanent external torque, a contact that never ends. In the motor-error study a 5\,mA offset cost about 10 points of palm score.
+
+\textbf{What it does.} Adds a constant term to each joint's friction regressor, $\varphi_j = [-\tanh(\dot q_j/\varepsilon),\ -\dot q_j,\ 1]^\top$, so RLS learns the offset together with friction during contact-free motion.
+
+\textbf{Result.} Small: under a 20\,mA offset the left-jaw score rose from 0.407 to 0.426 (+0.02); with every motor error on, palm false alarms fell from 12.3\,\% to 7.4\,\%; the weight-sorting policy under offset went from 0.29 to 0.30 placed. The difficulty is that a constant offset and Coulomb friction are hard to separate unless the joint moves in both directions often, and a held object is itself a nearly constant torque.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lLL}
+\toprule
+Add-on & What it guards against & Held-out result \\
+\midrule
+Friction gate & a weak contact learned as friction & refused 19--73 updates/episode; score unchanged ($\le 0.003$) \\
+Hold contact points & losing the location on a one-step dip & no gain; detection 184 $\to$ 233\,ms on one jaw \\
+Learn current offset & a constant offset looking like a contact & +0.02 under offset; palm false alarms 12.3 $\to$ 7.4\,\% with all errors \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{honest}
+The current offset remains the estimator's weakest point. The planned fix is to calibrate it with the robot at rest and add a temperature model, rather than learning it during motion.
+\end{honest}
+
+\begin{viva}
+We tried three add-ons: a gate that skips suspicious friction updates, holding the contact location through short dropouts, and learning the current offset. On held-out episodes the first two changed nothing (one even slowed detection) and the third gained only 0.02, so we kept the simpler estimator and list the offset as the open weak spot.
+\end{viva}
+
+%==========================================================================================
+\section{What are ``special probing poses''?}
+\question{Special probing poses to sharpen location: what do you mean by that?}
+
+\begin{shortans}
+How precisely a contact can be located from joint torques depends on the pose of the arm. In some poses two different contact points produce almost the same joint torques and cannot be told apart; in others they differ clearly. ``Probing poses'' means deliberately moving the arm, during a contact, into the poses that make the contact easiest to locate (``active probing''). We computed the best poses with estimation theory, and found they were only 0--16\,\% better than random poses, so we dropped the idea.
+\end{shortans}
+
+\subsection*{Background: why the location can be ambiguous}
+A single contact has five unknowns: two coordinates $u=(u_1,u_2)$ on the surface and a 3-D force $f$. The measurement is the vector of joint torques, $\tau = J(q,x(u))^\top f$, one number per joint. To find five unknowns you need at least five \emph{independent} torque readings, and independence depends on the lever arms between the contact and each joint, which depend on the pose.
+
+Two facts make the location ambiguous in some poses:
+\begin{itemize}[leftmargin=*]
+\item \textbf{Sliding along the line of action changes nothing.} The torque a force produces depends on the contact point only through the moment $(x-o)\times F$. Moving the point along the force's own line of action leaves every joint torque unchanged, so such points can never be told apart from torques alone; the friction-cone constraint (the force must push \emph{into} the surface) removes some of these, the pose decides how many remain.
+\item \textbf{Few independent views.} Each joint between the contact and the base gives one number. If, in the current pose, several joint axes are nearly parallel or the contact lies close to an axis, their readings carry almost the same information, and fewer than five unknowns can be resolved.
+\end{itemize}
+
+\subsection*{In depth: the Cram\'er--Rao bound}
+Estimation theory gives the best accuracy \emph{any} unbiased method could achieve, given the noise. Stack the derivatives of the joint torques with respect to the unknowns into a sensitivity matrix
+\begin{equation}
+G = \Big[\ \tfrac{\partial\tau}{\partial u_1}\ \ \tfrac{\partial\tau}{\partial u_2}\ \ \tfrac{\partial\tau}{\partial f}\ \Big] = \Big[\ J_r^\top(t_1\times f)\ \ \ J_r^\top(t_2\times f)\ \ \ J_p^\top\ \Big]\in\mathbb{R}^{n\times5},
+\end{equation}
+where $t_1,t_2$ are the surface tangents and $J_p, J_r$ the translational and rotational Jacobians (moving the contact point changes only the moment arm). The Fisher information and the Cram\'er--Rao bound (CRLB) are
+\begin{equation}
+\mathcal{I} = \sum_{\text{poses } k} G_k^\top\Sigma^{-1}G_k, \qquad \operatorname{Cov}(\hat u,\hat f)\ \succeq\ \mathcal{I}^{-1}.
+\end{equation}
+The sum over poses is the key: every new pose while the contact persists adds rows of information. If $\mathcal{I}$ is rank-deficient, some direction is unobservable no matter what estimator is used (this is why a fixed palm with no joint inside it cannot be located from the hand's servos).
+
+\subsection*{What we tried and what we found}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Motion helps, a lot.} Simply moving during contact (ordinary task motion) tightens the bound: ViperX jaws from 34 to 25\,mm, LEAP thumb from 31 to 17\,mm.
+\item \textbf{Choosing the poses cleverly helps little.} Active probing selects the next pose to maximise the information (minimise the bound). Compared with random poses of the same size, the chosen poses were only 0--16\,\% better.
+\item \textbf{The cost is real.} Probing needs extra motion while touching an object, which takes time and can disturb the grasp or the task.
+\end{enumerate}
+So the conclusion was: the benefit comes from moving at all, not from choosing where to move; dropped.
+
+\paragraph{The bound is also a diagnostic.} The CRLB maps (one bound per surface point) predict where the estimator must fail: distal links with four joints upstream reach 12--18\,mm, proximal links 21--33\,mm, a fixed palm is unobservable. The measured detection scores rank the parts in the same order, which tells us the weak parts are a sensing limit, not a bug (see Section~\ref{sec:f1}).
+
+\begin{viva}
+How well a contact can be located depends on the arm's pose, and the Cram\'er--Rao bound tells us the best possible accuracy in each pose. We tried moving the arm to the most informative poses during contact, but they were only 0--16\,\% better than random poses, while ordinary motion already cut the bound from 34 to 25\,mm on the jaws, so we dropped it.
+\end{viva}
+
+%==========================================================================================
+\section{What does ``drawing the full uncertainty cloud'' mean?}
+\question{What do you mean by drawing the full uncertainty cloud into the image?}
+
+\begin{shortans}
+For imitation learning, the contact estimate is \emph{drawn into the camera image}, so an ordinary image-based policy can ``see'' touch. We tried two drawings: a small fixed-size dot at the single most likely contact point (plus a force arrow), or a blob whose size and shape show the whole region where the contact might be (the ``uncertainty cloud''). The dot gave 0.914 success, the cloud 0.819, so the final design draws the dot.
+\end{shortans}
+
+\subsection*{Background: why draw contact into the image at all}
+The imitation policies (Section~\ref{sec:nets}) take camera images and joint angles as input. Rather than change the network to accept a new force input, we change the \emph{image}: the estimate is projected through the camera model onto the pixels where the contact is. Any image policy can then use touch without modification, and the same picture can later come from a real robot. We call this \emph{visible contact}.
+
+\subsection*{In depth: the two drawings}
+The particle filter represents the contact location as 300 weighted candidate points on the surface. From them we get the most likely point (MAP), the mean $\mu$ and the covariance $\Sigma_{\text{p}}$ of the cloud. We also have the physical lower bound $\Sigma_{\text{CRLB}}$ from Section~5.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Single marker (used, \texttt{svc\_point}).} A Gaussian dot of fixed size (6 pixels) at the MAP point, with opacity $0.85\times P(\text{contact})$, plus an arrow for the estimated force. Unsure contacts are drawn faint, absent ones not at all.
+\item \textbf{Uncertainty cloud (\texttt{svc\_posterior}).} A blob whose 2-D shape is the projected covariance $\Sigma_{\text{p}} + \Sigma_{\text{CRLB}}$: large and smeared when the estimator is unsure, tight when it is sure.
+\end{itemize}
+
+\begin{center}
+\barchart{1}{6}{Camera only/0.719/black!20, Uncertainty cloud/0.819/black!45, Single marker (SVC)/0.914/black}\\[2pt]
+{\small LIBERO imitation success, 10 tasks, 5 training runs each, 200 test runs per training run.}
+\end{center}
+
+\subsection*{Why the cloud did worse}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{It covers what the policy needs to see.} At $128\times128$ pixels, a blob tens of pixels wide sits on top of the gripper fingers and the object, the very pixels the policy uses to grasp.
+\item \textbf{It changes from frame to frame.} The cloud grows and shrinks as evidence comes and goes. To the network this is a large, moving visual change that carries little task information.
+\item \textbf{Our uncertainty is over-confident.} A 90\,\% region contains the true contact only 70--80\,\% of the time, so the blob's size is itself noisy information.
+\item \textbf{The policy needs ``which finger, roughly where'', not the exact distribution.} A stable, simple cue is easier to learn from 50 demonstrations per task than a rich one.
+\end{enumerate}
+The cloud still helped over camera only (0.719 to 0.819): the information is useful, the drawing was not.
+
+\begin{viva}
+We draw the contact estimate into the camera image so any image policy can use it. A small dot at the most likely point gave 0.914; a blob showing the whole uncertainty gave 0.819, because it hides the gripper and object and changes size every frame, so we draw the dot.
+\end{viva}
+
+%==========================================================================================
+\section{What does ``RL steering every joint from zero'' mean?}
+\question{Dead ends: RL steering every joint from zero. What does that mean?}
+
+\begin{shortans}
+It means reinforcement learning with no help: the policy controls the gripper's motion directly and has to discover the whole task (reach, align, grasp, lift, carry, place) purely by trial and error from a reward. No input learned it, not even the perfect sensor: 0 of 15 training runs. Since even perfect force failed, the obstacle is exploration, not sensing. The final design therefore uses \emph{residual} reinforcement learning: a base motion carries the arm along a planned path, and the policy learns the decisions that depend on touch.
+\end{shortans}
+
+\subsection*{Background: what an RL policy learns}
+In reinforcement learning (RL) a policy $\pi_\phi(a\mid o)$, here a neural network with two hidden layers of 256 units, maps observations $o$ to actions $a$ every 40\,ms. It is trained with PPO (Proximal Policy Optimisation): run the policy in 16 simulated copies, measure the reward each episode collects, and adjust $\phi$ to make high-reward actions more likely. The policy only improves on behaviour it has actually tried at least once, which is the crux of this question.
+
+\subsection*{In depth: the two designs}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=5mm and 9mm,box/.style={draw,rounded corners=2pt,align=center,font=\small,minimum height=10mm,text width=25mm}]
+\node[font=\small\bfseries,anchor=west] at (-1.4,1.3) {Tried: free control};
+\node[box] (o1) at (0,0) {observation\\(camera, joints, force)};
+\node[box,right=of o1,fill=black,text=white] (p1) {RL policy};
+\node[box,right=of p1] (a1) {gripper speed $(v_x,v_y,v_z)$\\+ open/close};
+\node[box,right=of a1] (r1) {robot};
+\draw[->] (o1)--(p1); \draw[->] (p1)--(a1); \draw[->] (a1)--(r1);
+\node[font=\small\bfseries,anchor=west] at (-1.4,-1.5) {Final: residual RL};
+\node[box] (o2) at (0,-3.6) {observation\\(camera, joints, force)};
+\node[box,right=of o2,fill=black,text=white] (p2) {RL policy};
+\node[circle,draw,inner sep=1pt,font=\small] (s2) at ($(p2.east)+(3.2,0)$) {$+$};
+\node[box] (b2) at ($(s2)+(0,1.5)$) {base motion\\(planned path)};
+\node[box,right=of s2] (r2) {robot};
+\draw[->] (o2)--(p2); \draw[->] (p2)--node[below,font=\scriptsize,align=center]{pace, offset $\pm$7\,cm,\\grip rate}(s2); \draw[->] (b2)--(s2); \draw[->] (s2)--(r2);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Free control (``from zero'').} The action is the gripper's Cartesian velocity plus open/close, sent through inverse kinematics to the joints. To get any task reward the policy must, by chance, move to the object, align with it, close at the right moment, lift and carry. With random actions this sequence essentially never happens, so the reward signal is almost always the same and there is nothing to learn from. Result: \textbf{0 of 15 runs} learned (5 inputs $\times$ 3 random seeds). We later tried much longer training (30 million steps) and a curriculum that started most episodes close to the object; both still placed \textbf{0 objects for every input}, including the perfect sensor.
+
+\paragraph{Residual RL (final).} A base motion carries the arm along a planned reach--lift--carry--place path. The policy outputs:
+\begin{itemize}[leftmargin=*]
+\item the pace along the path (at least 0.3 steps per step, so it cannot stall forever);
+\item a bounded offset from the path, up to $\pm$7\,cm, changing by at most 4\,mm per step;
+\item the grip \emph{rate} (doing nothing keeps the current grip);
+\item and through these, when to release and which tray to go to.
+\end{itemize}
+This is a standard technique (Johannink et al., ICRA 2019): the base controller makes exploration cheap and the learned part focuses on what the base cannot do.
+
+\subsection*{Why this is still a test of touch}
+The base path is planned for nominal conditions, and the environment makes touch necessary: object mass is unknown ($\times$0.6--1.6), objects are fragile and break if squeezed beyond 1.5--3$\times$ the gentlest secure grip (an unknown factor), the camera loses the object within 7\,cm of the hand, and the tray height is uncertain by $\pm$5\,cm, more than the 2\,cm drop limit, so touchdown must be felt. Without force the policy sorts at chance (right tray 0.56), so the path alone does not solve the task.
+
+\begin{honest}
+The reach itself is not learned. We state this as a limitation: learning the whole motion end to end, with touch, remains open. What the results show is that touch is what makes the force-dependent decisions (grip, release, tray) learnable.
+\end{honest}
+
+\begin{viva}
+``From zero'' means the policy controlled the gripper directly and had to discover reach, grasp and place by trial and error; no input learned it, not even a perfect sensor, so the obstacle was exploration, not sensing. We therefore use standard residual RL, where a base motion carries the arm and the policy learns the touch decisions: grip, release, which tray and path corrections.
+\end{viva}
+
+%==========================================================================================
+\section{``Force tasks too hard for RL'': what does that mean?}
+\question{Force tasks too hard for RL: I didn't understand those.}
+
+\begin{shortans}
+To compare sensors, a task must be learnable with at least the best sensor; otherwise every input scores zero and nothing is compared. On two force tasks, weight sorting with the four-fingered LEAP hand and wiping a surface, no input learned anything with reinforcement learning, \emph{including the perfect sensor}. So those tasks cannot tell sensors apart and are not used as evidence. Separate hand-written controllers show that force genuinely matters on them; the failure is in learning, not sensing.
+\end{shortans}
+
+\subsection*{The two tasks}
+\paragraph{Weight sorting with the LEAP hand.} Same idea as the gripper version: two identical-looking objects, light (0.10--0.25\,kg) or heavy (0.60--0.90\,kg), to be put on different trays. With the LEAP hand mounted on the UR5e and on the ViperX, every input placed 0 objects (one run of raw current reached 0.03). A hand has 16 finger joints instead of one gripper joint, so finding a stable grasp by trial and error is far harder, and a lost grip ends the episode. Separately, an imitation-learning version of this task turned out to be solvable without touch (0.89 right tray blind), because the weight shows up in how much the fingers sag; it was therefore not a force test either.
+
+\paragraph{Wiping.} Hold a pad on a plate of unknown height and tilt with a force between 5 and 15\,N while sweeping 18\,cm. Reinforcement learning did not learn it. On the UR5e a deeper problem appeared: its stiff position servos reach 37\,N within 1\,mm of penetration, so the force jumps over the allowed band. That task needs compliant (impedance) control first, which is a finding in itself.
+
+\subsection*{Evidence that force matters there}
+A hand-written rule (no learning) shows whether the information is useful:
+\begin{center}
+\barchart{1}{6}{No force/0.02/black!20, SVC/0.50/black, Perfect sensor/0.98/black!45}\\[2pt]
+{\small Wiping on the ViperX with a hand-written rule: share of the plate wiped.}
+\end{center}
+And a hand-written weight-sorting rule on the UR5e using the SVC payload estimate sorts 1.00 correctly against 0.62 without force.
+
+\subsection*{The logic, in one picture}
+\begin{center}\small
+\begin{tabular}{lccl}
+\toprule
+Task & Perfect sensor learns? & Force matters? & Usable to compare sensors? \\
+\midrule
+Gripper grasp & yes & no (blind 0.55 ties all) & no \\
+Gripper weight sort & yes & yes & \textbf{yes} \\
+Tight peg insertion & yes & yes & \textbf{yes} \\
+Hand weight sort, wiping & \textbf{no} & yes & no \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{viva}
+On hand weight sorting and wiping, no input learned anything with RL, not even the perfect sensor, so these tasks cannot compare sensors. Hand-written rules show force helps there (SVC wipes 50\,\% vs 2\,\% without force), so the problem is learning, not sensing, and we report only tasks where force matters and the perfect sensor can learn.
+\end{viva}
+
+%==========================================================================================
+\section{Reading the ``inside the estimator'' figure (page 22)}
+\question{Could you explain the page 22 diagrams?}
+
+\begin{shortans}
+The figure follows one 13-second ViperX episode with three contacts, from raw input to final output. (a) The raw current: the contacts are invisible in it. (b) The estimated outside torque on each joint, which follows the simulator's true torque. (c) The chance of contact for each part, against the true contact times. (d) How far the estimated contact point is from the true one. All three contacts are found; the last, light jaw contact flickers, which is why the jaw scores are the lowest.
+\end{shortans}
+
+\begin{center}
+\includegraphics[width=0.92\linewidth]{../../figures/fig_process_vx300s.png}
+\end{center}
+
+\subsection*{The episode}
+The arm makes a probing motion with three contact events: the left jaw is touched at about 2--3\,s, the palm is pressed at about 6--7.7\,s, and the left jaw is touched again, more lightly and intermittently, at about 10.3--11.6\,s. This is a held-out test episode, chosen as the \emph{median-error} episode, not the best.
+
+\subsection*{Panel by panel}
+\paragraph{(a) Input: servo current.} The current of four motors (shoulder, elbow, wrist angle, left finger), with the joint angles and velocities, is all the estimator receives. The large swings (elbow from $-10$ to $+8$\,A) come from accelerating the arm and holding it against gravity, the $M\ddot q$ and $g(q)$ terms of equation~\eqref{eq:decomp}. The contacts are a fraction of an ampere and cannot be seen by eye. This panel is the problem statement.
+
+\paragraph{(b) Momentum-observer residual vs true external torque.} Thin lines: the estimated external torque $r$ per joint (equation~\eqref{eq:obs}) after friction correction. Thick faint lines: the true external torque from the simulator, which the estimator never sees. Notice:
+\begin{itemize}[leftmargin=*]
+\item At 2--3\,s the purple line (finger joint) drops to about $-2.5$\,N\,m: the jaw is pushed open. The sharp spike at onset (thick line to $-5$) is an impact; the estimate rises more smoothly because of the observer's 25\,ms filter.
+\item At 6--7.7\,s the shoulder, elbow and wrist all rise to 0.5--2.5\,N\,m: a push on the palm reaches every arm joint. The estimate follows the truth closely, including its shape.
+\item Between contacts the lines wander within about $\pm0.3$\,N\,m: this is the noise floor (current rounding, noise, residual friction error) that sets how light a contact can be detected.
+\end{itemize}
+
+\paragraph{(c) Chance of contact per group.} Lines: $P(\text{contact})$ for palm, right jaw and left jaw; shaded: when that part was truly touched.
+\begin{itemize}[leftmargin=*]
+\item Palm, 6--7.7\,s: rises to 1 almost exactly when the shading starts and falls when it ends. A clean detection.
+\item Left jaw, 2--3.3\,s: detected at once; it drops slightly before the true contact ends, as the force fades below the noise.
+\item Left jaw, 10.3--11.6\,s: a light, intermittent contact. $P$ flickers on and off. Each off-step during true contact counts as a miss, which is exactly what pulls the jaw F1 down to 0.62--0.69.
+\item Small blips on the right jaw and palm around 10.5--11\,s: short false alarms, because one gripper motor drives both jaws, so the estimator cannot always tell which jaw is touched.
+\end{itemize}
+
+\paragraph{(d) Location error while detected.} Distance between the most likely point and the true contact point, plotted only while a contact is detected. About 23\,mm for the first jaw contact, about 20\,mm for the palm, with spikes up to 40\,mm right at onset, when the particle filter has just been reset and is still converging.
+
+\subsection*{Timing}
+Physics runs every 2\,ms. Every 4\,ms the estimator reads the current, updates the observer, fits the friction cone at the candidate points and updates the 300 particles per group. Every 40\,ms the policy acts.
+
+\begin{viva}
+It is one held-out, median-error episode with three contacts: the raw current hides them, the observer's torque estimate follows the true torque, the chance of contact matches the true contact times, and the location error is about 20--25\,mm. The light jaw contact at the end flickers, which is where the lower jaw scores come from.
+\end{viva}
+
+%==========================================================================================
+\section{F1 scores: why low on the jaws and the Panda hand, and why no comparison?}
+\label{sec:f1}
+\question{A high F1 indicates a good result, but what do you mean by the jaws and the Panda hand being rarely touched? Can't it at least detect the contact? What was wrong? And why didn't you compare F1, location error and false alarms with other models?}
+
+\begin{shortans}
+A part is easy to sense when many motors sit between it and the base and feel the push. The LEAP fingertips and Panda fingers have many such joints and score 0.91--0.96. The ViperX jaws share one motor for both jaws and sit on a noisy arm, so light presses under 2\,N fall below the noise (0.62--0.69); firm contacts during real grasps are detected at 0.98--0.995. The Panda hand body is touched rarely and weakly in the demonstrations: when the estimator reports contact there it is right, but it catches only 28\,\% of those weak touches (0.35). Nothing is broken: the theoretical bound predicts the same ranking. A direct comparison with published estimators is not possible on our robots without re-implementing them, which we state as a gap; the one same-robot baseline we ran is the neural network of Section~3.
+\end{shortans}
+
+\subsection*{Background: what F1 measures here}
+Every 4\,ms step, for every part, the estimator says ``contact'' if $P(\text{contact})>0.5$, and the simulator says whether that part is truly touched. Counting true positives (TP), false positives (FP) and false negatives (FN) over all held-out steps:
+\begin{equation}
+\text{precision} = \frac{TP}{TP+FP},\qquad \text{recall} = \frac{TP}{TP+FN},\qquad F_1 = \frac{2\,TP}{2\,TP + FP + FN}.
+\end{equation}
+Precision asks ``when it says contact, is it right?''; recall asks ``of the true contacts, how many did it catch?''. F1 is high only if both are. The false-alarm rate is FP divided by contact-free steps. This per-step scoring is strict: a contact found 30\,ms late, or flickering, loses points on every missed step.
+
+\subsection*{The full table (held-out episodes)}
+\begin{center}\small
+\begin{tabular}{llccc}
+\toprule
+Robot & Part & F1 & False alarms & Location error \\
+\midrule
+ViperX & left jaw & 0.687 & 1.4\,\% & 27.6\,mm \\
+ViperX & right jaw & 0.615 & 1.2\,\% & 25.4\,mm \\
+ViperX & palm & 0.761 & 2.6\,\% & 19.2\,mm \\
+LEAP & index / middle / ring / thumb & 0.961 / 0.945 / 0.939 / 0.947 & 0.9--1.7\,\% & 18.6--20.5\,mm \\
+Panda & left / right finger & 0.942 / 0.913 & 0.7 / 0.5\,\% & 39.9 / 34.6\,mm \\
+Panda & hand body & 0.351 & 2.6\,\% & 29.6\,mm \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{In depth: what limits each part}
+\paragraph{ViperX jaws (0.62--0.69).}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{One motor, two jaws.} A single gripper servo drives both jaws through a linkage. A push on the left jaw and a push on the right jaw produce the same signal on that motor; only the arm joints can tell them apart, through small differences in lever arm. One equation, two possible contacts.
+\item \textbf{Noisy, stiff arm joints.} The arm's motors have noise of 0.1--0.35\,N\,m after the observer. A 2\,N press at a jaw 5\,cm from the wrist gives about 0.1\,N\,m, at the noise level. The probing episodes include many such light presses, which are missed or flicker (Figure on page 22, 10--11.6\,s).
+\item \textbf{It does detect firm contacts.} During actual pick-and-place, where the grip is firm, jaw detection scores 0.98--0.995. The low number is for the deliberately hard probing test of light presses.
+\end{enumerate}
+
+\paragraph{Panda hand body (0.35).} In the LIBERO demonstrations the hand body (the part between the fingers and the wrist) touches objects rarely and lightly, while the fingers do most of the work. Contacts there are therefore (i) rare, so each miss weighs heavily in F1; (ii) weak, so often below the noise; and (iii) hard to separate from finger contacts, because the same joints feel both. Recall is 0.28 (it catches about a quarter of those weak touches), and false alarms stay at 2.6\,\%. So the answer to ``can't it at least detect the contact?'' is: it detects the firm ones, and misses the weak ones, by design of the threshold, which prefers a missed light touch to a false alarm. For the overlay this is the right trade: a false contact drawn on the image misleads the policy more than a missed faint one.
+
+\paragraph{Why LEAP and the Panda fingers are good.} Each LEAP fingertip has four light, quiet servos behind it ($\sigma$ 0.02--0.11\,N\,m), so even a gentle touch is several times the noise and the four lever arms localise it. The Panda fingers sit at the end of a 7-joint arm and are touched firmly during grasps.
+
+\paragraph{The physics agrees.} The Cram\'er--Rao maps (Section~5) give the same ranking: distal links with four joints upstream 12--18\,mm, proximal links 21--33\,mm, a fixed palm unobservable. When the measured ranking matches the theoretical limit, the limit is in the sensing, not in our implementation.
+
+\subsection*{Why there is no side-by-side table with other estimators}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Published estimators assume other hardware.} The contact particle filter (Manuelli and Tedrake) uses joint \emph{torque sensors} on a KUKA arm; collision observers in industry use precise drives or torque sensors; Liang and Kroemer use a different arm and contact set. Their F1 or location error on their robot cannot be put next to ours on a hobby-servo gripper: the noise, the number of joints and the contact types all differ, and a table of such numbers would mislead.
+\item \textbf{The closest method outputs no contact estimate.} Current as Touch (Ma et al.) feeds raw current into a policy; it never estimates contact location or force, so there is no F1 to compare. We compare with it where it competes, in the learning tasks, using the same robot, task and test episodes.
+\item \textbf{What we did run on our robots.} The neural-network baseline of Section~3 (AUC 0.49 vs 0.96 on the arm), and the ``raw current'' input in every learning comparison.
+\end{enumerate}
+
+\begin{honest}
+Re-implementing a published estimator (for example the contact particle filter with current instead of torque sensors) on our robots and scoring it on the same held-out episodes would give the comparison asked for. We have not done it, and we state it as a gap.
+\end{honest}
+
+\begin{viva}
+A part is sensed well when many quiet motors sit behind it; the ViperX jaws share one motor on a noisy arm, so light presses below 2\,N are missed, but firm grasps score 0.98--0.995, and the Panda hand body is touched rarely and weakly, so recall is 0.28 at high precision. Published estimators need torque sensors or other robots, so their numbers are not comparable; re-implementing one on our robots is the honest gap.
+\end{viva}
+
+%==========================================================================================
+\section{SVC 0.91 vs perfect contact 0.80: too good to be true?}
+\question{How do you justify our model is not overfitted when perfect contact on all parts scores 0.80 and ours 0.91, and perfect contact on the fingers scores the same as ours? It feels too good to be true.}
+
+\begin{shortans}
+The suspicion is right in one respect: a noisy estimate should not beat a perfect sensor, and it does not. The 0.80 ``perfect, all parts'' overlay was not drawn the same way as SVC: it drew more, larger and spikier marks, including the Panda hand body in 22\,\% of frames where SVC draws it in 6\,\%. When perfect contact is drawn on the same parts as SVC effectively draws (the fingers), it scores 0.898, statistically the same as SVC's 0.914. So the honest claim is ``SVC matches a perfect contact sensor drawn the same way'', not ``beats''. And it is not overfitting: every number comes from running the trained policy in the simulator on test start states, and several controls show the policy learned contact itself.
+\end{shortans}
+
+\subsection*{Background: how the imitation results are measured}
+For each condition, a policy is trained on 50 human demonstrations per task (10 tasks), then evaluated by \emph{running it} in the simulator: 20 attempts per task from LIBERO's fixed test start states, 200 attempts per trained policy. Success is the fraction that complete the task. Each condition is trained 5 times with different random seeds. Nothing is measured on the training demonstrations.
+
+\begin{center}
+\barchart{1}{6}{Camera only/0.719/black!20, Perfect contact - all parts/0.804/black!40, Perfect contact - fingers only/0.898/black!60, SVC/0.914/black}\\[2pt]
+{\small LIBERO-Object imitation success, mean of 5 training runs.}
+\end{center}
+
+\subsection*{In depth: why ``perfect, all parts'' scored lower}
+The perfect overlay uses the true contacts but differs from SVC's drawing in three ways:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{It draws the hand body much more often}: 22\,\% of frames against 6\,\% for SVC (SVC rarely detects those weak touches, Section~\ref{sec:f1}). Those marks land on the gripper, where the policy looks.
+\item \textbf{It covers more of the image}: 3.1\,\% of pixels against 0.85\,\%.
+\item \textbf{Its arrows use the raw simulator force}, which spikes at impacts, so arrows flash to full length.
+\end{enumerate}
+Two controls isolate the cause:
+\begin{itemize}[leftmargin=*]
+\item \textbf{Fingers only:} the same perfect contacts, without the hand body, score 0.898, against SVC 0.914, permutation $p = 0.69$: no difference.
+\item \textbf{Noise-matched perfect overlay:} perfect contacts drawn with SVC's own renderer and SVC-like errors still score 0.80. So it is not the drawing style alone; the hand-body marks are what matters, and their effect is suggestive rather than proven ($p = 0.044$ one-sided, 5 runs).
+\end{itemize}
+The perfect overlay was also much less consistent across training runs ($\pm 0.094$) than SVC ($\pm0.025$), which is what a cluttered, harder-to-use input looks like.
+
+\subsection*{Why this is not overfitting}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Test is not training.} Success is measured by closed-loop rollouts from test start states; the estimator's two tuned constants were set on separate demonstrations (3--12), never on test data.
+\item \textbf{The policy learned contact, not our estimator's quirks.} A policy trained with SVC overlays and then shown \emph{perfect} overlays at test time scores 0.911, no loss. If it had memorised SVC-specific artefacts, perfect contacts would confuse it. (The reverse, trained on perfect and shown SVC, drops 0.804 $\to$ 0.721: SVC's misses hurt a policy that never saw misses.)
+\item \textbf{It really uses the overlay.} Removing the overlay from an SVC-trained policy at test time costs 0.52--0.59.
+\item \textbf{The statistics are conservative.} With 5 runs each, every SVC run is above every camera-only run; the exact permutation test gives the smallest possible $p = 1/\binom{10}{5} = 1/252 = 0.004$. It survives correction for the 7 conditions tested (Holm, 0.028), and across the 10 tasks a Wilcoxon test gives 0.002.
+\item \textbf{A second network does not show ``better than perfect''.} On ViLT (Section~\ref{sec:nets}) perfect contact (0.94) is ahead of SVC (0.82). If SVC's advantage were an artefact we exploited, it would not vanish on a different network.
+\end{enumerate}
+
+\begin{honest}
+SVC does not beat perfect contact; it matches it on one network and trails it on another. On ViLT, SVC's gain over camera only (0.59 to 0.82) is not yet statistically significant with 3 runs, because one camera-only run scored unusually high (0.84).
+\end{honest}
+
+\begin{viva}
+SVC does not beat perfect contact: the 0.80 overlay drew the hand body far more often and with spiky arrows, and drawn on the same parts perfect contact scores 0.898, a tie with 0.914. It is not overfitting: all numbers are closed-loop rollouts on test start states, and an SVC-trained policy keeps 0.911 when shown perfect contact instead.
+\end{viva}
+
+%==========================================================================================
+\section{What are BC-Transformer and ViLT, and how are they trained?}
+\label{sec:nets}
+\question{BC-Transformer and ViLT: can you explain those models and how they are trained?}
+
+\begin{shortans}
+Both are the standard imitation-learning networks that come with the LIBERO benchmark, used unchanged with LIBERO's own trainer. Both take the two camera images (with our contact drawing), the language instruction and the joint state, look at the last 10 time steps with a transformer, and output the next action as a mixture of five Gaussians. They differ in how each image is turned into features: BC-Transformer uses a convolutional network (ResNet-style) per image; ViLT cuts the image into patches and lets a transformer mix the patches with the words. Both are trained by behaviour cloning: supervised learning to predict the human's action.
+\end{shortans}
+
+\subsection*{Background: behaviour cloning}
+Imitation learning by behaviour cloning treats control as supervised learning. From demonstrations, pairs of (observation, action), train a policy $\pi_\theta(a\mid o)$ to give high probability to the demonstrator's action:
+\begin{equation}
+\theta^\star = \arg\max_\theta \sum_{(o_t,a_t)\in\mathcal{D}} \log \pi_\theta(a_t\mid o_{t-9..t}).
+\end{equation}
+Two known difficulties shape the networks: \emph{multimodality} (people solve the same task in different ways; averaging two valid actions gives an invalid one, so the output is a mixture of Gaussians rather than one value) and \emph{compounding error} (small mistakes lead to states never seen in the demonstrations; a short history helps the policy notice and correct).
+
+\subsection*{The data}
+LIBERO-Object: 10 pick-and-place tasks with a Franka Panda (``pick up the alphabet soup and place it in the basket''), 50 human teleoperated demonstrations per task. Observations: an external camera and a wrist camera, both $128\times128$, the gripper and joint state, and the instruction. Action: a 6-D end-effector motion plus gripper open/close. One network is trained for all 10 tasks, conditioned on the instruction. Our only change is that the SVC contact estimate is drawn into both camera images, in training and at test time.
+
+\subsection*{The two networks}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=3mm and 5mm,box/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,minimum height=11mm,text width=20mm}]
+\node[font=\small\bfseries,anchor=west] at (-1.2,1.1) {BC-Transformer};
+\node[box] (i1) at (0,0) {2 images\\+ overlay};
+\node[box,right=of i1] (e1) {ResNet-style\\CNN per image};
+\node[box,right=of e1] (l1) {+ instruction\\(BERT $\to$ MLP)\\+ joint state};
+\node[box,right=of l1,fill=black,text=white] (t1) {temporal\\transformer\\4 layers, 10 steps};
+\node[box,right=of t1] (h1) {GMM head\\5 modes};
+\draw[->] (i1)--(e1); \draw[->] (e1)--(l1); \draw[->] (l1)--(t1); \draw[->] (t1)--(h1);
+\node[font=\small\bfseries,anchor=west] at (-1.2,-1.5) {ViLT};
+\node[box] (i2) at (0,-2.6) {2 images\\+ overlay};
+\node[box,right=of i2] (e2) {cut into\\patches};
+\node[box,right=of e2] (l2) {spatial transformer\\7 layers: patches\\+ words together};
+\node[box,right=of l2,fill=black,text=white] (t2) {temporal\\transformer\\4 layers, 10 steps};
+\node[box,right=of t2] (h2) {GMM head\\5 modes};
+\draw[->] (i2)--(e2); \draw[->] (e2)--(l2); \draw[->] (l2)--(t2); \draw[->] (t2)--(h2);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{BC-Transformer (main network).} Each camera image goes through a small ResNet-style convolutional encoder to a 64-dimensional feature. The instruction is embedded with a pretrained BERT model and an MLP; the joint state with another MLP. These tokens form one time step. A \emph{temporal} transformer (4 layers, 6 heads) attends over the last 10 time steps, and a Gaussian-mixture head (5 modes, 2 layers of 1024) outputs the action distribution.
+
+\paragraph{ViLT (second network).} Named after the vision-language model of Kim et al. (``Vision-and-Language Transformer without convolution''). Each image is cut into patches; the patches and the instruction tokens go into one \emph{spatial} transformer (7 layers, 8 heads) together, so vision and language are mixed from the first layer instead of after a separate CNN. Its output per step then goes into the same kind of temporal transformer and GMM head. It is larger and about 3$\times$ slower to train.
+
+\paragraph{Why these two.} They are LIBERO's own reference policies. Using them unchanged, with the benchmark's trainer and settings, removes any suspicion that we tuned the network for our overlay. And they process images in fundamentally different ways (convolution vs patches), so a gain on both is evidence that the overlay helps in general, not one architecture.
+
+\subsection*{Training and testing settings (LIBERO defaults)}
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Objective & maximise log-likelihood of the demonstrated action (behaviour cloning) \\
+Data & 10 tasks $\times$ 50 demonstrations, one multitask network \\
+Epochs, batch & 50 epochs, batch 32 \\
+Optimiser & AdamW with cosine learning-rate schedule, gradient clip 100 \\
+Augmentation & colour jitter and small image translations \\
+Testing & 20 rollouts per task from fixed start states = 200 per network \\
+Repeats & BC-Transformer 5 seeds per condition; ViLT 3 seeds \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Results on both}
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+Network & Camera only & SVC & Perfect contact \\
+\midrule
+BC-Transformer (5 runs) & 0.719 & 0.914 & 0.804 (all parts) / 0.898 (fingers) \\
+ViLT (3 runs) & 0.59 & 0.82 & 0.94 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{viva}
+Both are LIBERO's standard imitation networks, used unchanged: they read the two camera images with our contact drawing, the instruction and the joint state over the last 10 steps, and output the next action as a mixture of Gaussians, trained by behaviour cloning on 50 demonstrations per task. BC-Transformer encodes images with a CNN, ViLT with a transformer over image patches mixed with the words, and the overlay helps both.
+\end{viva}
+
+%==========================================================================================
+\section{Weight sorting: how can SVC be so close to the best possible?}
+\question{Page 29 feels too true; it doesn't make sense. How can it be so close to the optimal output?}
+
+\begin{shortans}
+Because the 0.97 measures only one decision, \emph{which tray}, among objects that were actually put down, and that decision is easy once the weight can be felt: light and heavy objects are at least 130\,g apart and SVC weighs to within about 17--38\,g. The whole task is far from perfect: SVC succeeds only 0.40 of the time; the rest are crushed, dropped, lost or run out of time. A policy given the \emph{true} mass also reaches 0.97 right tray, which is the ceiling. And the number behaves like a real measurement: it holds for masses never seen in training and drops to 0.79 when the mass gap is narrowed.
+\end{shortans}
+
+\subsection*{Background: two different numbers on that slide}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Placed} (black bars): share of \emph{all} 150 test episodes in which the object ends on the correct tray. This is the task success. SVC: 0.40.
+\item \textbf{Right tray} (grey bars): of the objects put down on \emph{any} tray, the share on the correct one, $\text{placed}/(\text{placed}+\text{wrong tray})$. This isolates the weight decision. SVC: 0.97.
+\end{itemize}
+The 0.97 is a conditional accuracy on a binary decision, not the task success.
+
+\subsection*{Where the other 60\,\% goes}
+\begin{center}
+\barchart{0.5}{9}{Right tray/0.40/black, Wrong tray/0.01/black!35, Crushed/0.28/black!35, Dropped/0.11/black!35, Lost/0.05/black!35, Ran out of time/0.15/black!35}\\[2pt]
+{\small Outcomes of all SVC test episodes, mean of 5 training runs $\times$ 150 episodes.}
+\end{center}
+The objects are fragile and break above an unknown grip limit, so ``crushed'' is the largest failure: the policy must squeeze hard enough not to drop a heavy object and gently enough not to break a light one, without knowing the limit in advance. That is the hard part of the task, and it is far from solved.
+
+\subsection*{In depth: why the tray decision is easy with weight}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{The classes are far apart.} Light objects weigh 50--120\,g, heavy ones 250--350\,g. The closest pair is 130\,g apart.
+\item \textbf{SVC weighs well enough.} While the object is held and lifted, the software force sensor estimates the payload from the vertical wrist force, $\hat m = \hat F_z / g$, after subtracting the robot's own pose-dependent bias and with a small dither to keep friction defined (Section~2). Its error on the ViperX is about 17--38\,g (payload error 13\,\% after the channel improvements). With errors that small against a 130\,g gap, the two classes rarely overlap: a threshold around 185\,g separates them almost always.
+\item \textbf{Without weight, it is a coin flip.} The objects look identical, so no-touch policies get 0.56: chance. Raw current, Current as Touch and the perfect force sensor (without a mass feature) are also near chance: a memoryless policy would have to infer mass from forces that, during motion, are mixed with inertia. SVC hands the policy $\hat m$ directly.
+\end{enumerate}
+
+\subsection*{The ceiling and the stress tests}
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+Input & Placed & Right tray \\
+\midrule
+No touch & 0.11 & 0.56 \\
+Perfect force sensor (no mass) & 0.09 & 0.39 \\
+SVC & 0.40 & 0.97 \\
+Perfect force + \textbf{true mass} (ceiling) & 0.41 & 0.97 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The policy handed the true mass, true contact onset and a true contact flag gets the same 0.97. The tray choice is saturated: no input can do much better on it, which is why SVC sits at the ceiling. The true-mass policy shows the same small remainder, so it is not a weighing failure specific to SVC.
+
+\begin{center}
+\barchart{1}{6}{Trained masses/0.97/black, Lighter lights (unseen)/0.97/black!55, Heavier heavies (unseen)/0.98/black!55, Narrower gap (unseen)/0.79/black!30}\\[2pt]
+{\small SVC right-tray rate on masses never seen in training (3 runs).}
+\end{center}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Not memorised:} on lighter light objects and heavier heavy objects than any seen in training, accuracy stays at 0.97--0.98. A policy that memorised training episodes would not extrapolate.
+\item \textbf{Behaves like a real measurement:} when the gap between classes is narrowed, accuracy falls to about 0.79. That is exactly what a weighing error of tens of grams predicts: as the classes approach the error size, they begin to overlap. A result that stayed at 0.97 there would be suspicious; one that degrades is believable.
+\item \textbf{Every run, every comparison:} 5 independent training runs, the same 150 test episodes; every SVC run beats every run of every other realistic input ($p=0.004$).
+\end{itemize}
+
+\begin{honest}
+This is one task on one robot, and the reach is provided by a base motion (Section~7). Task success is 0.40, far from solved; the 0.97 is about the weight decision only. A real servo's current offset lowers placed from 0.40 to 0.29 (Section~4).
+\end{honest}
+
+\begin{viva}
+0.97 is the right-tray rate among objects put down, a binary decision that is easy once weight is felt: classes are at least 130\,g apart and SVC weighs within 17--38\,g; the whole task succeeds only 0.40 of the time. A policy given the true mass also gets 0.97, the result holds on unseen masses, and it drops to 0.79 when the gap is narrowed, as a real weighing error predicts.
+\end{viva}
+
+%==========================================================================================
+\section*{Where the numbers come from}
+\addcontentsline{toc}{section}{Where the numbers come from}
+\small
+\begin{tabularx}{\linewidth}{lL}
+\toprule
+Topic & Source in the repository \\
+\midrule
+Estimator held-out scores, whole-arm test, latency & \texttt{README\_BTP\_ALL\_RESULTS.md} \S3; \texttt{report/defense/04\_viva\_questions.md} H1--H10 \\
+Learned torque baseline & \texttt{svc/estimator/learned\_torque.py}; \texttt{analysis/learned\_torque\_baseline.py} \\
+Friction gate, particle hold & \texttt{report/defense/06\_audit\_notes.md} (audit \S8) \\
+Offset learning (estimator v3) & \texttt{svc/estimator/svc\_estimator\_v3.py}; results README \S10 \\
+Cram\'er--Rao bound, probing & \texttt{svc/observability/fisher.py}, \texttt{maps.py}; \texttt{analysis/active\_probe\_feasibility.py} \\
+Overlay conditions & \texttt{svc/render/conditions.py} \\
+RL environment, residual control & \texttt{svc/rl/grasp\_env.py}, \texttt{svc/rl/weight\_sort\_env.py}, \texttt{svc/rl/train\_ppo.py} \\
+Weight-sort evaluations & \texttt{data/rl\_tasks/weight\_sort/vx300s/*/eval\_v2.json}, \texttt{eval\_ood\_mass.json} \\
+LIBERO networks & \texttt{third\_party/LIBERO/.../policy/} \texttt{bc\_transformer\_policy.yaml}, \texttt{bc\_vilt\_policy.yaml} \\
+\bottomrule
+\end{tabularx}
+
+\end{document}

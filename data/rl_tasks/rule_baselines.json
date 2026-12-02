@@ -1,0 +1,10 @@
+{
+ "_about": "Hand-written rule policies on each task (2026-11-05), scratchpad scripts rule_compare.py / peg_rules.py / wipe_rules.py / sort_rules.py; episodes per row in n. They check that each task is feasible and that force information matters; they are not the RL results.",
+ "grasp_ur5e_leap_v1": {"n": 20, "note": "residual hand, old task (camera sees in-hand object, tray +-3 cm)", "blind": {"placed": 0.70}, "svc": {"placed": 0.70}, "oracle": {"placed": 0.70}},
+ "grasp_ur5e_leap_tray5": {"n": 20, "note": "tray +-5 cm, camera 3 cm", "blind": {"placed": 0.45}, "svc": {"placed": 0.50}, "oracle": {"placed": 0.55}},
+ "grasp_ur5e_leap_width": {"n": 24, "note": "plus unseen width +-8 %, force-targeted grip rule", "blind": {"placed": 0.46}, "svc": {"placed": 0.29}, "oracle": {"placed": 0.46}},
+ "weight_sort_ur5e_leap": {"n": 12, "blind": {"placed": 0.33, "wrong_bin": 0.25, "weight_call": 0.62}, "svc": {"placed": 0.42, "wrong_bin": 0.08, "weight_call": 1.0}, "oracle": {"placed": 0.42, "wrong_bin": 0.08, "weight_call": 1.0}},
+ "peg_insert_vx300s": {"n": 10, "note": "true_xy = straight down onto the true hole (physics check)", "blind": {"inserted": 0.2}, "true_xy": {"inserted": 0.6}, "force": {"inserted": 0.2}},
+ "wipe_vx300s": {"n": 8, "blind": {"wiped": 0.0, "pressed_hard": 0.875, "coverage": 0.021, "force_rel_rmse": 3.45}, "svc": {"wiped": 0.375, "coverage": 0.50, "force_rel_rmse": 0.48}, "oracle": {"wiped": 1.0, "coverage": 0.979, "force_rel_rmse": 0.24}},
+ "wipe_vx300s_leap": {"n": 6, "blind": {"wiped": 0.0, "pressed_hard": 1.0, "coverage": 0.065, "force_rel_rmse": 4.44}, "svc": {"wiped": 0.0, "coverage": 0.093, "force_rel_rmse": 1.79}, "oracle": {"wiped": 0.0, "coverage": 0.38, "force_rel_rmse": 1.65}}
+}

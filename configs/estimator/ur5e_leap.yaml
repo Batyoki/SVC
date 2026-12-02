@@ -1,0 +1,26 @@
+# SVCEstimator settings for ur5e_leap: LEAP hand values (configs/estimator/leap_right.yaml), arm observer filter as vx300s.
+# Not tuned on this robot: threshold and temperature are the LEAP hand's.
+# calibration file when it exists (scripts/calibrate_sigma.py).
+observer_gain: 40.0
+n_particles: 300
+mu: 0.6
+cone_edges: 6
+qp_iters: 80
+sigma_r: 0.05
+lik_temperature: 10.0
+detect_threshold: 4.0
+detect_scale: 4.0
+p_smoothing: 0.5
+gibbs_sweeps: 2
+anchor_reseed: true
+pf_every: 1
+crlb_prior_u: 0.03
+crlb_prior_f: 20.0
+learned_weight: 0.0
+history: 32
+seed: 0
+filter_tau: 0.025      # arm: observer output low-pass [s] against encoder-velocity noise (as vx300s)
+friction_id: true      # online Δ(Coulomb, viscous) friction fit on contact-free motion
+friction_forget: 0.9995
+sigma_r_still: null    # set by the calibration file
+friction_id_exclude: []

@@ -1,0 +1,726 @@
+{
+ "summary": {
+  "obs": "current",
+  "seed": 1,
+  "n_demos": 0,
+  "tag": "bias_x3",
+  "ft_noise": 0.0,
+  "ft_bias": 0.0,
+  "over": {
+   "realism": "RealismConfig(current_lag_tau=0.0, stale_prob=0.0, current_bias_std=0.015, current_bias_walk=0.003, kt_drift_per_min=0.0, q_offset_std=0.0, load_friction=0.0, gripper_force_limit=0.0)"
+  },
+  "n": 100,
+  "placed": 0.33,
+  "tray_acc": 0.7333333333333333,
+  "outcomes": {
+   "crushed": 0.37,
+   "dropped": 0.04,
+   "lost": 0.07,
+   "placed": 0.33,
+   "timeout": 0.07,
+   "wrong_bin": 0.12
+  }
+ },
+ "rows": [
+  {
+   "seed": 10000,
+   "outcome": "lost",
+   "heavy": true,
+   "mass": 0.2780589334086735,
+   "max_grip": 1.172660980791505
+  },
+  {
+   "seed": 10001,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.11183586947818339,
+   "max_grip": 153.48403517829178
+  },
+  {
+   "seed": 10002,
+   "outcome": "crushed",
+   "heavy": true,
+   "mass": 0.3351494721661686,
+   "max_grip": 23.530366380596202
+  },
+  {
+   "seed": 10003,
+   "outcome": "lost",
+   "heavy": true,
+   "mass": 0.27673836318797396,
+   "max_grip": 2.1412544185703544
+  },
+  {
+   "seed": 10004,
+   "outcome": "crushed",
+   "heavy": true,
+   "mass": 0.3410197276319446,
+   "max_grip": 26.304651535387556
+  },
+  {
+   "seed": 10005,
+   "outcome": "lost",
+   "heavy": true,
+   "mass": 0.3083859718461966,
+   "max_grip": 2.6278687523714446
+  },
+  {
+   "seed": 10006,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.06701290168535548,
+   "max_grip": 1.8969962990495302
+  },
+  {
+   "seed": 10007,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.0682164401568974,
+   "max_grip": 41.931444218001296
+  },
+  {
+   "seed": 10008,
+   "outcome": "placed",
+   "heavy": true,
+   "mass": 0.32525766552793706,
+   "max_grip": 3.2426482612898626
+  },
+  {
+   "seed": 10009,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.05437338850733009,
+   "max_grip": 1.5200736877448686
+  },
+  {
+   "seed": 10010,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.07555900292817191,
+   "max_grip": 1.5036809740361163
+  },
+  {
+   "seed": 10011,
+   "outcome": "crushed",
+   "heavy": true,
+   "mass": 0.2689058681227133,
+   "max_grip": 17.91319715317805
+  },
+  {
+   "seed": 10012,
+   "outcome": "crushed",
+   "heavy": true,
+   "mass": 0.3470321223366638,
+   "max_grip": 28.085990910326736
+  },
+  {
+   "seed": 10013,
+   "outcome": "wrong_bin",
+   "heavy": false,
+   "mass": 0.07912189966633995,
+   "max_grip": 3.3927911419060504
+  },
+  {
+   "seed": 10014,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.08884076613159725,
+   "max_grip": 13.462066341090582
+  },
+  {
+   "seed": 10015,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.06887681085596103,
+   "max_grip": 1.9258135397604201
+  },
+  {
+   "seed": 10016,
+   "outcome": "crushed",
+   "heavy": true,
+   "mass": 0.284289384305601,
+   "max_grip": 45.5465435590024
+  },
+  {
+   "seed": 10017,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.10944512776608693,
+   "max_grip": 1.6932896115477079
+  },
+  {
+   "seed": 10018,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.06388750445517935,
+   "max_grip": 3.0509712743860846
+  },
+  {
+   "seed": 10019,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.0782833687037153,
+   "max_grip": 14.141455735761884
+  },
+  {
+   "seed": 10020,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.06533550691723712,
+   "max_grip": 3.6078762286883603
+  },
+  {
+   "seed": 10021,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.060490960625136606,
+   "max_grip": 1.6588904957142956
+  },
+  {
+   "seed": 10022,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.07196727602479379,
+   "max_grip": 1.6675365159337272
+  },
+  {
+   "seed": 10023,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.08701445365248407,
+   "max_grip": 3.143848372536897
+  },
+  {
+   "seed": 10024,
+   "outcome": "dropped",
+   "heavy": false,
+   "mass": 0.054542605114856375,
+   "max_grip": 3.497905634222789
+  },
+  {
+   "seed": 10025,
+   "outcome": "lost",
+   "heavy": true,
+   "mass": 0.2931332482591844,
+   "max_grip": 3.510060677287519
+  },
+  {
+   "seed": 10026,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.10966550240951965,
+   "max_grip": 1.9496881641566821
+  },
+  {
+   "seed": 10027,
+   "outcome": "lost",
+   "heavy": false,
+   "mass": 0.1178728264257855,
+   "max_grip": 3.304070064631294
+  },
+  {
+   "seed": 10028,
+   "outcome": "wrong_bin",
+   "heavy": true,
+   "mass": 0.2687794438365928,
+   "max_grip": 3.0045433304059146
+  },
+  {
+   "seed": 10029,
+   "outcome": "lost",
+   "heavy": true,
+   "mass": 0.33496153949040514,
+   "max_grip": 2.9691563512256165
+  },
+  {
+   "seed": 10030,
+   "outcome": "placed",
+   "heavy": true,
+   "mass": 0.26404962317227126,
+   "max_grip": 2.8432370660580872
+  },
+  {
+   "seed": 10031,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.05934023463188025,
+   "max_grip": 2.8635030495673335
+  },
+  {
+   "seed": 10032,
+   "outcome": "crushed",
+   "heavy": true,
+   "mass": 0.3044096068327407,
+   "max_grip": 20.895317510131527
+  },
+  {
+   "seed": 10033,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.08998855716591203,
+   "max_grip": 27.3779253521362
+  },
+  {
+   "seed": 10034,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.06551050635368345,
+   "max_grip": 1.6238859854623908
+  },
+  {
+   "seed": 10035,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.050166350463861836,
+   "max_grip": 32.41925539524853
+  },
+  {
+   "seed": 10036,
+   "outcome": "wrong_bin",
+   "heavy": true,
+   "mass": 0.25780920942553626,
+   "max_grip": 3.401672421272721
+  },
+  {
+   "seed": 10037,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.08219243244569471,
+   "max_grip": 4.5414190848621505
+  },
+  {
+   "seed": 10038,
+   "outcome": "dropped",
+   "heavy": true,
+   "mass": 0.25744558924710736,
+   "max_grip": 2.9385739117452045
+  },
+  {
+   "seed": 10039,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.11544006985404691,
+   "max_grip": 3.630101122123717
+  },
+  {
+   "seed": 10040,
+   "outcome": "placed",
+   "heavy": true,
+   "mass": 0.30128885764949365,
+   "max_grip": 3.2315320653730764
+  },
+  {
+   "seed": 10041,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.06685587816559711,
+   "max_grip": 4.060657946147758
+  },
+  {
+   "seed": 10042,
+   "outcome": "dropped",
+   "heavy": false,
+   "mass": 0.10014407637417139,
+   "max_grip": 2.0346926783185943
+  },
+  {
+   "seed": 10043,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.061300331913244306,
+   "max_grip": 4.1570649020994725
+  },
+  {
+   "seed": 10044,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.09570555254953328,
+   "max_grip": 2.927509231250736
+  },
+  {
+   "seed": 10045,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.056340209717596,
+   "max_grip": 20.68616325790825
+  },
+  {
+   "seed": 10046,
+   "outcome": "placed",
+   "heavy": true,
+   "mass": 0.33477544964519224,
+   "max_grip": 2.898893926234138
+  },
+  {
+   "seed": 10047,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.06233328383680002,
+   "max_grip": 1.5906943808420146
+  },
+  {
+   "seed": 10048,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.08878990747353618,
+   "max_grip": 51.52530108349093
+  },
+  {
+   "seed": 10049,
+   "outcome": "placed",
+   "heavy": true,
+   "mass": 0.31444131397398223,
+   "max_grip": 3.6997553986741534
+  },
+  {
+   "seed": 10050,
+   "outcome": "crushed",
+   "heavy": true,
+   "mass": 0.3365380953156919,
+   "max_grip": 22.67185691281601
+  },
+  {
+   "seed": 10051,
+   "outcome": "crushed",
+   "heavy": true,
+   "mass": 0.3093742881066421,
+   "max_grip": 49.49992013046948
+  },
+  {
+   "seed": 10052,
+   "outcome": "placed",
+   "heavy": true,
+   "mass": 0.33222703979085877,
+   "max_grip": 3.571634778354958
+  },
+  {
+   "seed": 10053,
+   "outcome": "wrong_bin",
+   "heavy": true,
+   "mass": 0.2500804782020671,
+   "max_grip": 3.699842207786405
+  },
+  {
+   "seed": 10054,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.11787352949027168,
+   "max_grip": 3.788783007459576
+  },
+  {
+   "seed": 10055,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.09627908896078231,
+   "max_grip": 11.15104804471483
+  },
+  {
+   "seed": 10056,
+   "outcome": "crushed",
+   "heavy": true,
+   "mass": 0.28293200687613673,
+   "max_grip": 3.4962655662637756
+  },
+  {
+   "seed": 10057,
+   "outcome": "crushed",
+   "heavy": true,
+   "mass": 0.31493224390198166,
+   "max_grip": 34.17232324938384
+  },
+  {
+   "seed": 10058,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.050537417644189085,
+   "max_grip": 3.2149672864388723
+  },
+  {
+   "seed": 10059,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.0968132612361495,
+   "max_grip": 3.6761669010378637
+  },
+  {
+   "seed": 10060,
+   "outcome": "wrong_bin",
+   "heavy": true,
+   "mass": 0.27287499350010097,
+   "max_grip": 4.4207444639498625
+  },
+  {
+   "seed": 10061,
+   "outcome": "wrong_bin",
+   "heavy": false,
+   "mass": 0.10476996622194673,
+   "max_grip": 3.658403271801137
+  },
+  {
+   "seed": 10062,
+   "outcome": "placed",
+   "heavy": true,
+   "mass": 0.25172232341485384,
+   "max_grip": 4.600757625942383
+  },
+  {
+   "seed": 10063,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.053769335619732475,
+   "max_grip": 11.431133289772667
+  },
+  {
+   "seed": 10064,
+   "outcome": "placed",
+   "heavy": true,
+   "mass": 0.29340549377082786,
+   "max_grip": 2.860970975349707
+  },
+  {
+   "seed": 10065,
+   "outcome": "wrong_bin",
+   "heavy": false,
+   "mass": 0.05095132604928591,
+   "max_grip": 3.654374694875833
+  },
+  {
+   "seed": 10066,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.05584086320373381,
+   "max_grip": 1.7681628869565382
+  },
+  {
+   "seed": 10067,
+   "outcome": "timeout",
+   "heavy": true,
+   "mass": 0.33836790625333274,
+   "max_grip": 2.2524952199906636
+  },
+  {
+   "seed": 10068,
+   "outcome": "dropped",
+   "heavy": false,
+   "mass": 0.05575695247196771,
+   "max_grip": 1.9690148033977373
+  },
+  {
+   "seed": 10069,
+   "outcome": "wrong_bin",
+   "heavy": false,
+   "mass": 0.05034826238361524,
+   "max_grip": 4.472465580403225
+  },
+  {
+   "seed": 10070,
+   "outcome": "wrong_bin",
+   "heavy": true,
+   "mass": 0.29451358929590227,
+   "max_grip": 3.0534005278237775
+  },
+  {
+   "seed": 10071,
+   "outcome": "timeout",
+   "heavy": true,
+   "mass": 0.2685701511975412,
+   "max_grip": 1.720145478302389
+  },
+  {
+   "seed": 10072,
+   "outcome": "placed",
+   "heavy": true,
+   "mass": 0.30786404263663686,
+   "max_grip": 6.381697982397554
+  },
+  {
+   "seed": 10073,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.09490645126262301,
+   "max_grip": 1.5618542091242187
+  },
+  {
+   "seed": 10074,
+   "outcome": "timeout",
+   "heavy": true,
+   "mass": 0.331821587819861,
+   "max_grip": 0.8102887255138873
+  },
+  {
+   "seed": 10075,
+   "outcome": "timeout",
+   "heavy": true,
+   "mass": 0.33741261228181374,
+   "max_grip": 1.4679886840028697
+  },
+  {
+   "seed": 10076,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.10285064013487476,
+   "max_grip": 8.77599347736562
+  },
+  {
+   "seed": 10077,
+   "outcome": "wrong_bin",
+   "heavy": true,
+   "mass": 0.2631764929127934,
+   "max_grip": 3.6284580821916377
+  },
+  {
+   "seed": 10078,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.09346846233211159,
+   "max_grip": 1.954135180135757
+  },
+  {
+   "seed": 10079,
+   "outcome": "wrong_bin",
+   "heavy": true,
+   "mass": 0.281992136527664,
+   "max_grip": 4.834024788846875
+  },
+  {
+   "seed": 10080,
+   "outcome": "placed",
+   "heavy": true,
+   "mass": 0.3493006994596533,
+   "max_grip": 3.1814132536750397
+  },
+  {
+   "seed": 10081,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.05228829063477225,
+   "max_grip": 5.21405933345153
+  },
+  {
+   "seed": 10082,
+   "outcome": "lost",
+   "heavy": true,
+   "mass": 0.3073847208351601,
+   "max_grip": 2.7189323592739836
+  },
+  {
+   "seed": 10083,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.06263366223588002,
+   "max_grip": 2.5339573509590596
+  },
+  {
+   "seed": 10084,
+   "outcome": "timeout",
+   "heavy": true,
+   "mass": 0.3051038631674324,
+   "max_grip": 1.088670633011126
+  },
+  {
+   "seed": 10085,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.05219664434284558,
+   "max_grip": 3.5780595531079946
+  },
+  {
+   "seed": 10086,
+   "outcome": "timeout",
+   "heavy": true,
+   "mass": 0.2875661291724718,
+   "max_grip": 1.0449782212882663
+  },
+  {
+   "seed": 10087,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.08209740012543508,
+   "max_grip": 3.3172142556518738
+  },
+  {
+   "seed": 10088,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.09511017393339924,
+   "max_grip": 2.9471132994385107
+  },
+  {
+   "seed": 10089,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.09662861747063436,
+   "max_grip": 4.395556058017508
+  },
+  {
+   "seed": 10090,
+   "outcome": "wrong_bin",
+   "heavy": false,
+   "mass": 0.053378879257058094,
+   "max_grip": 3.8705800648106123
+  },
+  {
+   "seed": 10091,
+   "outcome": "crushed",
+   "heavy": true,
+   "mass": 0.2920310500707244,
+   "max_grip": 9.197942882403972
+  },
+  {
+   "seed": 10092,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.10071325005212782,
+   "max_grip": 41.0731063773748
+  },
+  {
+   "seed": 10093,
+   "outcome": "timeout",
+   "heavy": true,
+   "mass": 0.34714983220190954,
+   "max_grip": 1.8671167796717847
+  },
+  {
+   "seed": 10094,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.05085593127918482,
+   "max_grip": 24.636559567200322
+  },
+  {
+   "seed": 10095,
+   "outcome": "crushed",
+   "heavy": true,
+   "mass": 0.27757458578147454,
+   "max_grip": 64.21064612752626
+  },
+  {
+   "seed": 10096,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.11532353789794846,
+   "max_grip": 1.5271578405100554
+  },
+  {
+   "seed": 10097,
+   "outcome": "crushed",
+   "heavy": false,
+   "mass": 0.05831320518351464,
+   "max_grip": 11.912853817211104
+  },
+  {
+   "seed": 10098,
+   "outcome": "crushed",
+   "heavy": true,
+   "mass": 0.28546844403968646,
+   "max_grip": 314.1813220310882
+  },
+  {
+   "seed": 10099,
+   "outcome": "placed",
+   "heavy": false,
+   "mass": 0.06894609419949912,
+   "max_grip": 3.357508180001307
+  }
+ ]
+}

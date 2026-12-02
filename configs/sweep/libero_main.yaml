@@ -1,0 +1,5 @@
+# G0 sweep (frozen: plain vs oracle runs use it). 8 conditions x 5 seeds x 2 suites = 80 cells; the main sweep is libero_svc.yaml.
+backend: libero_bct          # svc/train.py dispatches on this
+conditions: [plain, markers, current_in_state, ec2c, binary, svc_point, svc_posterior, oracle]
+seeds: [0, 1, 2, 3, 4]
+tasks: [libero_object, libero_10]

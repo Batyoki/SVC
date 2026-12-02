@@ -1,0 +1,124 @@
+\section{Results since 2026-11-13, and an audit of the whole project (2026-11-16)}
+\label{sec:audit}
+This section was added on 2026-11-16 (\code{report/main_v2.tex}). The first part reports the experiments that
+finished after the 11-13 build of this report; the second summarises a full audit of the code, the pipeline, the
+statistics and every headline number (\code{report/review/audit\_2026-11-16.md}). Nothing in the earlier sections
+was changed; where the audit corrects a statement made there, it is listed in \S\ref{sec:audit:corr}.
+
+\subsection{The contact image as a sensor-agnostic interface}
+\label{sec:audit:xsensor}
+The overlay lives on the robot's surface, so any contact source draws the same picture. Taking the trained LIBERO
+policies and changing only the contact source at test time (\code{svc/cross\_eval.py}; paired hierarchical bootstrap
+over seeds and tasks, 95\,\% intervals):
+\begin{itemize}
+\item trained on current, tested with perfect contact: 0.914 $\to$ 0.911 ($-0.003$, $[-0.034, +0.031]$);
+\item trained on perfect contact, tested with current: 0.804 $\to$ 0.721 ($-0.083$, $[-0.157, -0.023]$);
+\item deployed on perfect contact, current-trained minus perfect-trained: $+0.107$ $[+0.022, +0.195]$;
+\item overlay removed: $-0.59$ (current-trained) and $-0.52$ (perfect-trained), 3 seeds: the policies use it.
+\end{itemize}
+
+\textbf{Noise-matched training} (\code{svc/data/noise\_matched.py}, \code{svc/train\_xsensor.py}; 5 seeds, jobs 36413
+and 36414). An error model of the estimator (confidence by contact force, AR(1) persistence, location and force
+errors; fitted on demos 30--49, checked on 0--29: finger F1 0.973 vs 0.977, location error 40.8 vs 40.7\,mm) was used
+to draw perfect contact with the estimator's errors, and policies were trained on that.
+\begin{center}\small
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+trained on & tested with & s0 & s1 & s2 & s3 & s4 & mean & sd\\
+\midrule
+perfect + noise model & current & 0.690 & 0.885 & 0.910 & 0.575 & 0.935 & 0.799 & 0.158\\
+perfect & current & 0.675 & 0.890 & 0.705 & 0.720 & 0.615 & 0.721 & 0.103\\
+current & current & 0.935 & 0.940 & 0.900 & 0.880 & 0.915 & 0.914 & 0.025\\
+perfect + noise model & perfect & 0.640 & 0.915 & 0.920 & 0.580 & 0.930 & 0.797 & 0.172\\
+perfect & perfect & 0.695 & 0.930 & 0.870 & 0.765 & 0.760 & 0.804 & 0.094\\
+current & perfect & 0.890 & 0.940 & 0.880 & 0.920 & 0.925 & 0.911 & 0.025\\
+\bottomrule
+\end{tabular}
+\end{center}
+The swap drop is gone ($+0.002$ $[-0.033, +0.040]$ between the two sources), so it is explained by the error
+statistics. The level is not: 0.80 against 0.914 for training on current ($-0.115$ $[-0.254, +0.003]$), with a larger
+seed spread. Overlay coverage is ruled out as the cause (noise-matched 0.93\,\% of wrist pixels, current 0.85\,\%,
+perfect 3.10\,\%); the earlier ``the oracle flickers'' explanation is ruled out too (true contact switches on and off
+2.7 times per episode, the estimator 3.0). Two candidates remain untested: the timing of errors (the model flickers
+1.8$\times$ as often as the real estimator, whose misses come in runs) and errors that follow the robot's own motion.
+One measured difference between the two overlays is the Panda \emph{hand} group: the oracle draws it in 22\,\% of
+frames, the estimator detects it in 6\,\% (124 scoring demos); an oracle without the hand group is the proposed test.
+
+\subsection{Weight sorting: all observation sets, by tray accuracy}
+\label{sec:audit:ws}
+The three sets queued on 11-13 finished (3 seeds each, 8\,M steps, same evaluation episodes). Tray accuracy is
+placed / (placed + wrong tray) on the 150 full-task episodes; ``learned'' seeds are those not at 100\,\% timeout.
+\begin{center}\small
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+obs set & placed (all seeds) & learned seeds & placed (learned) & tray accuracy (learned) & strategy\\
+\midrule
+svc & 0.431 & 3/3 & 0.431 & 0.90 / 0.99 / 0.99 & sorts ($p<10^{-10}$ per seed)\\
+oracle\_plus & 0.433 & 3/3 & 0.433 & 0.93 / 0.99 / 0.99 & sorts\\
+svc\_h10 & 0.342 & 3/3 & 0.342 & 0.96 / 0.97 / 0.98 & sorts\\
+blind & 0.173 & 3/3 & 0.173 & 0.45 / 0.66 / 0.31 & one tray each seed\\
+oracle & 0.087 & 3/3 & 0.087 & 0.37 / 0.30 / 0.33 & always the far tray\\
+cat & 0.082 & 1/3 & 0.247 & 0.50 & one tray\\
+current & 0.073 & 1/3 & 0.220 & 0.41 & one tray\\
+svc\_basic & 0.056 & 2/3 & 0.083 & 0.42 / 0.35 & one tray\\
+\bottomrule
+\end{tabular}
+\end{center}
+The current-based estimate matches an ideal sensor given the same mass feature and does not beat it; a ten-step
+history does not help; and every set without a mass feature sorts at chance, by always choosing one tray. The
+headline ``0.43 vs 0.08'' for \code{cat} and \code{current} mixes this with training collapse (two of three seeds
+never left the start pose), so tray accuracy is the number to quote. Out-of-range masses
+(\code{svc/rl/eval\_ood\_mass.py}, 100 episodes per range and seed): \code{svc} keeps 0.94--1.00 tray accuracy with
+lighter light and heavier heavy objects, 0.77--0.80 when the gap narrows; the no-mass sets stay at 0.17--0.67.
+
+\subsection{Audit: flaws found and what was done}
+\label{sec:audit:flaws}
+\begin{itemize}
+\item \textbf{Friction identification can learn a contact as friction.} The RLS updates whenever every group's
+  smoothed $P$(contact) is below 0.2, a flag that lags the residual and never rises for a sub-threshold contact.
+  Implemented as a v2 with an innovation gate on the RLS's own predicted variance (\code{svc/estimator/svc\_estimator\_v2.py});
+  v1 is unchanged and v2 reproduces it at the defaults (tested).
+\item \textbf{The particle filter forgets on one weak step.} Particles reset on the first localisation with
+  $P_\mathrm{inst}<0.5$. v2 adds a hold of $k$ steps. Both guards were measured on held-out probe episodes
+  (\code{analysis/audit\_estimator\_v2.py}; result in \code{report/review/audit\_2026-11-16.md} \S8).
+\item \textbf{The imitation oracle is not the estimator's picture with a perfect source}: opacity 1.0 vs
+  $0.85\,P$, raw spike forces in the arrows, and the hand group drawn 22\,\% vs detected 6\,\% of frames. The
+  ``svc beats oracle'' comparison therefore has an untested confound (\S\ref{sec:audit:xsensor}).
+\item \textbf{Evaluation scenes depend on the chunking.} \code{GraspEnv.reset} draws one extra random number once
+  its handover bank holds eight states, so an evaluation seed's scene depends on its position in the evaluation
+  chunk. Every run uses the same chunking, so comparisons are paired, but a different \code{--envs} would silently
+  change the episodes. Fix proposed (unconditional draw and a full re-evaluation, CPU), not applied.
+\item \textbf{Location error is conditional on detection} (true-positive steps only). Stated here and in the paper.
+\item \textbf{Documents lagged the results.} The 11-13 paper, report and website explained ``svc beats oracle'' by
+  flicker (refuted) and listed finished experiments as running. Corrected in \code{paper\_v2.tex}, this section and
+  \code{website/site/update\_2026-11-16.html}.
+\item Smaller: the camera prior's reductions are $-25$ to $-53\,\%$ by group (not $-35$ to $-43$) and raise Panda
+  finger false alarms from 0.5--0.7 to 2.1\,\%; the 90\,\% coverage is scored after adding the CRLB to the particle
+  covariance; the log parsers assume two-decimal success values and ten tasks; the LIBERO training datasets live on
+  the login node's local disk only; no unit test covers the scoring code.
+\end{itemize}
+
+\subsection{Verification}
+Every number in the defense cheat sheet was traced to its JSON or log and recomputed where a script exists: the
+estimator table, false alarms, CRLB, latencies, Wave~A, WidowX, G0, the main sweep (with an exact permutation test,
+$p=1/252$, and a Holm correction over the seven conditions, which the permutation test passes and the Welch test
+does not), cross-sensor, noise-matched, software F/T, the RL grasp matrix, the UR5e masking, weight sorting and the
+out-of-range masses. All reproduce; two need the qualifiers above (location error on detected steps; weight sorting
+by tray accuracy). The test suite passes (25 tests, plus 3 new for v2).
+
+\subsection{Corrections to earlier sections}
+\label{sec:audit:corr}
+\begin{itemize}
+\item \S\ref{sec:res:policy} and the limitations: ``the oracle flickers'' is withdrawn (2.7 vs 3.0 switches per
+  episode); the oracle--estimator difference is opacity and the hand group, and the level gap is unexplained.
+\item Upcoming work \S\ref{sec:upcoming}: the \code{oracle\_plus}, \code{svc\_h10} and \code{cat} sets are done
+  (\S\ref{sec:audit:ws}); the main-sweep significance should be quoted with the permutation test.
+\item Wherever a location error is given, it is on detected contact steps.
+\end{itemize}
+
+\subsection{Proposed next steps (none started)}
+An oracle overlay without the hand group and one at matched opacity (5 seeds each, GPU); adopting the v2 guards if
+they do not lose on the probe benchmark; an unconditional scene draw and a full CPU re-evaluation of the RL runs;
+archiving the LIBERO training datasets to shared storage; a sensitivity sweep over the hand-picked estimator
+constants; the learned-estimator baseline; a bias-fit guard for the UR5e channel; more seeds on the two
+discriminating RL cells; and the hardware validation on the ViperX 300\,s.

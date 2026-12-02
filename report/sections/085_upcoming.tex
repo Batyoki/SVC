@@ -1,0 +1,727 @@
+\section{Upcoming work (placeholders, filled as each stage completes)}
+\label{sec:upcoming}
+Each subsection below is reserved for a stage that has not finished yet. It lists what will be reported, so
+the structure of the final document is fixed now.
+
+\subsection{Main sweep, final (5 seeds)}
+\status{Running: jobs 34534--34541}
+\begin{itemize}
+\item Final success table with seeds 0--4 and bootstrap CIs for $R$; per-task table; significance vs.\ plain and oracle.
+\item Answer: is SVC point $>$ oracle real? Oracle overlay flicker analysis.
+\end{itemize}
+
+\subsection{Wave A: robustness to real-servo effects}
+\label{sec:wavea:res}
+\status{Done (2026-11-02)} ViperX test episodes 100--159 regenerated under each
+effect (\code{python analysis/wave_a_report.py}; numbers in \code{figures/wave_a.json}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_wave_a_ladder.png}
+\caption{Realism ladder: change against the clean sensor model, one effect at a time and all together.}
+\label{fig:wavea_ladder}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Harmless}: 5\,ms current lag, 2\% stale bus reads, a 5\% drop of $k_t$, $\pm$0.5$^\circ$ encoder zero
+offsets: all within $\pm$3 F1 points and $\pm$2\,mm.
+\item \textbf{Harmful}: a 5\,mA current-sensor offset (jaw F1 $-$3 to $-$4 points, palm $-$10, left-jaw error
++4.7\,mm) and load-dependent gear friction (palm false alarms +6.2 points). All effects together push palm false
+alarms to 11.9\%, beyond the 5\% budget, and palm F1 down by 22 points. Next estimator work: online bias
+estimation during free motion and a load-dependent friction term in the friction identification.
+\item \textbf{Gripper effort limit}: the 10\,N limit never binds (probe squeezes peak at 7.6\,N, median 2.3\,N), so
+that row shows no effect by construction. A 2\,N limit, which does bind, is harmless too: F1 within 1 point, error
+within 1\,mm, false alarms within 0.4 points.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_wave_a_scenarios.png}
+\caption{Contact scenarios: slow press (the H1 protocol), impact at 0.2--0.3\,m/s, and an external push with no
+object (including pulls outside the friction cone).}
+\label{fig:wavea_scen}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Impacts} are detected in a median 12\,ms (slow presses: 32\,ms), with the same F1: the momentum
+observer suits collision detection.
+\item \textbf{External pushes}: jaw F1 rises to 0.71--0.78 (no object geometry, clean force profiles), but the palm
+reaches 9.3\% false alarms: pulls lie outside the pushing-only cone and get explained as palm contacts.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_wave_a_arm_wx250s.png}
+\caption{Whole-arm contact groups (forearm, upper arm) and a second Interbotix arm (WidowX 250s).}
+\label{fig:wavea_arm}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Whole arm}: forearm contacts are detected (F1 0.76 press, 0.52 push) but localised poorly (52--66\,mm);
+upper-arm contacts are essentially undetectable (F1 $\approx$ 0): only the shoulder joints sit upstream, and their
+noise floor hides the torque. This is the observability limit of \S\ref{sec:res:est}, now measured on the arm.
+\item \textbf{WidowX 250s}: the method transfers with nothing but a $\sigma$ calibration: F1 0.72--0.78 and 17--20\,mm
+location error, better than the larger ViperX (lighter links, smaller torques to explain).
+\end{itemize}
+
+\subsection{F1: camera--current fusion}
+\label{sec:fusion:res}
+\status{Done on three robots (2026-11-02)} Implementation in \S\ref{sec:fusion:impl}. Protocol as for the estimator:
+every setting is chosen on a tuning split by the highest mean F1 with false alarms $\le$5\%, then frozen and run
+once on the held-out split. Runs: \code{outputs/cmds/fusion_eval.sh} (probe robots),
+\code{outputs/cmds/fusion_libero.sh} (Panda); comparison: \code{analysis/fusion_report.py}; outputs in
+\code{data/fusion/}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Held-out result on three embodiments: current only vs.\ the fusion setting chosen on that robot's tuning
+split. Mean F1 and location error over contact groups (LEAP palm excluded: fixed, unobservable); max FA = largest
+false-alarm rate of any group.}
+\label{tab:fusion_summary}
+\resizebox{\linewidth}{!}{\input{generated/fusion_summary}}
+\end{table}
+
+\paragraph{Result.} Adding the camera cuts the contact-location error by \textbf{35--43\% on every robot}
+(ViperX 20.1$\to$13.1\,mm, LEAP 19.1$\to$11.5\,mm, Panda 31.7$\to$18.2\,mm) without raising false alarms
+beyond the budget; detection F1 improves where the robot's false-alarm budget allows the camera to take part in
+detection (ViperX +0.06, Panda +0.03) and is unchanged on the LEAP hand by design. Wrong-group reports fall on the
+two grippers (ViperX 7.5$\to$5.9\%, Panda 18.8$\to$14.0\%). Error also falls on steps where the camera cannot see
+the true contact (ViperX left jaw 25.5$\to$15.0\,mm on test episodes 100--139): once the camera has pinned the
+contact, the particle filter keeps it while it is hidden.
+
+\paragraph{Design lessons from the tuning splits (Tables~\ref{tab:fusion}--\ref{tab:fusion_leap}).}
+\begin{enumerate}
+\item \textbf{Ruling out free space alone does almost nothing.} The cameras see only 12--44\% of the space around
+the gripper; the touched surface is usually the part they cannot see.
+\item \textbf{Favouring points next to an object the camera sees is what helps} (prior weight $g$ on SUPPORT points).
+\item \textbf{``Where'' and ``whether'' separate cleanly.} Applying the bonus only to localisation (particles and
+MAP point, not the evidence gap) gives the same location gain with detection untouched (ViperX left jaw
+20.0$\to$10.5\,mm at unchanged F1). Letting it also enter detection adds F1 and fewer wrong-group reports on the
+grippers, but on the LEAP hand it makes the fixed palm, which no joint can feel, ``detected'' 40\% of the time, and on
+the Panda a strong gain ($g=30$) pushes hand false alarms to 24\%. The tuning rule picks location-only for the
+LEAP hand and the detection bonus for the two grippers. A principled unification (the camera may tip a borderline
+current-based detection but never create one) is the next refinement.
+\item \textbf{The wrist camera matters} on the ViperX: two fixed cameras give 50--80\% of the location gain, depending on the jaw and split.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering\small
+\caption{ViperX tuning split (episodes 50--73). ``Rule out free'': the camera only removes points it sees surrounded
+by empty space. ``Favour'': points next to an object surface the camera sees get prior weight $g$.}
+\label{tab:fusion}
+\resizebox{\linewidth}{!}{\input{generated/fusion}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Panda (LIBERO) tuning split (demos 3--12 of every task, LIBERO's agentview and wrist cameras).}
+\label{tab:fusion_panda}
+\input{generated/fusion_panda}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{LEAP hand tuning split (episodes 50--73, front and side cameras).}
+\label{tab:fusion_leap}
+\input{generated/fusion_leap}
+\end{table}
+
+\paragraph{Still to do.} Depth holes and noise sweep; occlusion-heavy camera placements; Wave~A realism effects with
+fusion on; the fused overlay for policies (F4).
+
+\subsection{F1 refinement: ``tip, not create''}
+\label{sec:tip}
+\status{Done on all three robots, held-out confirmed (2026-11-03)} The per-robot switch above (camera bonus in
+detection for the grippers, location-only for the hand) is replaced by one rule: the camera's support bonus may
+raise a group's evidence gap only where motor current alone already reaches a margin $m$ times the detection
+threshold; below that the current-only gap is used (\code{VisionConfig.tip_margin},
+\code{SVCEstimator.set_vision_prior}). The camera can push a borderline contact over the threshold but cannot create
+one on a surface no joint feels. Runner: \code{bash outputs/cmds/fusion_tip.sh tune|test}; comparison
+\code{analysis/fusion_report.py} (\code{figures/fusion_tip_*.json}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Tuning splits, same cameras and gains as the chosen fusion settings. Mean F1 over contact groups (LEAP palm
+excluded), the largest false-alarm rate of any group, and wrong-group reports on single-contact steps.}
+\label{tab:tip}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+robot & setting & mean F1 & max FA \% & wrong group \% \\
+\midrule
+ViperX & current only & 0.738 & 3.2 & 7.2 \\
+ & camera in detection ($g$=30) & 0.786 & 3.0 & 6.1 \\
+ & tip, $m=0.5$ & 0.786 & 3.0 & 6.0 \\
+LEAP & current only & 0.959 & 0.8 & 0.2 \\
+ & camera in detection ($g$=10) & 0.819 & \textbf{40.0} (palm) & 40.6 \\
+ & tip, $m=0.5$ & 0.960 & 0.9 & 0.2 \\
+Panda & current only & 0.749 & 2.8 & 15.7 \\
+ & camera in detection ($g$=10) & 0.776 & 1.8 & 10.3 \\
+ & tip, $m=0.5$ & 0.761 & 1.2 & 8.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Result.} With $m=0.5$ for every robot the rule keeps the ViperX's full detection gain, removes the
+LEAP palm's ghost detections (40\%$\to$0\%), and on the Panda keeps most of the gain at half the finger false
+alarms and the fewest wrong-group reports. Margins 0.25 and 0.5 tie on mean F1 over the three robots (0.837 vs.\
+0.836); 0.5 has fewer false alarms on every robot. Location error is the same as with the camera bonus (the rule
+touches only detection).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Held-out test splits (ViperX episodes 100--199, LEAP 100--139, Panda demos 13--49), same columns as
+Table~\ref{tab:tip}. The per-robot reference is the setting chosen before (\S\ref{sec:fusion:res}).}
+\label{tab:tip_test}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+robot & setting & mean F1 & max FA \% & wrong group \% \\
+\midrule
+ViperX & current only & 0.772 & 3.1 & 7.5 \\
+ & camera in detection ($g$=30), chosen before & 0.830 & 2.8 & 5.9 \\
+ & tip, $m=0.5$ & 0.830 & 2.8 & 5.9 \\
+LEAP & current only & 0.949 & 1.0 & 0.0 \\
+ & location only ($g$=10), chosen before & 0.949 & 1.0 & 0.0 \\
+ & tip, $m=0.5$ & \textbf{0.961} & 1.1 & 0.0 \\
+Panda & current only & 0.725 & 2.7 & 18.8 \\
+ & camera in detection ($g$=10), chosen before & 0.754 & 2.1 & 14.1 \\
+ & tip, $m=0.5$ & 0.742 & \textbf{1.3} & \textbf{11.2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Held-out result.} One setting replaces three: on the ViperX it reproduces the chosen setting exactly;
+on the LEAP hand it beats it (mean F1 0.949$\to$0.961, palm still never ``detected''): borderline finger
+contacts that location-only fusion left undetected are tipped over; on the Panda it gives up a little hand F1
+(0.313$\to$0.279) for the lowest false-alarm rate and the fewest wrong-group reports of all settings.
+Location errors match the chosen settings (\code{figures/fusion_tip_test_*.json}).
+
+\subsection{F2: calibrated uncertainty (conformal)}
+\status{Planned}
+\begin{itemize}
+\item Coverage of the drawn 90\% region before/after split-conformal scaling, on the test split and under Wave~A effects.
+\end{itemize}
+
+\subsection{F3: software force/torque sensor}
+\label{sec:f3}
+\status{First result (2026-11-02): pick-and-place on the ViperX} Scripted top-down pick-and-place of five objects
+(30--500\,g; box, sphere, cylinder) with the probe pipeline's servo model and domain randomisation, 4 episodes per
+object (\code{svc/sim/pick_place.py}; \code{bash outputs/cmds/pick_place.sh}). The estimator's external-torque
+residual, mapped through the arm Jacobian, gives the wrench at the gripper centre
+(\code{svc/estimator/wrench.py}); the gripper joint's residual gives the grip force.
+
+\begin{itemize}
+\item \textbf{Weighing needs a dither.} Read at rest, the weight was off by up to +390\,g on some episodes, the same
+offset for every object of a seed: joint stiction (randomised up to 2$\times$ nominal) carries an unknown share of a
+static load. Taring the empty arm in the carry configuration did not fix it. A slow vertical dither (3\,cm, 1\,s
+period, two periods, for tare and weighing alike) cancels Coulomb friction and inertia over whole periods.
+\item \textbf{Result} (Table~\ref{tab:pickplace}): mean weight within 1--17\,g of the truth, single
+episodes within 17--38\,g (mean absolute error); all five objects are told apart except the 30\,g and 58\,g pair. Grip force per jaw within 0.06\,N.
+Jaw contact detection F1 0.98--0.995, but location along the jaw is poor (36--53\,mm): with both jaws closed on
+one object, the arm torques see the sum.
+\item \textbf{Media}: one HD video per object (its median-error episode) with the camera view, the contact overlay
+and four graphs synced to it: grip force, motor torque from current, external torque estimated vs.\ true, and
+the software-F/T load in grams (\code{data/showcase/pick_place/}, joined in \code{all_objects.mp4}).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Pick-and-place, 4 episodes per object: weight read from motor current (mean $\pm$ s.d.), grip force, jaw
+contact detection.}
+\label{tab:pickplace}
+\input{generated/pick_place}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_pick_place.png}
+\caption{Software F/T on pick-and-place. (a) Weight from motor current vs.\ true mass, every episode. (b) Vertical
+load at the gripper over one typical episode per object, estimated (solid) and true (dashed). (c) Grip force per jaw.}
+\label{fig:pickplace}
+\end{figure}
+
+Still to do: wrist F/T against a simulated sensor at contact (pushing, insertion), bandwidth, and the fused
+contact point (F1) in the wrench model.
+
+\paragraph{LEAP hand on two arms (2026-11-03).} The same pipeline with a LEAP hand on a UR5e and on a ViperX 300\,s
+(gripper removed), each with a wrist camera and mount plate, no F/T sensor (\code{svc/robots/compose.py} builds the
+MuJoCo models; robot configs \code{ur5e_leap.yaml}, \code{vx300s_leap.yaml}; runner
+\code{outputs/cmds/pick_place_leap.sh}).
+\begin{itemize}
+\item \textbf{Grasp.} A top-down fingertip pinch failed: the 10\,cm fingers reach the table before they wrap a 6\,cm
+object, and a three-point pinch pivots out. The hand grasps from the side instead (power grasp: object against the
+palm, fingers wrapped round it, thumb opposite), with a closing command per object. Side grasps need the grasp
+point $\geq$16--20\,cm above the floor or the wrist and fingers hit it (IK + collision scan), so objects stand on
+stands (UR5e 14\,cm, ViperX 10\,cm). Objects are taller, sized for the hand: foam box, tea box, wooden cylinder,
+soda can, 500\,ml water bottle (40--550\,g). Rubber-covered fingertips are assumed (friction 1.0, torsional
+friction).
+\item \textbf{Payload.} Hand + camera + plate weigh 0.85\,kg, above the ViperX's rated 750\,g; its joints are
+limited to Dynamixel stall torque, and it still carried every object.
+\item \textbf{Weighing needs the tare in the carry pose.} With the tare taken backed off from the object, the
+weight was off by $\pm$200\,g per seed on the UR5e: the randomised link masses of the heavy arm give a model error
+that differs between two arm configurations. Taring the empty hand in the carry pose itself removes it.
+\item \textbf{Result} (Tables~\ref{tab:pickplace_ur}--\ref{tab:pickplace_vxl}): 40/40 episodes placed. Weight per
+episode within 26--70\,g on the UR5e (its joint currents are much noisier: 20\,mA on 13\,N\,m/A) and 20--43\,g
+on the ViperX + LEAP (reading 6--12\% light, cause open). Summed finger force from the estimator's per-finger
+force at the estimated contact point; the fingertip-Jacobian alternative underestimates power grasps (inner
+links carry the load). Forces right at a knuckle axis (up to 160\,N in the hard squeezes) are unobservable from
+torque.
+\item \textbf{Media}: for every object a folder of synced videos, one per camera view and per graph
+(\code{camera_main}, \code{camera_close}, \code{graph_grip} (per finger), \code{graph_motor},
+\code{graph_finger_motor}, \code{graph_ext}, \code{graph_load}, \code{readout}, \code{combined}), same frame rate and
+frame count (\code{data/showcase/pick_place_<robot>/<object>/}). The ViperX gripper videos have the same layout.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\small
+\caption{UR5e + LEAP hand, 4 episodes per object.}
+\label{tab:pickplace_ur}
+\resizebox{\linewidth}{!}{\input{generated/pick_place_ur5e_leap}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{ViperX 300\,s + LEAP hand, 4 episodes per object.}
+\label{tab:pickplace_vxl}
+\resizebox{\linewidth}{!}{\input{generated/pick_place_vx300s_leap}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_pick_place_ur5e_leap.png}
+\caption{UR5e + LEAP hand: (a) weight from motor current, (b) vertical load at the hand, (c) summed finger force.}
+\label{fig:pickplace_ur}
+\end{figure}
+
+\subsection{F4: fused overlay for policies}
+\status{Planned}
+\begin{itemize}
+\item LIBERO-Object with the fused overlay (5 seeds); recovery $R$ vs.\ the current-only overlay.
+\end{itemize}
+
+\subsection{F5: can RL use force from motor current instead of F/T + tactile sensors?}
+\label{sec:f5}
+\status{Matrix v1: no force advantage; task redesigned; svc channel improved; three more tasks built; run plan ready (2026-11-05)} One environment,
+three robots (ViperX gripper, UR5e + LEAP, ViperX + LEAP), and observation sets that differ only in the force
+channel (\code{svc/rl/grasp_env.py}):
+\begin{itemize}
+\item \textbf{blind}: servo-reported $q,\dot q$ and a camera's noisy object pose and tray height;
+\item \textbf{svc}: blind + force from motor current (software F/T wrench at the grasp point, tared on the empty
+hand in the carry pose; grip force per jaw or per finger) -- the estimator code of the offline pipeline;
+\item \textbf{oracle}: blind + the true wrench (ideal wrist F/T) and true jaw / finger forces (ideal tactile);
+\item \textbf{current}: blind + raw motor torque $k_t i$ of every joint (the naive way to give RL the current).
+\end{itemize}
+The task makes force matter: unknown mass (0.6--1.6$\times$) and friction (0.5--1.0); fragile objects that break
+when the grip force, averaged over 0.5\,s, exceeds $k\times$ the grip of the gentlest scripted grasp that holds
+them ($k\sim U(1.5,3)$, hands $U(2,4)$, unknown; \code{svc/rl/grip_ref.py}); a tray at an uncertain height ($\pm$3\,cm, camera
+noise 1.5\,cm) where releasing more than 2\,cm above it drops the object and pressing it in is penalised. The
+gripper policy moves the hand freely (Cartesian steps, gripper yaw, grip \emph{rate} at 20\,Hz; doing nothing
+keeps the grip), so where and how to grasp is learned. The hand policies act residually on the scripted arm path
+(see below). Rewards: potential-based shaping (approach, grasp, lift, carry, low
+over the tray), +10 placed, $-5$ crushed, $-3$ dropped or lost. Horizon 15\,s.
+
+\paragraph{First pilot: from scratch, nothing learned.} With every episode starting with the open hand away from
+the object, all eight pilot runs collapsed to doing nothing: after 13--25M steps 99\% of episodes timed out and
+none placed an object (\code{data/rl_pilot_v1/}). Reaching +10 needs a long chain of right actions while a crush
+costs $-5$ at once, so standing still was safest.
+
+\paragraph{Second pilot: demonstration resets alone, still nothing.} Starting 80\% of episodes part-way along the
+scripted pick-and-place, the UR5e + LEAP runs still placed nothing in 5--8M steps
+(\code{data/rl_pilot_v2/}). Replaying the scripted plan through the environment's own scoring showed why -- the
+environment, not PPO, was at fault:
+\begin{itemize}
+\item the 8\,s horizon ended before the scripted plan itself finished (it needs $\approx$10\,s);
+\item break thresholds were set from the physics minimum $mg/2\mu$, but a position-controlled gripper or hand cannot
+hold near it: the gentlest grasps that still lift measured 5--18$\times$ above it, so nearly every grasp (and the
+handed-over states themselves) ``crushed'';
+\item the grip action was absolute, so an untrained policy's first action ($\approx$0.5) half-opened the hand and
+dropped the object at handover (the 25\% ``lost'');
+\item the software F/T was tared once in the start pose; the arm's gravity-model error depends on the pose, so on
+the UR5e the svc wrench was off by 17\,N RMS against true forces of 3\,N -- the svc channel was mostly bias. Taring
+in the carry pose, as the offline pipeline does (1\,s dithered), brings it to 1--2.5\,N RMS during motion.
+\end{itemize}
+Fixes: 15\,s horizon; break thresholds relative to measured reference grips (LEAP: a full squeeze gives
+1.2--3.7$\times$ the gentle grip, so squeezing harder than needed breaks the object); grip as a rate; every episode
+replays the plan through its tare (20\% hand over right there -- the policy then does the whole grasp -- and 80\%
+later); a bank of saved handover states per environment, since a replay costs as much as an episode and the
+vectorised environment waits for its slowest member (this, not the physics, had limited training to
+$\approx$0.6M steps/h per run); checkpoints every 1M steps and a clean checkpoint-and-stop before the 12\,h limit.
+\emph{Parallel gripper:} its servo sets nearly the same 2--4\,N however hard it is told to close, so for the
+gripper the force test is the touchdown on the uncertain tray, not crushing.
+
+\paragraph{Third to fifth pilots: the gripper learns, the hands do not.} With these fixes the ViperX gripper
+learned within 1--2M steps (svc: placed 0.40 at 1.2M and 0.52 at 2.4M steps; oracle 0.37 at 2.8M --
+\code{data/rl_pilot_v3/}, \code{v5/}). The hands placed $\le$1\% in three pilots of 1.2--2.8M steps, even after three
+more fixes: a 0.5\,s grip average with a finer hand grip rate and a squeeze cost (the LEAP grip force is a cliff in
+the command: $+0.1$ past the closing goes from a gentle hold to breaking); a shaping potential that keeps its top
+value once the object rests on the tray (it had dropped by 9 on release and so penalised opening the hand); and
+$k\sim U(2,4)$ for the hands, since carrying alone moves a position-controlled hand's grip 1.5$\times$ off its
+steady value. Policy rollouts showed the hand runs failing at the arm, not the grip: episodes started at the tare
+never approached the object (all timed out with the hand open), and handed-over ones were crushed or lost by the
+policy's own carry motion; with zero action the handover grip stayed well under every break threshold.
+\emph{Fix:} the hand policies act residually on the scripted arm path (\code{pick_place.plan}, planned for the
+nominal tray height): one action sets the progress along it (0--2 plan steps per step), three a bounded offset of
+the hand from it ($\pm$5\,cm at 4\,mm per step, covering the tray uncertainty), and one the grip rate. The policy
+still decides when and how hard to close, where to hold relative to the plan, when the object is down and when to
+let go. A rule policy on this interface (close to the scripted grip, open once the plan's lowering is done, no
+force) places 7/12 (UR5e) and 8/12 (ViperX + LEAP) from the start pose and crushes or drops the rest on trays above
+or below nominal -- the margin force sensing should win. The gripper keeps free-space control.
+In a sixth pilot (\code{data/rl_pilot_v6/}) both hands learned within 0.6M steps: training episodes placed
+0.50 (UR5e, svc) vs 0.37 (oracle) at 0.8--1.2M steps, and 0.61 vs 0.43 (ViperX + LEAP). Hand runs train at
+$\approx$0.7--0.9M steps/h and stop at 12M steps (the gripper at 15M).
+
+\paragraph{Matrix v1: everything learns, force does not help.} The first matrix runs (\code{data/rl_matrix_v1/};
+150 episodes from the start pose) placed: ViperX gripper blind 0.71 / 0.82 (seeds 0 / 1), current 0.83 / 0.77, svc
+0.73, oracle 0.76 (seed 0's oracle never left the start pose: 0.00 from there, 0.73 handed over); UR5e + LEAP blind
+0.79, current 0.85, oracle 0.65 (more crushed soda cans). Blind matched every force channel on every object, so the
+matrix was stopped. Three ways the task let a blind policy do without force:
+\begin{itemize}
+\item the camera reported the object's position every step, also inside the closed hand, so lift, slip and
+touchdown on the tray were visible without force;
+\item each object's exact size identified it, and fragility was set per object, so a fixed grip per object was safe;
+\item the tray height was known to 1.5\,cm, within the 2\,cm drop limit.
+\end{itemize}
+\emph{Redesign:} in-hand occlusion (the camera keeps its last view while the hand is within 7\,cm of the object,
+plus a visibility flag); object width unseen and varied by $\pm$8\% for the hands (at the scripted closing, 0.92$\times$
+width lets cylinders and the can slip out at 0--8\,N, 1.08$\times$ grips up to 1.4$\times$ harder -- no fixed closing
+fits every object, a measured grip force does); tray height $\pm$5\,cm with a 3\,cm camera error (a thin,
+low-texture support), the hand's offset range raised to $\pm$7\,cm. Hand-written rules on the residual hand do not yet
+show the gap (blind 0.46, oracle 0.46 over 24 episodes: crushes on tray impact dominate both), so pilot 7 tests the
+redesign with RL directly: blind vs svc vs oracle on UR5e + LEAP and all four sets on the gripper.
+
+\paragraph{Pilot 7: on the gripper, svc now beats blind.} ViperX, seed 7, 2.3\,h: placed (training episodes) svc
+0.39 / 0.57 / 0.59 at 1 / 2 / 3M steps vs blind 0.12 / 0.32 / 0.37 (svc trains at half the steps per hour, so the
+comparison is at equal steps). Oracle and current never placed in 6M steps (mostly timeouts and losses; observation
+normalisation checked: no NaN, force channels' spread like svc's), an exploration collapse also seen in one oracle
+seed of matrix v1; reseeds 8--9 and the hand pilot (UR5e + LEAP blind / svc / oracle, ViperX + LEAP blind) were
+run next. The hand pilot first waited 8\,h: another user's 2-CPU job on node2 blocked a 128-CPU request.
+
+\paragraph{Pilot 7 reseeds and hands: svc $\approx$ oracle $>$ blind.} The gripper reseeds learned: oracle seeds 8 / 9
+reach 0.62 / 0.57 placed (4.8 / 3.8M steps), current 0.47 / 0.60, so the seed-7 failures were exploration collapses
+(2 of 6 force-channel runs; none of svc or blind). At equal steps (1.8M) svc 0.58 leads oracle 0.37 / 0.37, current
+0.41 / 0.37 and blind 0.29; at the end svc $\approx$ oracle, both well above blind (0.35 at 5.8M). On UR5e + LEAP
+(seed 7, 2.2\,h) svc 0.45 / 0.47 at 0.8 / 1.6M steps, oracle 0.30 / 0.47, blind 0.12 / 0.20 (0.30 at 3.4M); blind
+fails mostly by losing the object (0.31) and timing out over the uncertain tray, svc and oracle by drops (0.2) and
+crushes (0.13--0.16). ViperX + LEAP blind reaches 0.47 at 2.6M. The redesign therefore creates the gap the
+sensor-replacement claim needs; block A tests it with three seeds and held-out evaluation.
+
+\paragraph{Improved svc channel (\code{svc/rl/svc_channel.py}).} Five additions, each motivated by an RL trace, the
+old channel kept as the \code{svc_basic} observation set:
+\begin{enumerate}
+\item \emph{payload compensation}: the held object's mass $\hat m$ from the vertical force during the lifted
+carry; the policy sees the contact-only wrench $W-\hat m g$ and $\hat m$ (touchdown had read as a drop of the
+payload's weight);
+\item \emph{pose-dependent bias fit}: recursive least squares on contact-free steps of the residual as a function of
+the arm pose (Fourier features of the joints), subtracted (UR5e carry: 4--6\,N lateral bias);
+\item \emph{fast contact onset}: the unfiltered observer state high-passed against 0.2\,s, its upward part, peak
+over the control period (the filtered observer read a touchdown as 33\,N vs 280\,N true, 1--2 steps late);
+\item \emph{grip calibration}: a per-finger gain fitted on rollouts -- tested and \emph{off}: it raised the median
+held-grip error on both hands (Table~\ref{tab:svcplus}); a first fit with an intercept made the empty ViperX + LEAP
+hand read 9\,N;
+\item \emph{confidence}: $P(\text{contact})$ from the residual's $\chi^2$ against the calibrated $\sigma$, and the 1-$\sigma$
+force uncertainty through the Jacobian.
+\end{enumerate}
+Every variant is scored on scripted pick-and-place replays against ground truth (\code{analysis/svc_channel_report.py},
+same seeds for every variant, medians over steps and episodes because true impacts reach a few hundred N;
+\code{data/svc_plus/<robot>.json}, one figure per variant in \code{outputs/figures/svc_plus/}; 12 episodes per robot).
+
+\begin{table}[htbp]
+\centering\small
+\caption{svc channel, basic vs improved (defaults: payload, bias fit with prior 100, upward onset, confidence; no
+grip calibration), scripted replays, medians over episodes.}
+\label{tab:svcplus}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+robot & channel & free wrench err [N] & contact-only carry err [N] & payload err & touch latency [steps] & P(contact) AUC \\
+\midrule
+ViperX gripper & basic & 1.65 & 1.27 & 38\% & 1.0 & -- \\
+ & improved & \textbf{0.58} & \textbf{0.95} & \textbf{13\%} & \textbf{0.0} & 0.93 \\
+UR5e + LEAP & basic & 5.57 & 5.77 & 39\% & 0.0 & -- \\
+ & improved & \textbf{3.50} & \textbf{4.18} & \textbf{15\%} & 0.0 & 0.96 \\
+ViperX + LEAP & basic & 4.41 & 4.94 & 32\% & 0.5 & -- \\
+ & improved & \textbf{1.84} & \textbf{4.42} & \textbf{23\%} & $-$0.5 & 0.97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent Ablations (same table file): without the bias fit the free-motion error is 0.88 / 5.37 / 2.28\,N and the
+payload error 26 / 47 / 51\%; without payload removal the contact-only carry error is 1.9 / 5.1 / 7.8\,N; a weak
+prior (0.01) overfits the few free poses (carry 6.8--16.7\,N); the onset's magnitude instead of its upward part adds
+latency on the gripper (0.5 steps); turning the grip calibration on raises the median held-grip error on both hands
+(UR5e 4.4$\to$7.5\,N, ViperX + LEAP 5.6$\to$6.9\,N), so it stays off. One UR5e replay in 12 diverges (free-motion
+error $>$20\,N, counted in \code{blown_share}). A few UR5e replays diverge (free-motion error $>$20\,N); they are counted separately (\code{blown_share}).
+
+\paragraph{Three more tasks where touch is necessary (\code{svc/rl/tasks.py}).} Same robots, physics, sensor model
+and observation sets; train with \code{train_ppo --task NAME}.
+\begin{itemize}
+\item \emph{weight\_sort}: same-looking objects, light (gripper 50--120\,g, hand 100--250\,g) or heavy (250--350\,g /
+600--900\,g), light to tray A and heavy to tray B 12\,cm further (the residual hands may shift 19\,cm). A rule that
+reads the weight during the plan's weighing phase calls the class right 100\% of the time with svc's $\hat m$ and
+with the true wrench, blind guesses (62\%); placed 0.42 / 0.42 / 0.33, wrong tray 0.08 / 0.08 / 0.25 (UR5e, 12
+episodes). Relative classes ($\times$0.5--0.8 vs $\times$1.5--2) had been too subtle on light objects (0.3\,N on the foam
+cube); the heavy gripper class is capped at 350\,g because its 2--4\,N jaws slip above $\approx$400\,g.
+\item \emph{peg\_insert} (ViperX gripper): a 44\,mm cylinder peg, held, over a hole with 1.5\,mm clearance whose
+position is uncertain by $\pm$5\,mm (camera 3\,mm); jamming above 25\,N fails. Straight down onto the true hole inserts
+6/10, onto the camera's estimate 2/10: localising the hole by touch is the task. The peg's size is set by the
+gripper: its jaws close to 12\,mm and squeeze with 300\,N/m, so a 9\,mm peg is never touched and a 12\,mm one slips.
+\item \emph{wipe} (ViperX gripper, ViperX + LEAP): press at a given target force (5--15\,N) on a plate of unknown height
+($\pm$3\,cm) and tilt ($\pm$5$^\circ$) while sweeping 18\,cm; score = coverage within $\pm$25\% of the target. Rules
+on the ViperX gripper: blind presses too hard in 7/8, the svc force rule wipes 3/8 (relative force error 0.48), the
+true force 8/8 (0.24). Not the UR5e: its stiff position servos give $\approx$37\,N within 1\,mm of contact and lower gains
+gave 37--82\,mm tracking errors -- a 5--15\,N band needs impedance control.
+\end{itemize}
+
+\paragraph{Reward variants, algorithms, logging.} \code{svc/rl/rewards.py}: \emph{shaped} (the design so far),
+\emph{sparse} (outcomes and time cost only), \emph{no\_squeeze}, \emph{gentle} (impact cost at touchdown, doubled
+squeeze cost), \emph{success\_heavy} (+20 / $-$10), \emph{dense} (a classic non-potential distance reward); PPO and
+SAC (\code{--algo}). Each run directory is named \code{obs[-reward][-algo]_s<seed>} and holds \code{config.json}
+(every argument), \code{progress.csv} (every outcome share every 200k steps), checkpoints and \code{eval.json}
+(outcomes, per-object rates, task metrics). \code{python -m svc.rl.run_media <run>} writes \code{media/}: the
+training curve, and for the first success and first failure on fixed seeds a camera video, a synced force graph
+(what the policy sees vs the truth) and a summary figure (EGL rendering: GPU nodes only).
+
+\paragraph{Block A v1: training success hid a missing grasp.} Block A was started on 2026-11-06. Its first 16 runs
+(ViperX, all five observation sets, seeds 0--2, 15M steps; UR5e + LEAP blind seed 0) were evaluated from the full task
+(handed over right after the scripted tare, above the object): 11 of the 14 evaluated runs placed nothing, several of
+which had placed 0.3--0.5 of their training episodes; handed over part-way the same policies place 0.25--0.51. Five runs
+never placed at all. Rollouts show the gripper closing 11\,cm above the object and driving to the tray empty, and the
+hand setting its plan progress to zero at the start pose and waiting out the clock. Cause: 80\,\% of training episodes
+were handed over part-way, about 80\,\% of those after the grasp (uniform over plan steps; the carry is the longest
+phase), and a timeout without lifting cost nothing. Pilot 7's training-share comparison therefore measured only the
+post-grasp skill. The remaining block A jobs were cancelled; the finished runs are kept in \code{data/rl_blockA_v1}.
+
+\paragraph{Fix v1 and pilot 8 (reward hacking).} Half the episodes from the full task, part-way handovers stratified
+(half before the lift; measured 30\,\% of handovers start lifted), a cost of 3 for a timeout without lifting, and a
+logged full-task training success (\code{placed_full}). In 3.3\,h the gripper placed nothing; svc and oracle now
+grasped but crushed (0.6--0.8 of full-task episodes); the hands lost the object in 0.7--0.85 of episodes. Losing it
+also cost 3 but ended the episode early, saving the per-step time cost, so it beat waiting. Fix v2: the miss cost is
+1.5 (below lost, 3), and every failure pays the time cost of the steps it skips. Pilot 9 tests v2 and compares
+\code{demo_reset} 0.5 with 0.8 (\code{train_ppo --env KEY=VALUE}, recorded in the run name).
+
+\paragraph{Pilot 9 (fix v2, 6\,h).} Seed 40, each run paired with \code{demo_reset} 0.5 and 0.8, evaluated on
+200 full-task + 200 handover episodes. With 0.5 nothing was learned (full-task evaluation 0 placed on all four
+robot / observation pairs; handed over 0--0.04): half the episodes from the full task gave too few successes to
+learn from. With 0.8 and the stratified handovers the full task is learned: full-task / handed-over placed 0.46 / 0.49
+(ViperX+LEAP svc), 0.37 / 0.43 (ViperX blind), 0.23 / 0.45 (ViperX svc; one seed, so no svc-vs-blind reading yet).
+Block A v1 had 0 for 11 of 14 runs. The default is back to 0.8. The UR5e+LEAP still fails (0 / 0.08): deterministic
+traces time out at the lift or descend step without lifting (the policy holds the plan still) and crush once handed
+over lifted. Pilot 10 (3.5\,h) adds a least plan progress per step for the residual hands (\code{plan_min_rate}
+0.3): the UR5e's handed-over success rose from 0.08 to 0.21 (training 0.16 vs 0.00 at 2.4\,M steps), its full-task
+success stayed 0; the ViperX+LEAP was unchanged within noise (0.40 vs 0.46 full task). 0.3 is the default from
+2026-11-08, before the first block A job with a hand started.
+
+\paragraph{Block A v2: the free gripper finds the grasp only by luck.} With fix v2 and \code{demo_reset} 0.8, block A
+was re-run (2026-11-07/08). On the ViperX gripper, 0 of 15 runs (seeds 0--2, every observation set, 15\,M
+steps each) place anything from the full task, and only current s0 and svc\_basic place when handed over part-way
+(0.1--0.3; Figure~\ref{fig:rl-matrix}), whereas both seed-40 runs of pilot 9 learned it. This is an exploration
+failure of the control interface, not a sensing result: the policy moves the open jaws freely (6\,mm per step) from
+11\,cm above the object, and the reach, alignment and closing must all be found by chance. Pilot 11 gives the gripper
+the hands' residual interface (\code{residual_gripper}): the scripted plan carries the arm, the policy sets the
+pace, a bounded correction and the grip. With the grip alone scripted by phase, 20--53\,\% of episodes place, and the
+crush rate depends on the grip level, so the force channel decides exactly the part that is left to learn.
+Every run, current and archived, is indexed by \code{analysis/rl_results.py} (\code{figures/rl_runs.csv}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{fig_rl_matrix_free.png}
+\caption{Block A v2 (free gripper control), deterministic evaluation per seed: full task (dots, bar = mean) and
+handed over part-way (faint diamonds); archived in \code{data/rl_blockA_v2_free}. Generated by
+\code{analysis/rl_results.py}.}
+\label{fig:rl-matrix}
+\end{figure}
+
+\paragraph{Pilot 11: residual gripper control learns the grasp, and the force channel cuts crushing.} Seed 0 (the
+seed that placed nothing with free control), \code{residual_gripper=True}, 5\,h (5--7\,M steps), 100 full-task and
+100 handed-over evaluation episodes per run (Table~\ref{tab:rl-pilot11}, Figure~\ref{fig:rl-pilot11}). Every
+observation set now learns the full task (placed 0.38--0.52), so the control interface, not the reward, was what
+block A v2 lacked. Placing differs little between observation sets (blind 0.45, svc 0.52, oracle 0.50; within the
+$\pm 0.1$ binomial interval of 100 episodes), but crushing does: blind crushes 0.35 of the objects, svc 0.19
+(two-proportion $z$ test $p \approx 0.01$), oracle 0.22 ($p \approx 0.04$), raw current 0.13. The force-informed
+policies grip gently; svc matches the true-force oracle on both measures. Raw current crushes least but times out most
+(0.30 vs 0.08--0.11): it under-grips. This is one seed and a short budget, so it is a pilot. Block G re-runs the
+gripper part of block A with this control (3 seeds $\times$ 5 observation sets, 15\,M steps; the four seed-0 runs
+resume from their 5\,h checkpoints), and the gripper lines of blocks B, C and weight sorting use it too (peg
+insertion keeps free control: its policy starts over the hole, holding the peg). The 5\,h snapshot (config,
+progress, evaluation, final policy) is kept in \code{data/rl_pilot_v11}.
+
+\begin{table}[t]
+\centering
+\small
+\input{generated/rl_pilot11.tex}
+\caption{ViperX gripper, seed 0, full-task evaluation: free Cartesian control (block A v2) vs residual control on the
+scripted plan (pilot 11). ``Handed over'' is the separate part-way evaluation.}
+\label{tab:rl-pilot11}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_rl_pilot11.png}
+\caption{Pilot 11: placed (left) and crushed (right) in 100 full-task evaluation episodes, free control (grey) vs
+residual control (coloured by observation set). Generated by \code{analysis/rl_results.py}.}
+\label{fig:rl-pilot11}
+\end{figure}
+
+\paragraph{Block G and the hands: the final grasp matrix (2026-11-09/11).} Block G re-ran block A's gripper
+part with residual control (5 observation sets $\times$ seeds 0--2, 15\,M steps; jobs 35418--35425). All 15 runs learn
+the full task (Table~\ref{tab:rl-matrix}, Figure~\ref{fig:rl-matrix-final}): placed blind 0.56, current 0.57,
+svc\_basic 0.50, svc 0.57, oracle 0.49 ($\pm$0.02--0.06 over seeds), crushed 15--22\,\% for every set, and the training
+curves of all five sets overlap at 1, 2, 4, 8 and 12\,M steps. Pilot 11's crushing gap (blind 0.35 vs svc 0.19 at
+5\,h) closed with training: blind learned the gentle grip too. On this task the gripper needs no force: its servo
+gives nearly the same 2--4\,N however it is commanded, so there is little grip to regulate, and svc $\approx$ oracle
+$\approx$ blind. On UR5e + LEAP (12\,M steps) no blind seed learns the full task (0 of 3; handed over 0.25), while 4
+of 11 evaluated force-channel seeds do (current s0 0.40 and s2 0.59, svc\_basic s1 0.50, oracle s2 0.37), and the
+force channels place more when handed over (current 0.40, svc\_basic 0.39, oracle 0.34). The improved svc channel
+learns nothing from the full task on the UR5e (0 of 3, handed over 0.22): its pose-dependent bias fit occasionally
+diverges on this arm (Table~\ref{tab:svcplus}, \code{blown_share}), so it needs a divergence guard there. ViperX +
+LEAP runs train at 0.5--0.7\,M steps/h and finish seeds 0--1 by 2026-11-13; seed 2 runs after the force-necessary
+tasks.
+
+\begin{table}[t]
+\centering
+\small
+\input{generated/rl_matrix.tex}
+\caption{Grasp-and-place matrix, residual control on every robot, deterministic evaluation (150 full-task + 150
+handed-over episodes per run), mean $\pm$ sd over seeds. Generated by \code{analysis/rl_results.py}.}
+\label{tab:rl-matrix}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_rl_matrix.png}
+\caption{Final grasp-and-place matrix per seed (full task: dots, bar = mean; handed over: faint diamonds).}
+\label{fig:rl-matrix-final}
+\end{figure}
+
+\paragraph{How sure are the differences, and do the policies use force? (2026-11-11)} \code{analysis/rl_stats.py}
+gives each observation set's gain over blind with a 95\,\% hierarchical bootstrap interval (seeds, then episodes;
+Table~\ref{tab:rl-stats}). On the gripper every interval contains 0. On the UR5e the gains of \code{current} (+0.33)
+and \code{svc_basic} (+0.25) are large but their intervals reach 0: three seeds, one failing for every set.
+\code{svc/rl/ablate_force.py} then re-ran all 23 evaluated force-channel policies on the same 150 full-task episodes
+with the force features set to their training mean (3450 episodes, 6 low-priority processes on the login node; the first pass on 2026-11-11 kept one environment for
+all 150 episodes, and because \code{GraspEnv.reset} draws one extra random number once its handover bank holds 8
+states, only 51--63 of its 150 scenes matched \code{eval.json}; it is kept as \code{ablate_force_v1_unpaired.jsonl}.
+The re-run of 2026-11-12 rebuilds the environment per evaluation chunk as \code{train_ppo.evaluate} does, and its
+unmasked check reproduces \code{eval.json} on 150 of 150 episodes; Table~\ref{tab:rl-ablation},
+Figure~\ref{fig:rl-ablation}). All four UR5e + LEAP policies that learned the task collapse from 0.37--0.59 to
+0.00--0.16 placed (54--69 successes lost, at most 4 gained; exact McNemar $p<10^{-15}$ each), and the current-based
+channels are relied on exactly as the oracle is. Gripper policies lose 0.10--0.21 (\code{svc_basic} 0.01; 8 of 12
+runs $p<0.05$) although blind policies do as well without force: there force is a cue they lean on, not information
+they need. Inference: the sensing benefit is real on the hand and absent on the gripper grasp; it must be shown
+against blind training, which the force-necessary tasks do.
+
+\begin{table}[h]
+\centering\small
+\caption{Gain over blind, mean and 95\,\% hierarchical bootstrap interval ($^*$: excludes 0).}
+\label{tab:rl-stats}
+\input{generated/rl_stats}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Force-channel ablation, same 150 full-task episodes per run, mean over seeds.}
+\label{tab:rl-ablation}
+\resizebox{\linewidth}{!}{\input{generated/rl_ablation}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_rl_ablation.png}
+\caption{Force-channel ablation per run (dots: seeds).}
+\label{fig:rl-ablation}
+\end{figure}
+
+\paragraph{Schedule to the BTP deadline (re-planned 2026-11-11).} Only two GPU jobs run at once for this account
+(a third on the \code{gpu} partition is refused, ``nodes busy''), so the queue was reordered for what the paper
+needs most: weight sorting on the gripper (seeds 0--2) and peg insertion (seeds 0--2) first, then the ViperX + LEAP
+seeds 0--1 to 12\,M steps, a top-up for ViperX + LEAP svc s0 (stopped at 10.5\,M), then ViperX + LEAP seed 2, the
+other block D tasks, rewards (B) and SAC (C). Results land in Table~\ref{tab:rl-tasks} through
+\code{bash scripts/final_build.sh}.
+
+\paragraph{Weight sorting results (2026-11-12).} Seeds 0--1 of the four observation sets on the ViperX gripper
+(residual control, 8\,M steps; jobs 35187 and 35205) finished at 05:20 and 07:18. \code{svc} places 0.42 on the right
+tray against 0.20 blind (Table~\ref{tab:rl-tasks-stats}: $+0.22$, interval $[+0.08, +0.36]$, two seeds per cell), and
+of the objects it releases on a tray 0.94 land on the right one (blind 0.56, near chance). The force-masking test
+(\code{svc/rl/ablate_force.py}, same episodes) drops \code{svc} from 0.50 / 0.34 to 0.10 / 0.13 (65 / 36 successes
+lost, 5 / 5 gained, McNemar $p<10^{-6}$) and its tray accuracy to 0.45: the policy sorts by the weight it reads from
+the motor-current estimate (its payload-mass term). The \code{current} policies stall until the time limit (0.95 and
+1.00 timeouts), so their low wrong-tray rate means nothing. The \code{oracle} policies sort below chance (0.33) and
+masking changes 13 / 15 episodes both ways ($p=1$): within 8\,M steps they did not learn to read the true wrench.
+Inference: on a task where force carries the deciding information, the current-based estimate is what makes the
+policy succeed; that the ideal channel failed to train is a single-configuration result and not explained yet.
+
+\paragraph{Update 2026-11-13: seed 2, partial masking, peg.} Seed 2 confirms the result (\code{svc} 0.45, blind
+0.12; three-seed gain $+0.26$, interval $[+0.14, +0.37]$). \code{ablate_force.py --part} masks only the four derived
+features (\code{extra}) or only the wrench and grip forces (\code{wrench}), files \code{ablate_force_extra.jsonl} /
+\code{ablate_force_wrench.jsonl}: tray accuracy falls to 0.37--0.49 without the derived features and stays at
+0.96--0.98 without the wrench, so the sorting decision is the payload-mass estimate $\hat m$, while the wrench is
+used for handling (seed 1 timeouts 0.26 $\to$ 0.52). Since the \code{oracle} set has no mass feature and every
+policy is memoryless, ``svc beats the oracle'' is a representation effect, not better sensing; an \code{oracle}
+with the true mass and frame-stacked policies are the next runs (\code{report/review/critical_review_2026-11-13.md}).
+Peg insertion seed 0 is solved by every set (blind 0.96, current 0.99, oracle 0.99, svc 0.98): as configured it is
+not force-necessary. ViperX + LEAP seed 1: every set fails the full task (blind, current, oracle 0.00); seed 0 learned
+only with \code{svc_basic} (0.54) and \code{oracle} (0.45).
+
+\paragraph{Update 2026-11-13 (afternoon): a fair oracle, memory, and a Current-as-Touch baseline.} Current as
+Touch~\cite{currenttouch2026} (Ma et al., UNC) has no force model. An imitation policy (ACT, from teleoperation on
+hardware) gets the raw, unfiltered joint current and joint positions over the last 10 frames. It reports no contact
+location, magnitude, uncertainty or mass, and only partly generalises past its training load. The earlier text
+called it RL; that is corrected. Our \code{current} set was a weak stand-in for it, a single frame to a
+memoryless policy. The new file \code{svc/rl/obs_variants.py} (made through \code{svc.rl.tasks.make}) adds:
+\begin{itemize}
+\item \code{cat}: the same input recipe as Current as Touch, current and $q$ over 10 control steps, under our PPO;
+\item \code{svc_h10}: the svc channel over the same 10 steps;
+\item \code{oracle_plus}: the oracle plus ground-truth mass, force jump and contact flag, the fair upper bound;
+\item \code{oracle_plus_h10}: \code{oracle_plus} with the same 10-step history.
+\end{itemize}
+\code{ablate_force.py} masks their whole force history. Weight sorting, seeds 0--2 (with \code{svc_basic}), and
+the UR5e + LEAP grasp, seed 0, were queued ahead of the older backlog (jobs 36398--36402); they finish after
+2026-11-14. \code{svc/rl/eval_ood_mass.py} re-evaluates weight-sort policies on masses outside the training ranges
+(lighter light objects, heavier heavy ones, a narrower gap), to test whether the mass cue extrapolates.
+First result (100 episodes per range and seed, 3 seeds): \code{svc} keeps a tray accuracy of 0.97 with lighter light objects (0.02--0.05\,kg) and 0.98 with heavier heavy ones
+(0.35--0.40\,kg), against 0.97 in range, and 0.79 when the gap narrows (0.12--0.17 vs 0.20--0.25\,kg); blind, current
+and oracle stay at 0.12--0.47 everywhere. The mass cue is a measurement and extrapolates, which is where a policy
+learned from raw current history is weakest (Current as Touch: 41.7\,\% stable at its out-of-range load~\cite{currenttouch2026}).
+
+\begin{table}[t]
+\centering
+\small
+\input{generated/rl_tasks_stats.tex}
+\caption{Force-necessary tasks: gain over blind, 95\,\% hierarchical bootstrap interval ($^*$: excludes 0); force
+failure = wrong tray.}
+\label{tab:rl-tasks-stats}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\input{generated/rl_tasks.tex}
+\caption{Force-necessary tasks (block D), deterministic full-task evaluation, mean $\pm$ sd over seeds.}
+\label{tab:rl-tasks}
+\end{table}
+
+\paragraph{Run plan (block A v1 submitted 2026-11-06 and stopped 2026-11-07; blocks A--D re-submitted 2026-11-07
+behind pilot 9, jobs 35141--35222, alternating node1 / node2; the first UR5e job held until pilot 10 decided, released 2026-11-08).} \code{python outputs/cmds/rl_plan.py}: block A, the redesigned grasp,
+3 robots $\times$ \{blind, svc, svc\_basic, oracle, current\} $\times$ seeds 0--2 (45 runs); B, rewards on ViperX and
+UR5e (36); C, SAC (6); D, the three new tasks $\times$ 4 observation sets $\times$ 3 seeds (72); G (2026-11-08, after
+pilot 11), block A's 15 gripper runs with residual control, queued on both nodes right after the running block A
+jobs; then D, B, C; media for every run that learned. Every job
+is capped at 64 CPUs (4 runs $\times$ 16 environments + learners, half a node): measured load had been 35--40 cores per
+node and SLURM does not pin processes to the job's cores.
+
+PPO (stable-baselines3, \code{svc/rl/train_ppo.py}); earlier matrices: \code{bash outputs/cmds/rl_queue.sh};
+afterwards \code{bash outputs/cmds/post_runs.sh} regenerates the RL figure and table. Evaluation: 150 fixed
+full-task episodes (handed over right after the tare) and 150 handover episodes per run. The claim to test: svc
+$\approx$ oracle $>$ blind, current.
+\subsection{F6: degraded-oracle curve}
+\status{Planned}
+\begin{itemize}
+\item Policy success vs.\ synthetic location noise (0--8\,cm) and detection dropout (0--50\%), with SVC and fused
+estimates placed on the curve.
+\end{itemize}
+
+\subsection{Generality: second suite, second architecture, bimanual}
+\status{Planned}
+\begin{itemize}
+\item LIBERO-10, Diffusion Policy, ALOHA bimanual tasks with ACT.
+\end{itemize}
+
+\subsection{Final conclusions}
+\status{To write at the end}
